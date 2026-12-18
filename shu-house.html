@@ -253,5 +253,116 @@ html,body{touch-action:manipulation}button,a,summary,label,input,select,textarea
  .g423dialog .g423actions{gap:6px}
  .g423dialog button{padding:9px 6px;font-size:13px}
 }
-</style><header><strong>✦ SHU HOUSE <small>4.22.1</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div></div></main>
-<script type="module" src="./shu-house-main.js?v=4.22.1"></script></html>
+/* 4.23.0 — message action overlay (same for direct, AI and group rooms). */
+.chat420room .chat420side .chat420menu{margin:0;max-width:34px;min-width:0;overflow:hidden}
+.chat420room .chat420side .chat420menu>button{display:none!important}
+.chat420room .chat420side .chat420menu summary{width:29px;min-height:25px;line-height:23px;background:#eef7fa;color:#315b73;border-radius:8px;font-size:18px;cursor:pointer}
+.chat420room .chat420side .chat420time{line-height:1.3;font-size:11px}
+.chat420log .chat420side{gap:3px;max-width:58px}
+.chat420log .chat420row{gap:5px;margin:7px 0}
+.chat420log .chat420other .chat420content{max-width:min(calc(100% - 100px),620px)}
+.chat420log .chat420avatar{overflow:hidden}
+.chat420log .chat420avatar img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;border-radius:50%;object-fit:cover}
+.chat420log .chat420mine .chat420content{max-width:min(calc(100% - 64px),620px)}
+.chat420room .linehead>strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat420room .linehead>.chat421display{font-size:11px;padding:8px 7px;flex-shrink:0}
+.chat420room .chat421prefs{margin:0}
+.chat420room>.chat423actiondialog{position:fixed;inset:0;margin:auto;padding:0;width:min(440px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 36px);color:#204154;background:#f7fbfd;border:1px solid #b8d5e3;border-radius:20px;box-shadow:0 18px 58px #061d3d66;overflow:hidden;z-index:110;}
+.chat420room>.chat423actiondialog:not([open]){display:none}
+.chat420room>.chat423actiondialog[open]{display:flex;flex-direction:column}
+.chat423actiondialog::backdrop{background:#0c24396e}
+.chat423actiondialog.chat423fallback{box-shadow:0 0 0 100vmax #0c24396e,0 18px 58px #061d3d66}
+.chat423actiondialog .chat423actionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #d4e6ef;flex:0 0 auto}
+.chat423actiondialog .chat423actionhead h3{margin:0;font-size:16px;color:#21475f}
+.chat423actiondialog .chat423preview{margin:12px 14px 0;padding:9px 12px;background:#e4f1f6;border-left:3px solid #7ab5cd;border-radius:9px;flex:0 0 auto;min-width:0}
+.chat423actiondialog .chat423preview strong{display:block;color:#315a73;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat423actiondialog .chat423preview p{margin:4px 0 0;color:#1c3b4e;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px}
+.chat423actiondialog .chat423actionbody{overflow:auto;overscroll-behavior:contain;min-height:0;display:grid;gap:12px;padding:13px 14px 15px}
+.chat423actiondialog .chat423reactiongrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chat423actiondialog .chat423actiongrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.chat420room .chat423actiondialog button{margin:0;min-width:0;min-height:43px;border-radius:10px;background:#e3f0f6;color:#24516b;border:1px solid #c4dce7;padding:10px 5px;font-size:14px;font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.chat420room .chat423actiondialog button.chat423reaction{font-size:24px;line-height:1.1;padding:9px 0;background:#fff}
+.chat420room .chat423actiondialog .chat423dismiss{background:#e7f0f5;border:0;color:#416578;min-height:34px;font-size:12px;padding:7px 10px;flex-shrink:0}
+.chat420room .chat423actiondialog .chat423danger{color:#972f47;background:#f9e8ec;border-color:#edc7d0}
+.chat420room .chat423actiondialog button:disabled{opacity:.45}
+.chat420room .chat423actiondialog button:hover:not(:disabled){filter:brightness(.96)}
+@media(max-width:540px){
+ .chat420room .linehead{gap:4px}
+ .chat420room .linehead>.chat421display{padding:8px 5px}
+ .chat420room .linehead>button,.chat420room .linehead>details>summary{padding:8px 6px}
+ .chat420log .chat420other .chat420content{max-width:min(calc(100% - 91px),620px)}
+ .chat420room>.chat423actiondialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
+}
+/* 4.23.0 — home dashboard. Only home elements and its existing directory/event cards. */
+.home423{display:flex;flex-direction:column;gap:14px;margin:0 0 14px;color:#183c54;min-width:0}
+.home423 h1,.home423 h2{margin:0;overflow-wrap:anywhere}
+.home423 h2{font-size:17px;font-weight:750;letter-spacing:.015em;margin:2px 0 0}
+.home423profile{position:relative;display:flex;align-items:center;gap:16px;min-width:0;padding:24px 20px;background:linear-gradient(115deg,#195575,#1e708e 68%,#398eaa);color:#f3fcff;border:1px solid #397d9c;border-radius:21px;box-shadow:0 6px 20px #305d7922}
+.home423profile .lineavatar{width:70px;height:70px;min-width:70px;flex:0 0 70px;border:3px solid #d3edf7;border-radius:50%;overflow:hidden;font-size:32px}
+.home423 .lineavatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;max-width:100%;max-height:100%}
+.home423profileinfo{flex:1;min-width:0;display:grid;gap:3px}
+.home423profileinfo small{color:#d2edf8;font-size:11px;letter-spacing:.1em;font-weight:650}
+.home423profileinfo h1{font-size:clamp(19px,4vw,30px);line-height:1.3;color:#fff}
+.home423profileinfo p{font-size:12px;color:#c9e8f5;margin:0}
+.home423profileedit{background:#ffffff24;color:#f6fcff;border:1px solid #b4e2f26b;padding:9px 12px;font-size:13px;white-space:nowrap;margin:0;flex-shrink:0}
+.home423primary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.home423 .home423tile{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:17px;text-align:left;background:#fff;border:1px solid #c9e3ee;border-radius:16px;box-shadow:0 3px 12px #246a9710;color:#20465c;margin:0;min-height:125px}
+.home423 .home423tile:hover,.home423secondary>button:hover,.home423recentrow:hover{border-color:#78b9d2;background:#f1faff}
+.home423 .home423tileicon{width:45px;height:45px;display:grid;place-items:center;font-size:24px;background:#dff2fa;border-radius:13px;flex-shrink:0}
+.home423world .home423tileicon{background:#dcefe7}
+.home423game .home423tileicon{background:#eae7fb}
+.home423feed .home423tileicon{background:#fff1db}
+.home423tiletext{min-width:0;display:grid;gap:3px}
+.home423tiletext strong{font-size:16px;font-weight:750;overflow-wrap:anywhere}
+.home423tiletext small{display:block;color:#628095;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.home423badge,.home423unread{min-width:23px;padding:3px 7px;border-radius:30px;text-align:center;background:#1e926f;color:#fff;font-size:11px;font-weight:700;line-height:1.35}
+.home423badge{position:absolute;top:11px;right:11px}
+.home423secondary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.home423secondary>button{min-width:0;position:relative;margin:0;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 5px;background:#f9fdff;color:#28516a;border:1px solid #c9e3ee;border-radius:13px;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.home423shortcuticon{font-size:21px;line-height:1.25}
+.home423requests{display:block;color:#23768f;font-size:10px;white-space:normal;line-height:1.1;font-weight:600}
+.home423recent{background:#fff;border:1px solid #c9e3ee;border-radius:17px;padding:15px;box-shadow:0 4px 14px #246a9710;min-width:0}
+.home423sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.home423sectionhead button{margin:0;padding:7px 10px;background:#e5f2f9;color:#236181;font-size:12px}
+.home423recentlist{display:grid}
+.home423recentlist>p{margin:8px 0 0;font-size:13px;color:#607c91;line-height:1.5}
+.home423 .home423recentrow{margin:0;display:flex;width:100%;align-items:center;gap:11px;text-align:left;padding:11px 4px;border:0;border-bottom:1px solid #e6eff5;background:#fff;border-radius:0;color:#234558;min-width:0}
+.home423recentrow:last-child{border-bottom:0}
+.home423recentrow .lineavatar{width:43px;height:43px;flex:0 0 43px;overflow:hidden}
+.home423recentinfo{display:grid;gap:4px;flex:1;min-width:0;overflow:hidden}
+.home423recentinfo strong,.home423recentinfo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home423recentinfo strong{font-size:14px}
+.home423recentinfo small,.home423recentside small{font-size:11px;color:#648195;font-weight:500}
+.home423recentside{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.home423 .home423cream{margin:0;display:flex;align-items:center;gap:12px;text-align:left;padding:13px;background:#eaf6fd;border:1px solid #b8deee;color:#214b67;border-radius:15px;min-width:0}
+.home423cream .shuai413avatar,.home423cream img:first-child{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover}
+.home423cream>div{flex:1;min-width:0}
+.home423cream>div strong,.home423cream>div small{display:block}
+.home423cream>div small{font-weight:500;margin-top:3px;color:#5f8499}
+.home423cream>span:last-child{font-size:25px;margin-left:auto;color:#5189a5}
+.home423event,.home423directory{border-radius:17px;padding:17px;margin:14px 0;box-shadow:0 4px 15px #246a9710}
+.home423event h2,.home423directory h2{font-size:17px;margin-bottom:8px}
+.home423event p,.home423directory>p{font-size:13px;color:#52798f;margin-top:6px}
+.home423directory .familyrow{border-radius:13px;padding:12px;gap:9px;min-width:0}
+@media(max-width:740px){
+ .home423primary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home423 .home423tile{min-height:98px;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;padding:14px 12px}
+ .home423primary .home423tiletext strong{font-size:14px}
+ .home423primary .home423tiletext small{font-size:11px}
+ .home423secondary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ .home423{gap:11px}
+ .home423profile{gap:10px;padding:16px 12px;border-radius:17px}
+ .home423profile .lineavatar{width:53px;height:53px;min-width:53px;flex-basis:53px;font-size:27px}
+ .home423profileedit{padding:8px;font-size:11px}
+ .home423primary{gap:8px}
+ .home423 .home423tile{padding:13px 10px;min-height:88px;gap:7px}
+ .home423 .home423tileicon{width:35px;height:35px;font-size:19px;border-radius:10px}
+ .home423 .home423tiletext strong{font-size:13px}
+ .home423 .home423tiletext small{font-size:10px}
+ .home423badge{top:6px;right:6px}
+ .home423recent{padding:12px}
+}
+</style><header><strong>✦ SHU HOUSE <small>4.23.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div></div></main>
+<script type="module" src="./shu-house-main.js?v=4.23.0"></script></html>
