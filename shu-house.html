@@ -82,7 +82,7 @@ html,body{touch-action:manipulation}button,a,summary,label,input,select,textarea
 .shu4132room .shu4135viewer[hidden]{display:none!important}
 .shu4132room .shu4160lowart::before{display:none!important}.shu4132room .shu4160lowart .shu4135art{display:none!important}
 .shu4175replybar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#dceefb;color:#23465e;border-left:4px solid #4c8dbb;border-radius:9px;flex-shrink:0}.shu4175replybar>div{flex:1;min-width:0}.shu4175replybar small,.shu4175quote small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#42637c}.shu4175replybar button{padding:5px 10px;margin:0}.shu4175quote{border-left:3px solid #699bba;padding:4px 7px;margin-bottom:5px;background:#ffffff50;border-radius:5px;font-size:12px;max-width:100%;overflow:hidden}</style><style>.g419listrow,.g419member,.g419candidate{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid #c9e8f5;flex-wrap:wrap}.g419listrow small{display:block;overflow-wrap:anywhere}.g419candidate input,.g419room input[type=checkbox]{width:20px!important;margin:4px}.g419room .linehead details{max-width:65%;position:relative}.g419room .linehead details>div{position:absolute;top:100%;right:0;width:min(340px,85vw);max-height:65dvh;overflow:auto;background:#233c58;color:white;padding:12px;border-radius:12px;z-index:20;box-shadow:0 5px 16px #0006}.g419room .linehead details>div small{color:#e1efff}.g419room .g419member span{flex:1;overflow-wrap:anywhere}.g419room .g419pin,.g419room .g419mentions:not(:empty),.g419mentionpicker{padding:5px 8px;background:#2c4869;color:white;border-radius:8px;flex-shrink:0;max-height:25dvh;overflow:auto}.g419room .g419feedback{color:#ffda9f;display:block;flex-shrink:0}.g419room .g419mentions button,.g419room .bubble button{font-size:11px;padding:5px 7px}.g419room .chatlog{min-height:0;flex:1}.g419room .bubble strong{display:block;font-size:12px;color:#355878}.g419room .linecompose input{color:#17334a}.g419room .g419pin{overflow-wrap:anywhere}.g419room .g419mentionpicker button{font-size:12px}</style><style>
-/* 4.20.0 – SHU HOUSE unified messaging. Only full-screen chat rooms and their list rows. */
+/* 4.21.0 – SHU HOUSE unified messaging. Only full-screen chat rooms and their list rows. */
 .chat420room{--chat-ink:#183850;--chat-own:#c9ecd9;--chat-bg:#dceef7;--chat-bar:#1d3d55;--chat-accent:#1685af;background:#152d43;color:#eef8ff;gap:8px;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .chat420room .linehead{min-height:54px;gap:7px;flex-wrap:nowrap;position:relative;z-index:4;padding:5px 6px;background:var(--chat-bar);border-radius:14px;box-shadow:0 2px 8px #10253c35}
 .chat420room .linehead>button,.chat420room .linehead>details>summary{margin:0;background:#315b73;color:#f6fcff;border-radius:10px;padding:9px 10px;font-size:12px;white-space:nowrap;cursor:pointer;list-style:none;flex-shrink:0}
@@ -157,5 +157,101 @@ html,body{touch-action:manipulation}button,a,summary,label,input,select,textarea
  .chat420room .linecompose button{padding:9px}
 }
 @media(prefers-reduced-motion:reduce){.chat420room .chat420highlight .chat420bubble{animation:none;outline:2px solid #eba647}}
-</style><header><strong>✦ SHU HOUSE <small>4.20.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div></div></main>
-<script type="module" src="./shu-house-main.js?v=4.20.0"></script></html>
+</style><style>
+/* 4.21.0 Local display settings, no asset or backend changes. */
+.chat421listbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chat421listbar h2{width:100%;margin-bottom:1px}
+.chat421listbar input{flex:1;min-width:120px;margin:0}
+.chat421listbar select{width:auto;margin:0;max-width:130px}
+[data-chat421list][hidden]{display:none!important}
+.chat421pin{font-size:13px;line-height:1;padding:4px;border-radius:10px;background:#dfeef7;flex-shrink:0}
+.chat421tools{display:flex;justify-content:flex-end;flex-shrink:0;gap:5px;min-height:24px}
+.chat420room .chat421tools button{font-size:12px;margin:0;padding:4px 11px;background:#315b73;border-radius:9px;color:#f4fbff}
+.chat421prefs{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 7px;background:#dceef8;color:#183850;border-radius:10px;flex-shrink:0}
+.chat421prefs[hidden],.chat421latest[hidden]{display:none!important}
+.chat420room .chat421prefs button{margin:0;padding:7px;font-size:12px;background:#316681}
+.chat420room .chat421prefs select{width:auto;max-width:110px;flex:1;min-width:55px;margin:0;padding:6px;background:#fff;color:#17334a;font-size:14px}
+.chat420room .chat421prefs small{font-size:11px;flex-basis:100%;color:#315b73;line-height:1}
+.chat420room .chat421prefs small:empty{display:none}
+.chat420room .chat421latest{align-self:flex-end;flex-shrink:0;margin:0;padding:5px 12px;background:#316681;font-size:12px;border-radius:20px;color:#fff}
+.shu4132room .shu4135stage .chat421latest{position:absolute;z-index:5;bottom:9px;right:9px}
+.chat420room .chat420log[data-chat421bg="sky"]{background:#d8edfb}
+.chat420room .chat420log[data-chat421bg="mint"]{background:#dcefe8}
+.chat420room .chat420log[data-chat421bg="night"]{background:#172c43}
+.chat420room .chat420log[data-chat421bg="plain"]{background:#f7fafc}
+.chat420room .chat420log[data-chat421bg="night"] .chat420sender,.chat420room .chat420log[data-chat421bg="night"] .chat420time{color:#dfecf6}
+.shu4132room .shu4135stage .chat420log[data-chat421bg="sky"]{background:#d8edfb68}
+.shu4132room .shu4135stage .chat420log[data-chat421bg="mint"]{background:#dcefe868}
+.shu4132room .shu4135stage .chat420log[data-chat421bg="night"]{background:#172c437c}
+.shu4132room .shu4135stage .chat420log[data-chat421bg="plain"]{background:#f7fafc7d}
+.chat420room .chat420log[data-chat421size="small"] .chat420row .chat420bubble,.shu4132room .chat420log.shu4133portrait[data-chat421size="small"] .chat420row .chat420bubble{font-size:12px}
+.chat420room .chat420log[data-chat421size="large"] .chat420row .chat420bubble,.shu4132room .chat420log.shu4133portrait[data-chat421size="large"] .chat420row .chat420bubble{font-size:18px}
+/* 4.22.1 — responsive dedicated group settings, scoped to the group room. */
+.g423dialog{position:fixed;inset:0;margin:auto;padding:0;width:min(780px,calc(100% - 36px));max-width:none;height:min(880px,calc(100dvh - 40px));max-height:calc(100dvh - 40px);overflow:hidden;background:#182f45;color:#f3f9ff;border:1px solid #53758c;border-radius:20px;box-shadow:0 18px 75px #06172480;font-size:15px;line-height:1.5;z-index:100;isolation:isolate}
+.g423dialog:not([open]){display:none}
+.g423dialog[open]{display:flex;flex-direction:column}
+.g423dialog::backdrop{background:#071827ab}
+.g423dialog.g423fallback{box-shadow:0 0 0 100vmax #071827ab,0 18px 75px #06172480}
+.g423header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:15px 20px;background:#22465f;border-bottom:1px solid #50728b}
+.g423dialog .g423title{min-width:0;margin:0;color:#f4fcff;font-size:21px;font-weight:750;overflow-wrap:anywhere}
+.g423body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#7199b3 #182f45;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.g423dialog .g423feedback{margin:0;padding:10px 20px;flex:0 0 auto;border-top:1px solid #54748b;color:#ffe4aa;background:#203f56;overflow-wrap:anywhere}
+.g423feedback:empty{display:none}
+.g423dialog .g423card,.g423dialog .g423overview{flex:0 0 auto;min-width:0;background:#223f57;border:1px solid #46677c;border-radius:15px;padding:16px}
+.g423dialog h3{margin:0 0 12px;color:#d3efff;font-size:17px;line-height:1.35}
+.g423dialog .g423overview,.g423dialog .g423memberhead,.g423dialog .g423inviterow,.g423dialog .g423imageRow{display:flex;align-items:center;gap:12px;min-width:0}
+.g423dialog .g423identity{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.g423dialog .g423identity strong{font-size:16px;line-height:1.35;color:#f5fbff}
+.g423dialog .g423overview .g423identity strong{font-size:19px}
+.g423dialog .g423identity p{margin:3px 0 0;color:#d5e7f2;font-size:14px;white-space:pre-wrap}
+.g423dialog small{color:#c8e2f3;font-size:13px}
+.g423dialog .lineavatar{display:grid;place-items:center;width:48px;height:48px;max-width:48px;max-height:48px;min-width:48px;min-height:48px;flex:0 0 48px;padding:0;border-radius:50%;overflow:hidden;font-size:22px;line-height:1;background:#d9eaf8;color:#3275a3}
+.g423dialog .lineavatar>img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:cover;border-radius:50%;aspect-ratio:1}
+.g423dialog .g423overview>.lineavatar{width:62px;height:62px;max-width:62px;max-height:62px;min-width:62px;min-height:62px;flex-basis:62px;font-size:29px}
+.g423dialog button{margin:0;padding:10px 13px;min-height:44px;min-width:0;max-width:100%;background:#315f7e;color:#f7fcff;border:1px solid #547d99;border-radius:10px;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;font-weight:650;text-align:center}
+.g423dialog button:hover{background:#3b7597}
+.g423dialog button:disabled{opacity:.55;cursor:wait}
+.g423dialog .g423close{flex-shrink:0;background:#355a71;min-width:82px}
+.g423dialog .g423actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.g423dialog .g423fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g423dialog .g423field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:#cde4f2}
+.g423dialog .g423field:nth-child(-n+2){grid-column:1/-1}
+.g423dialog input:not([type=checkbox]),.g423dialog textarea{display:block;width:100%;min-width:0;max-width:100%;margin:0;background:#f1f8fc;color:#173a52;border:1px solid #bdd8e9;border-radius:9px;padding:10px 12px;font-size:16px;line-height:1.4}
+.g423dialog textarea{resize:vertical;min-height:68px}
+.g423dialog input[type=file]{font-size:13px;padding:8px}
+.g423dialog input[type=file]::file-selector-button{border:0;border-radius:6px;background:#dcebf5;color:#17435e;padding:6px;margin-inline-end:5px;font:inherit;cursor:pointer}
+.g423dialog .g423imageRow{margin:12px 0;flex-wrap:wrap;background:#1b344a;border-radius:10px;padding:10px}
+.g423dialog .g423imageRow small{flex:1;min-width:110px}
+.g423dialog .g423check{display:flex;align-items:center;gap:9px;padding:8px 0 13px;cursor:pointer}
+.g423dialog .g423check input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:#1685af}
+.g423dialog .g423primary{width:100%;background:#137eab;color:#fff;border-color:#58a6c3}
+.g423dialog .g423danger{background:#56364b;border-color:#93617a;color:#ffe3ec}
+.g423dialog .g423danger:hover{background:#704354}
+.g423dialog .g423members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g423dialog .g419member.g423member{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:12px;margin:0;gap:10px;background:#1b344a;border:1px solid #46657d;border-radius:12px;flex-wrap:nowrap}
+.g423dialog .g423roles{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.g423dialog .g423role,.g423dialog .g423restricted{display:inline-block;border-radius:7px;padding:2px 7px;font-size:11px;line-height:1.45;background:#34546c;color:#e0f2ff}
+.g423dialog .g423role[data-role=owner]{background:#695a34;color:#fff0bd}
+.g423dialog .g423role[data-role=admin]{background:#2d625b;color:#e2fff6}
+.g423dialog .g423restricted{background:#623b4f;color:#ffdce8}
+.g423dialog .g423memberactions button{font-size:13px;padding:8px 5px}
+.g423dialog .g423invite{margin-top:12px;display:grid;gap:8px}
+.g423dialog .g423invite p{margin:0;color:#d5e7f2}
+.g423dialog .g423inviterow{padding:8px;background:#1b344a;border-radius:10px}
+@media(max-width:620px){
+ .g423dialog{width:calc(100% - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:15px}
+ .g423header{padding:12px 14px}
+ .g423body{padding:12px;gap:12px}
+ .g423dialog .g423title{font-size:19px}
+ .g423dialog .g423card,.g423dialog .g423overview{padding:12px}
+ .g423dialog .g423fields,.g423dialog .g423members{grid-template-columns:minmax(0,1fr)}
+ .g423dialog .g423feedback{padding:8px 14px}
+}
+@media(max-width:340px){
+ .g423body{padding:8px}
+ .g423dialog .g423card,.g423dialog .g423overview{padding:10px}
+ .g423dialog .g423actions{gap:6px}
+ .g423dialog button{padding:9px 6px;font-size:13px}
+}
+</style><header><strong>✦ SHU HOUSE <small>4.22.1</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div></div></main>
+<script type="module" src="./shu-house-main.js?v=4.22.1"></script></html>
