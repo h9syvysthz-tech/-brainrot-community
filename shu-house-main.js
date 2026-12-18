@@ -32,8 +32,8 @@ function startFamilyPresence(){if(local||!uid||profile?.presencePublic===false||
 function familyStatus(p,v){if(p.presencePublic===false)return ['非公開','#8295a2'];if(Object.values(v?.sessions||{}).some(x=>x===true))return ['オンライン','#159b56'];const t=v?.lastSeen;if(typeof t!=='number')return ['最終オンライン：不明','#8295a2'];const m=Math.max(0,Math.floor((Date.now()-t)/60000));return ['最終オンライン：'+(m<1?'たった今':m<60?m+'分前':m<1440?Math.floor(m/60)+'時間前':m<43200?Math.floor(m/1440)+'日前':'30日以上前'),'#8295a2'];}
 
 function open(){g419Start();startSocial();startFamilyPresence();pet411StartGlobal();$('login').hidden=true;$('app').hidden=false;$('who').replaceChildren(avatarFor(profile,'profileavatar'),document.createTextNode(' '+profile.name));status('');render()}
-function panel(title,parent=$('view')){let s=el('section','');s.append(el('h2',title));parent.append(s);return s}function field(p,v=''){let e=el('input','');e.placeholder=p;e.value=v;return e}function render(){g419Draw=g419RoomDraw=null;confirm477Cancel?.();clearInterval(familyClock);familyClock=null;crossFeedDraw=null;startCrossFeed();stop.forEach(f=>f());stop=[];let v=$('view');v.replaceChildren();$('nav').replaceChildren();$('nav').hidden=tab==='ホーム';for(let t of ['ホーム','チャット','タイムライン','ゲームセンター','オンライン対戦','SHU WORLD','紹介ホームページ','配布','マイページ','ニュース','通知',...(isAdmin?['管理']:[])]){let b=btn(t,()=>{if(t==='SHU WORLD'){world401Confirm();return}tab=t;if(t==='チャット'){chatPeer='';crossPeer='';}if(t==='フレンド')crossPeer='';render()});if(t==='チャット')b.id='chatnav';if(t===tab||(t==='チャット'&&['SHU AI','GROUP419','GROUPCREATE419'].includes(tab)))b.className='active';$('nav').append(b)}
-refreshBadge();if(tab==='ホーム'){home423Panel();w440Home();$('view').lastElementChild.classList.add('home423event');familyPanel();$('view').lastElementChild.classList.add('home423directory');}
+function panel(title,parent=$('view')){let s=el('section','');s.append(el('h2',title));parent.append(s);return s}function field(p,v=''){let e=el('input','');e.placeholder=p;e.value=v;return e}function render(){g419Draw=g419RoomDraw=null;confirm477Cancel?.();clearInterval(familyClock);familyClock=null;crossFeedDraw=null;startCrossFeed();stop.forEach(f=>f());stop=[];let v=$('view');v.replaceChildren();home424Nav();
+refreshBadge();if(tab==='ホーム'){home423Panel();w440Home();$('view').lastElementChild.classList.add('home423event');familyPanel();const directory=$('view').lastElementChild;directory.classList.add('home423directory');home424FoldFamily(directory);}
 if(tab==='マイページ'){let s=panel('プロフィール'),n=field('ニックネーム',profile.name),b=field('公開自己紹介文（従来の欄）',profile.bio),i=field('アイコン（絵文字）',profile.icon);let photo=profile.photo||'',preview=avatarFor(profile,'profileavatar largeavatar'),file=el('input','');file.type='file';file.accept='image/*';let photoBusy=false;file.onchange=async()=>{if(!file.files[0])return;photoBusy=true;try{photo=await profilePhoto(file.files[0]);preview.replaceChildren(...avatarFor({...profile,photo}).childNodes)}catch(e){status(e.message)}finally{photoBusy=false;file.value=''}};s.append(preview,el('p','プロフィール画像（正方形に切り抜き）'),file,btn('画像を削除',()=>{photo='';preview.textContent=i.value||'🌟'}));s.append(n,b,i,btn('保存',async()=>{if(photoBusy)throw Error('画像処理中です');if(!n.value.trim())throw Error('名前を入力');let next={presencePublic:profile.presencePublic!==false,...(profile.arenaUsername?{arenaUsername:profile.arenaUsername}:{}),...(profile.arenaUid?{arenaUid:profile.arenaUid}:{}),name:n.value.trim().slice(0,24),bio:b.value.slice(0,200),icon:i.value.slice(0,12)||'🌟',...(photo?{photo}:{})};await write('profiles/'+uid,next);profile=next;await syncCrossAvatar();open()}),btn('ログアウト',async()=>{chat421DraftClearOwner();crossDrafts.clear();await stopFamilyPresence();crossClear();if(!local)await signOut(auth);local=false;location.reload()}));let privacy=panel('オンライン状況の公開設定');privacy.append(el('p','公開すると登録メンバーにオンライン状況と最終オンライン時刻が表示されます。初期設定は公開です。非公開に切り替えることもできます。'),btn(profile.presencePublic!==false?'非公開にする':'公開する',async()=>{const owner=uid;if(profile.presencePublic!==false){await stopFamilyPresence();await write('profiles/'+owner+'/presencePublic',false);await write('familyPresence/'+owner,null);profile.presencePublic=false;}else{await write('profiles/'+owner+'/presencePublic',true);profile.presencePublic=true;startFamilyPresence();}render()}));let b2=panel('ブロック管理');watch('blocks/'+uid,r=>{b2.replaceChildren(el('h2','ブロック管理'));for(let id of Object.keys(r||{}))b2.append(el('p',id),btn('解除',async()=>{await write('blocks/'+uid+'/'+id,null);render()}))})}
 if(tab==='マイページ')intro302Panel();
 if(tab==='ゲームセンター'){let s=panel('🎮 GAME CENTER');watch('games',g=>{s.replaceChildren(el('h2','🎮 GAME CENTER'));let grid=el('div','');grid.className='grid';s.append(grid);for(let x of [...defaults.map((x,i)=>g?.['default'+i]?.name===x.name?{...x,...g['default'+i],url:i===0?(g['default'+i].url||x.url):x.url}:x),...Object.entries(g||{}).filter(([k])=>!k.startsWith('default')).map(([,x])=>x)]){let c=el('div','');c.className='card';let icon=el('div',({'STAR ARENA':'⭐','SCORE BATTLE':'🧠','爆弾を避けろ！':'💣','SHOOTING GAME':'🚀','NEON BEAT':'🎵','BLOCK BLAST':'🧩','NEON DASH':'⚡','勇者の冒険':'⚔️','NEON DODGE MEGA':'🌟'})[x.name]||'🎮');icon.className='game-icon';c.append(icon,el('h3',x.name),el('p',x.desc));if(x.name==='STAR ARENA'){let links=el('div','');links.className='arena-links';for(let [label,url] of [['📱 スマホ版','https://h9syvysthz-tech.github.io/-brainrot-community/stararena.html'],['💻 パソコン版','https://sites.google.com/view/star-arenabrosta/%E3%83%9B%E3%83%BC%E3%83%A0']]){let a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}c.append(links)}else if(/^https:\/\//.test(x.url)&&!x.url.endsWith('/games.html')){let a=el('a',x.url.endsWith('/games.html')?'ゲーム一覧から選ぶ ↗':'プレイ ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}else c.append(el('small','個別ゲームURLの設定待ち'));grid.append(c)} });/* removed extra reaction game */ let a=el('div','');let b=btn('スタート',()=>{b.disabled=true;b.textContent='待って…';setTimeout(()=>{let t=performance.now();b.disabled=false;b.textContent='今！';b.onclick=()=>{status(Math.round(performance.now()-t)+' ms');render()}},1000+Math.random()*2500)});a.append(b)}
@@ -49,15 +49,17 @@ if(tab==='GROUPCREATE419'&&!local)g419Create();
 if(tab==='SHU AI')shuAiPanel();
 if(tab==='通知')noticePanel();if(tab==='ニュース')newsPanel();
 if(tab==='タイムライン')timeline308Panel();
+if(tab==='MENU425')home425MenuPanel();
+home425Bottom();
 }
 
 let isAdmin=false,socialUid='',socialStops=[],peerStops=[],peers={},prefs={},reads={},logs={},notices=[],bans={},adminNews={},blocked={},sound=false;
 const pair=id=>[uid,id].sort().join('/');
 function notify(t){notices.unshift({t,time:Date.now()});notices=notices.slice(0,100);let e=el('div',t);e.className='toast';document.body.append(e);setTimeout(()=>e.remove(),4500);if(sound&&navigator.vibrate)navigator.vibrate(80)}
-function crossCount(id){return crossBlocks[id]||crossEdges[id]!=='accepted'||!crossLoaded[id]?0:Object.values(crossMessages[id]||{}).filter(m=>m.at>(crossReads[id]||0)&&(m.text||m.image)).length}function crossLatest(id){return [...Object.values(crossMessages[id]||{}),...Object.values(crossSent[id]||{})].sort((a,b)=>(b.at||0)-(a.at||0))[0]}function refreshBadge(){let n=crossLinked()?Object.keys(crossEdges).reduce((a,id)=>a+crossCount(id),0):0,e=$('chatnav');if(e){e.textContent='チャット';if(n){let b=el('span',String(n));b.className='navunread';e.append(b)}let requests= crossLinked()?Object.keys(crossIncoming).length:0;if(requests){let b=el('span','申請 '+requests);b.className='navunread';e.append(b)}}home423Refresh();}
+function crossCount(id){return crossBlocks[id]||crossEdges[id]!=='accepted'||!crossLoaded[id]?0:Object.values(crossMessages[id]||{}).filter(m=>m.at>(crossReads[id]||0)&&(m.text||m.image)).length}function crossLatest(id){return [...Object.values(crossMessages[id]||{}),...Object.values(crossSent[id]||{})].sort((a,b)=>(b.at||0)-(a.at||0))[0]}function refreshBadge(){home423Refresh();}
 function unread(id){return blocked[id]?0:Object.values(logs[id]||{}).filter(m=>m.from===id&&m.time>(reads[id]||0)).length}
 function sub(p,f,arr=socialStops){if(local){read(p).then(f);return}arr.push(onValue(ref(db,p),s=>f(s.val()||{}),e=>{if(p.startsWith('chat168/')||p.startsWith('read168/')){console.warn(p,e.code);return;}status(p+'：'+e.message)}))}
-function startSocial(){if(socialUid===uid)return;socialStops.forEach(f=>f());peerStops.forEach(f=>f());socialStops=[];peerStops=[];socialUid=uid;peers={};logs={};reads={};prefs={};blocked={};notices=[];isAdmin=!local&&uid==='ZmP2uo8UaDgHdyrcCgHBvxaw3O33';if(tab==='管理'&&!isAdmin)tab='ホーム';shu4164SyncRules();let newsSeen=null;sub('announcements',v=>{adminNews=v||{};let k=Object.keys(adminNews);if(newsSeen&&k.some(x=>!newsSeen.includes(x)))notify('📢 新しいお知らせ');newsSeen=k});let giveawaySeen=null;sub('giveaways240',v=>{const current=new Set();for(const [id,e] of Object.entries(v||{})){if(e.info?.state!=='done')current.add('open:'+id);if((e.info?.winners||[]).some(w=>w.uid===uid))current.add('win:'+id);if(giveawaySeen){if(current.has('open:'+id)&&!giveawaySeen.has('open:'+id))notify('🎁 配布開催：'+e.info.name);if(current.has('win:'+id)&&!giveawaySeen.has('win:'+id))notify('🎉 配布当選：'+e.info.name)}}giveawaySeen=current});}
+function startSocial(){if(socialUid===uid)return;socialStops.forEach(f=>f());peerStops.forEach(f=>f());socialStops=[];peerStops=[];socialUid=uid;peers={};logs={};reads={};prefs={};blocked={};notices=[];isAdmin=!local&&uid==='ZmP2uo8UaDgHdyrcCgHBvxaw3O33';if(tab==='管理'&&!isAdmin)tab='ホーム';shu4164SyncRules();let newsSeen=null;sub('announcements',v=>{adminNews=v||{};let k=Object.keys(adminNews);if(newsSeen&&k.some(x=>!newsSeen.includes(x)))notify('📢 新しいお知らせ');newsSeen=k});let giveawaySeen=null;sub('giveaways240',v=>{const current=new Set();for(const [id,e] of Object.entries(v||{})){if(e.info?.state!=='done')current.add('open:'+id);if((e.info?.winners||[]).some(w=>w.uid===uid))current.add('win:'+id);if(giveawaySeen){if(current.has('open:'+id)&&!giveawaySeen.has('open:'+id))notify('🎁 配布開催：'+e.info.name);if(current.has('win:'+id)&&!giveawaySeen.has('win:'+id))notify('🎉 配布当選：'+e.info.name)}}giveawaySeen=current});g425StartNotices();b426StartNotices();}
 
 function formatPlay479(ms){const sec=Math.max(0,Math.floor(Number(ms||0)/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+'時間 '+m+'分 '+sec%60+'秒'}
 // 4.15.3: NPC elapsed schedule time, separate from actual player statistics.
@@ -71,7 +73,7 @@ const SHU_CREAM_NPC_PROFILE4111=Object.freeze({id:'shu-cream-npc',name:'しゅ�
 const SHU_CREAM_INTRO41413=Object.freeze({"gender":"女","age":"15歳","height":"155cm","weight":"40kg","song":"j-pop","game":"STAR ARENA","hobby":"音楽、ゲームの話","artist":"なし","food":"シュークリーム","color":"水色・淡い紫","anime":"なし","character":"しゅうくりーむ","sport":"スポーツ全部苦手","skill":"歌・コミュニケーション","arena":"スノーベル","message":"SHU HOUSEの限定AIだよ！たくさんチャットしたりSHU WORLDでも会いに来てね！"});
 function familyCream4111Row(opened){const r=el('div','');r.className='familyrow family-cream4111';r.dataset.npc=SHU_CREAM_NPC_PROFILE4111.id;const icon=el('span','');icon.className='familyicon';const img=shu413Avatar('normal');img.alt=SHU_CREAM_NPC_PROFILE4111.name;icon.append(img);const info=el('div','');info.append(el('strong',SHU_CREAM_NPC_PROFILE4111.name));const badge=el('small','shu houseAI');badge.style.cssText='color:#087eb9;font-weight:700;margin-left:8px;white-space:nowrap';info.append(badge);const state=el('small','');state.className='cream4176presence';state.style.cssText='display:block;font-size:12px;margin-top:5px';cream4176PaintPresence(state);const pt=el('small',cream4153TimeText());pt.className='cream4153time';pt.title='日本時間7:00〜24:00の共通稼働時間です。0:00〜7:00は加算されません。';pt.style.cssText='display:block;font-size:12px;margin-top:4px;color:#426e88';info.append(state,pt,el('p',SHU_CREAM_NPC_PROFILE4111.bio));const intro=intro302Card(SHU_CREAM_INTRO41413,SHU_CREAM_NPC_PROFILE4111.id,opened);if(intro)info.append(intro);r.append(icon,info,btn('チャット',()=>{tab='SHU AI';chatPeer='';crossPeer='';render()}));return r}
 function familyPanel(){syncFamilyArenaName().catch(e=>status('family name同期失敗：'+e.message));let s=panel('family name'),q=field('ニックネームで検索'),list=el('div',''),all={},friends={},incoming={},presence={},presenceStops=new Map(),introductions={},introOpened=new Set(),playTimes479={},playOff479=new Map();s.append(el('p','登録メンバーの公開プロフィール · SHU WORLD累計プレイ時間（Ver.4.7.9以降）'),q,list);function draw(){list.replaceChildren();if(SHU_CREAM_NPC_PROFILE4111.name.toLowerCase().includes(q.value.trim().toLowerCase()))list.append(familyCream4111Row(introOpened));for(let [id,p] of Object.entries(all).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'ja'))){if(blocked[id]||!String(p.name||'').toLowerCase().includes(q.value.toLowerCase()))continue;let r=el('div','');r.className='familyrow';let icon=avatarFor(p,'familyicon');let info=el('div','');info.append(el('strong',p.name||'メンバー'));if(id===FAMILY_ADMIN_UID){let badge=el('small','管理者✅');badge.style.cssText='color:#087eb9;font-weight:700;margin-left:8px;white-space:nowrap';info.append(badge)}let arenaName=p.arenaUsername||'';if(crossLinked()&&p.arenaUid&&crossProfiles[p.arenaUid]?.username)arenaName=crossProfiles[p.arenaUid].username;if(id===uid&&crossLinked())arenaName=crossAuth.currentUser.email.split('@')[0];if(typeof arenaName==='string'&&/^[a-z0-9_-]{3,20}$/.test(arenaName)){let sub=el('small',arenaName);sub.style.cssText='display:block;font-size:12px;opacity:.75';info.append(sub)}let [label,color]=familyStatus(p,presence[id]);let state=el('small','● '+label);state.style.cssText='display:block;font-size:12px;margin-top:5px;color:'+color;info.append(state);const pt=el('small','SHU WORLD：'+(id!==uid&&p.presencePublic===false?'非公開':playTimes479[id]===undefined?'読み込み中…':playTimes479[id]===null?'取得できません':formatPlay479(playTimes479[id].totalMs||0)));pt.style.cssText='display:block;font-size:12px;margin-top:4px;color:#426e88';info.append(pt,el('p',p.bio||'自己紹介なし'));const intro=intro302Card(introductions[id],id,introOpened);if(intro)info.append(intro);r.append(icon,info);if(id===uid)r.append(el('small','自分'));else {let v=p.arenaUid;let valid=crossLinked()&&v&&v!==cu()&&crossProfiles[v]?.username===arenaName;if(!valid)r.append(btn('共通フレンド検索',()=>{tab='チャット';crossPeer='';render()}));else if(crossBlocks[v])r.append(el('small','ブロック中'));else if(crossEdges[v]==='accepted')r.append(btn('チャット',()=>{tab='チャット';crossPeer=v;crossEdit=null;crossOtherRead=0;render()}));else if(crossIncoming[v])r.append(btn('承認する',()=>crossRespond(v,true)));else if(crossEdges[v]){let b=btn('申請済み',()=>{});b.disabled=true;r.append(b)}else {let b=btn('フレンド申請',async()=>{b.disabled=true;try{if(!crossLinked())throw Error('連携ログインが必要です');await crossRequest(v)}finally{b.disabled=false}});r.append(b)}}if(id===FAMILY_ADMIN_UID)list.prepend(r);else list.append(r)}}q.oninput=draw;if(crossLinked())crossFeedDraw=draw;if(crossLinked())crossWatch('playerProfiles',v=>{crossProfiles=v;draw()});watch('profiles',v=>{all=v||{};for(const [id,off] of presenceStops){if((!all[id]||all[id].presencePublic===false)){off();presenceStops.delete(id);delete presence[id];}}for(const [id,p] of Object.entries(all)){if(p.presencePublic!==false&&!presenceStops.has(id)&&!local){presenceStops.set(id,onValue(ref(db,'familyPresence/'+id),snap=>{presence[id]=snap.val();draw()},()=>{delete presence[id];draw()}));}}for(const [id,off] of playOff479){if(!all[id]||(id!==uid&&all[id].presencePublic===false)){off();playOff479.delete(id);delete playTimes479[id]}}for(const [id,p] of Object.entries(all)){if((id===uid||p.presencePublic!==false)&&!playOff479.has(id)){if(local){playTimes479[id]={};continue}playOff479.set(id,onValue(ref(db,'world400/playTime479/'+id),snap=>{playTimes479[id]=snap.val()||{};draw()},()=>{playTimes479[id]=null;draw()}))}}draw()});stop.push(()=>{for(const off of presenceStops.values())off();presenceStops.clear();for(const off of playOff479.values())off();playOff479.clear()});let cream4153Offset=0;const tickCream=()=>{const now=Date.now()+cream4153Offset,pt=list.querySelector('.cream4153time'),state=list.querySelector('.cream4176presence');if(pt)pt.textContent=cream4153TimeText(now);if(state)cream4176PaintPresence(state,now)};if(!local)stop.push(onValue(ref(db,'.info/serverTimeOffset'),snap=>{cream4153Offset=Number(snap.val())||0;tickCream()},()=>{}));const cream4153Timer=setInterval(tickCream,1000);stop.push(()=>clearInterval(cream4153Timer));familyClock=setInterval(draw,60000);draw();tickCream();watch('publicIntro302',v=>{introductions=v||{};draw()});watch('friends/'+uid,v=>{friends=v||{};draw()});watch('requests/'+uid,v=>{incoming=v||{};draw()})}
-function noticePanel(){let s=panel('🔔 通知センター');s.append(btn(sound?'振動 OFF':'振動 ON',()=>{sound=!sound;render()}));for(let n of notices)s.append(el('p',new Date(n.time).toLocaleString()+' '+n.t));for(let n of Object.values(adminNews).reverse())s.append(el('p','📢 '+n.text))}
+function noticePanel(){let s=panel('🔔 通知センター');g425NoticeHistory(s);b426NoticeHistory(s);s.append(btn(sound?'振動 OFF':'振動 ON',()=>{sound=!sound;render()}));for(let n of notices)s.append(el('p',new Date(n.time).toLocaleString()+' '+n.t));for(let n of Object.values(adminNews).reverse())s.append(el('p','📢 '+n.text))}
 // Ver.3.0.8: timeline reactions and replies, attached to existing post IDs.
 function timeline308Panel(){
  const owner=uid, compose=panel('メンバー限定タイムライン'), input=el('textarea',''), list=panel('投稿一覧');
@@ -343,7 +345,7 @@ async function crossSendMessage(base,text,u,image=null){
  try{await cw(base+'/messages/'+id,{text,at:serverTimestamp(),edited:false,...(image?{image}:{})})}catch(e){throw Error('本文の登録失敗（messages）：'+e.message+'。送信間隔を空けて再試行してください');}
 }
 
-function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';latest.append(el('small','LATEST UPDATE · Ver.4.23.0'),el('h3','HOME & CHAT CLARITY'),el('p','ホーム画面をリニューアル。主要機能・最近のトーク・ライブイベントへのアクセスを整理し、3種類のチャットのメッセージ操作を独立したコンパクトなメニューへ変更しました。Firebaseの設定・ルールの変更は不要です。'));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
+function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
 
 let crossFeedKey='',crossFeedOff=[],crossFeedPeers=[],crossFeedDraw=null;
 function stopCrossFeed(){crossFeedOff.forEach(f=>f());crossFeedPeers.forEach(f=>f());crossFeedOff=[];crossFeedPeers=[];crossFeedKey='';crossFeedDraw=null;}
@@ -1777,8 +1779,8 @@ function question(i){return questions[((r.seed||0)+i*17)%200]}
 function lobby(){root.replaceChildren(el('p','友達と遊べる5種類の限定ゲーム。ルームコードを友達に共有できます。'));let grid=el('div','');grid.className='grid';root.append(grid);for(let [k,m] of Object.entries(modes)){let c=el('div','');c.className='card';c.append(el('h3',m[0]),el('p',`${m[3]}〜${m[1]}人`),act('公開ルーム作成',()=>create(k,true)),act('コード限定ルーム作成',()=>create(k,false)));grid.append(c)}let code=field('6桁のルームコード');root.append(code,act('参加',()=>join(code.value.trim().toUpperCase())),el('h3','公開ルーム'));let list=el('div','');root.append(list);get(ref(db,base)).then(x=>{if(room||!list.isConnected)return;for(let [id,v] of Object.entries(x.val()||{})){if(v.public&&v.phase==='wait'&&now()-v.created<3600000)list.append(act(`${modes[v.mode]?.[0]||v.mode} ${Object.keys(v.players||{}).length}人`,()=>join(id)))}}).catch(e=>status(e.message));}
 async function create(mode,pub){let id=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');let result=await tx(base+'/'+id,v=>v?undefined:{host:uid,mode,public:pub,phase:'wait',created:now(),players:{[uid]:{name:profile.name,ready:false}}});if(!result.committed)throw Error('再度作成してください');enter(id)}
 async function join(id){if(!/^[A-Z2-9]{6}$/.test(id))throw Error('コードを確認してください');let x=(await get(ref(db,base+'/'+id))).val();if(!x||x.phase!=='wait'||!modes[x.mode])throw Error('参加できません');if(!x.players?.[uid]&&Object.keys(x.players||{}).length>=modes[x.mode][1])throw Error('満員です');await set(ref(db,base+'/'+id+'/players/'+uid),{name:profile.name,ready:false});enter(id)}
-function enter(id){room=id;off?.();clearInterval(timer);off=onValue(ref(db,path()),x=>{let old=r?.phase;r=x.val();if(!r){leave(false);return}if(old!==r.phase||r.phase==='wait'||r.phase==='done')draw();});timer=setInterval(tick,150)}
-async function leave(remove=true){let p=path();off?.();off=null;clearInterval(timer);if(remove&&r?.phase==='wait'){if(r.host===uid)await set(ref(db,p),null);else await set(ref(db,p+'/players/'+uid),null)}room='';r=null;lobby()}
+function enter(id){room=id;root.classList.add('bn425immersive');home425SyncBottom();off?.();clearInterval(timer);off=onValue(ref(db,path()),x=>{let old=r?.phase;r=x.val();if(!r){leave(false);return}if(old!==r.phase||r.phase==='wait'||r.phase==='done')draw();});timer=setInterval(tick,150)}
+async function leave(remove=true){let p=path();off?.();off=null;clearInterval(timer);if(remove&&r?.phase==='wait'){if(r.host===uid)await set(ref(db,p),null);else await set(ref(db,p+'/players/'+uid),null)}room='';r=null;root.classList.remove('bn425immersive');lobby();home425SyncBottom();}
 async function start(){let a=ids();if(a.length<modes[r.mode][3]||a.length>modes[r.mode][1]||a.some(k=>k!==uid&&!r.players[k].ready))throw Error('人数・準備状況を確認してください');let players={};a.forEach((k,i)=>players[k]={x:1+(i*5)%14,y:1+(i*3)%10,alive:true,score:0});await update(ref(db,path()),{phase:'play',start:now()+3000,seed:Math.floor(Math.random()*200),state:{players,tiles:{},tick:0}})}
 function draw(){root.replaceChildren();if(!r)return;root.append(el('h3',modes[r.mode][0]+' · '+room),act('退出',()=>leave()));if(r.phase==='wait'){root.append(el('p','ルームコード：'+room),act('コードをコピー',()=>navigator.clipboard.writeText(room)));for(let k of ids())root.append(el('p',r.players[k].name+(k===r.host?' 👑':r.players[k].ready?' ✅':' 準備中')));root.append(act(r.players[uid]?.ready?'準備解除':'準備完了',()=>set(ref(db,path()+'/players/'+uid+'/ready'),!r.players[uid]?.ready)));if(r.host===uid)root.append(act('対戦開始',start));return}if(r.phase==='done'){root.append(el('h2','対戦結果'));for(let [k,p] of Object.entries(r.state?.players||{}).sort((a,b)=>b[1].score-a[1].score))root.append(el('p',`${r.players[k]?.name||'退出者'}：${p.score}点`));if(r.host===uid)root.append(act('再戦',()=>update(ref(db,path()),{phase:'wait',state:null,start:null,inputs:null})));return}head=el('p','');root.append(head);if(r.mode==='quiz'){quizBox=el('div','');root.append(quizBox);last=-1;return}canvas=el('canvas','');canvas.width=640;canvas.height=480;canvas.style.cssText='width:100%;max-width:640px;background:#14233a;border-radius:12px;touch-action:none';ctx=canvas.getContext('2d');root.append(canvas);controls=el('div','');controls.style.cssText='display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:6px';for(let k of ['','u','','l','d','r']){let b=el('button',({u:'↑',d:'↓',l:'←',r:'→'})[k]||'');b.style.cssText='height:56px;touch-action:none;font-size:24px';if(!k)b.style.visibility='hidden';b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(k);controls.append(b)}root.append(controls)}
 function tick(){if(!r||r.phase!=='play'||!root.isConnected)return;let elapsed=now()-r.start,sec=Math.max(0,Math.floor(elapsed/1000)),st=r.state;if(!st)return;head.textContent=elapsed<0?'開始まで '+Math.ceil(-elapsed/1000):'残り '+Math.max(0,modes[r.mode][2]-sec)+'秒';if(elapsed<0)return;let a=ids(),me=st.players[uid];if(r.mode==='quiz'){let n=Math.min(9,Math.floor(sec/15));if(last!==n){last=n;let q=question(n);quizBox.replaceChildren(el('h3',`第${n+1}問：${q.q}`));for(let v of q.a)quizBox.append(act(String(v),async()=>{await set(ref(db,path()+'/inputs/'+uid),{q:n,answer:v,at:now()});quizBox.replaceChildren(el('p','回答済み'))}))}}else{paint(st,a,sec);if(me?.alive&&keys.size&&!busy){let dx=Number(keys.has('r'))-Number(keys.has('l')),dy=Number(keys.has('d'))-Number(keys.has('u'));set(ref(db,path()+'/inputs/'+uid),{dx,dy,at:now()}).catch(e=>status(e.message))}}
@@ -1787,7 +1789,366 @@ if(r.mode==='color'){for(let [k,p] of Object.entries(next.players))p.score=Objec
 function hazard(x,y,sec){return sec>3&&sec%4===3&&(x===Math.floor(sec/4)%W||y===Math.floor(sec/3)%H)}
 function paint(st,a,sec){if(!ctx)return;ctx.clearRect(0,0,640,480);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=st.tiles[x+','+y];ctx.fillStyle=r.mode==='color'&&v?colors[a.indexOf(v)%10]:r.mode==='fall'&&v?(v<=st.tick?'#101827':'#ff9955'):r.mode==='neon'&&hazard(x,y,sec)?'#ff3866':r.mode==='neon'&&(sec+1)%4===3&&(x===Math.floor((sec+1)/4)%W||y===Math.floor((sec+1)/3)%H)?'#803c60':'#29435d';ctx.fillRect(x*40+1,y*40+1,38,38)}for(let [k,p] of Object.entries(st.players)){if(!p.alive)continue;if(r.mode==='hide'&&k!==uid&&k!==a[0]&&uid===a[0]&&Math.abs(p.x-st.players[uid].x)+Math.abs(p.y-st.players[uid].y)>4)continue;ctx.fillStyle=r.mode==='hide'&&k===a[0]?'#ff5577':colors[a.indexOf(k)%10];ctx.beginPath();ctx.arc(p.x*40+20,p.y*40+20,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='white';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText(k===uid?'YOU':(r.players[k]?.name||'').slice(0,6),p.x*40+20,p.y*40+6)}}lobby();}
 
-function giveawayPanel(){const section=panel('🎁 LIVE GIVEAWAY'), body=el('div','');section.append(body);let events={},offset=0,finishTimer=0,profiles={},historyOpen=false,historyLimit=20,disposed=false,creating=false;const frames=new Set(),pending=new Set();function clearDraw(){for(const f of frames)cancelAnimationFrame(f);frames.clear();clearTimeout(finishTimer);finishTimer=0;}function nextFrame(fn){const f=requestAnimationFrame(()=>{frames.delete(f);if(!disposed)fn()});frames.add(f);}function redrawAt(t){const delay=Math.max(50,t-now()+100);if(!finishTimer||t<finishTimerAt){clearTimeout(finishTimer);finishTimerAt=t;finishTimer=setTimeout(()=>{finishTimer=0;draw()},delay)}}let finishTimerAt=Infinity;const base='giveaways240';const weight=(e,k)=>{const w=e.weights?.[k];return typeof w==='number'&&w>=0&&w<=100?w:1};const eligible=(e)=>Object.entries(e.entries||{}).sort((a,b)=>a[0].localeCompare(b[0])).slice(0,e.info.limit).filter(([k])=>!e.removed?.[k]&&weight(e,k)>0&&!(e.info.winners||[]).some(w=>w.uid===k));const expanded=new Set();const now=()=>Date.now()+offset;const act=(label,fn,key=null)=>{const button=btn(label,async()=>{if(disposed||key&&pending.has(key)||button.disabled)return;if(key)pending.add(key);button.disabled=true;try{await fn()}catch(e){status(e.message)}finally{if(key)pending.delete(key);button.disabled=false;if(key&&!disposed)draw()}});return button;};const admin=!!isAdmin;
+// Ver.4.25.0 — free, deterministic giveaway campaigns; legacy events remain independent.
+const G425_PUBLIC='giveaways425',G425_PRIVATE='giveaways425Private';
+const G425_TYPES={all:'全員配布',first:'先着配布',anniversary:'記念配布',achievement:'実績配布',individual:'個別配布'};
+const g425Time=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const g425State=(i,t)=>i.state==='archived'?'archived':i.state==='closed'||t>=i.endsAt?'closed':t<i.startsAt?'scheduled':'open';
+const g425StateName={archived:'履歴',closed:'受付終了',scheduled:'開催予定',open:'受付中'};
+function g425Rows(publicData,privateData,admin=false,owner=uid){
+ const a=Object.entries(publicData||{}).filter(([,e])=>e?.info).map(([id,e])=>({id,e,path:G425_PUBLIC+'/'+id,recipient:''}));
+ const b=admin?Object.entries(privateData||{}):[[owner,privateData||{}]];
+ for(const [recipient,events] of b)for(const [id,e] of Object.entries(events||{}))if(e?.info)a.push({id,e,path:G425_PRIVATE+'/'+recipient+'/'+id,recipient});
+ return a.sort((a,b)=>b.e.info.createdAt-a.e.info.createdAt||a.path.localeCompare(b.path));
+}
+function g425Eligibility(e,owner,t,playMs=0){
+ const i=e.info;
+ if(e.claims?.[owner])return 'claimed';
+ const state=g425State(i,t);if(state!=='open')return state;
+ if(i.type==='achievement'&&playMs<i.minMinutes*60000)return 'achievement';
+ if(i.type==='first'&&Object.keys(e.slots||{}).length>=i.limit)return 'full';
+ return 'ready';
+}
+function g425Slot(e){for(let n=0;n<e.info.limit;n++)if(!e.slots?.['k'+n])return n;return -1;}
+function g425ClaimPatch(e,owner,name,ts){
+ const first=e.info.type==='first',n=first?g425Slot(e):-1;
+ if(first&&n<0)return null;
+ const claim={name,at:ts,slotIndex:n,slot:first?'k'+n:''};
+ return {['claims/'+owner]:claim,...(first?{['slots/k'+n]:owner}:{})};
+}
+async function g425Claim(row,owner){
+ const now=()=>Date.now()+g425ClockOffset;
+ for(let attempt=0;attempt<5;attempt++){
+  const e=await read(row.path);if(!e?.info)throw Error('この配布は終了しました。');
+  const play=e.info.type==='achievement'?Number((await read('world400/playTime479/'+owner))?.totalMs||0):0;
+  const state=g425Eligibility(e,owner,now(),play);
+  if(state==='claimed')return;
+  if(state!=='ready')throw Error(({full:'先着枠が埋まりました。',achievement:'参加条件をまだ満たしていません。'})[state]||'現在は受付期間外です。');
+  const patch=g425ClaimPatch(e,owner,String(profile.name),serverTimestamp());
+  try{await update(ref(db,row.path),patch);return;}catch(err){
+   if(e.info.type!=='first')throw err;
+   // A competing write may have taken this slot. Re-read; only retry if it actually changed.
+   const latest=await read(row.path);if(latest?.claims?.[owner])return;
+   const slot=patch['claims/'+owner].slot;
+   if(!latest?.slots?.[slot])throw err;
+  }
+ }
+ throw Error('受取が集中しています。もう一度お試しください。');
+}
+function g425NoticeItems(rows,owner,t){
+ const result=[];
+ for(const r of rows){const {e,path}=r,i=e.info,c=e.claims?.[owner],d=e.delivered?.[owner],start=Number(i.startsAt),close=Number(i.closedAt||i.endsAt);
+  const add=(k,at,msg)=>{if(Number.isFinite(at)&&at<=t)result.push({key:path+':'+k,at,msg});};
+  if(start>t&&i.state==='open')add('scheduled',i.createdAt,'🎁 開催予定：'+i.name);
+  else if(close>=start)add('open',start,'🎁 受付開始：'+i.name);
+  if(c)add('claim',c.at,'🎁 受取申請完了：'+i.name);
+  if(d)add('delivered',d,'✅ 景品受渡し完了：'+i.name);
+  if(i.resultAt&&i.result)add('result',i.resultAt,'📢 配布結果：'+i.name+' — '+i.result);
+  else if(close<=t)add('closed',close,'配布受付終了：'+i.name);
+ }
+ return result.sort((a,b)=>b.at-a.at||a.key.localeCompare(b.key)).slice(0,80);
+}
+let g425ClockOffset=0,g425NoticePublic={},g425NoticePrivate={},g425NoticeDraw=null;
+function g425StartNotices(){
+ if(local)return;
+ const owner=uid,last=new Set(),ready={public:false,private:false};let initialized=false;
+ g425NoticePublic={};g425NoticePrivate={};g425ClockOffset=0;
+ const refresh=()=>{
+  if(uid!==owner||!ready.public||!ready.private)return;
+  const items=g425NoticeItems(g425Rows(g425NoticePublic,g425NoticePrivate,false,owner),owner,Date.now()+g425ClockOffset);
+  if(initialized)for(const item of items.slice().reverse())if(!last.has(item.key))notify(item.msg);
+  for(const item of items)last.add(item.key);initialized=true;g425NoticeDraw?.();
+ };
+ const subscribe=(p,key,fn)=>socialStops.push(onValue(ref(db,p),s=>{if(uid!==owner)return;fn(s.val()||{});ready[key]=true;refresh()},()=>{ready[key]=true;refresh()}));
+ subscribe(G425_PUBLIC,'public',v=>g425NoticePublic=v);
+ subscribe(G425_PRIVATE+'/'+owner,'private',v=>g425NoticePrivate=v);
+ socialStops.push(onValue(ref(db,'.info/serverTimeOffset'),s=>{g425ClockOffset=Number(s.val()||0);refresh()}));
+ const timer=setInterval(refresh,15000);socialStops.push(()=>clearInterval(timer));
+}
+function g425NoticeHistory(parent){
+ if(local)return;
+ const s=el('div','');s.className='g425notice';parent.append(s);
+ const draw=()=>{if(!s.isConnected)return;s.replaceChildren(el('h3','🎁 配布のお知らせ'));const rows=g425NoticeItems(g425Rows(g425NoticePublic,g425NoticePrivate),uid,Date.now()+g425ClockOffset);if(!rows.length)s.append(el('p','配布のお知らせはありません。'));for(const n of rows)s.append(el('p',g425Time(n.at)+'　'+n.msg));};
+ g425NoticeDraw=draw;draw();stop.push(()=>{if(g425NoticeDraw===draw)g425NoticeDraw=null;});
+}
+// Ver.4.26.0 — free recreational live bingo; no wager, purchase, prize pool or payout.
+const B426_PATH='bingo426';
+const B426_LABEL={lobby:'参加受付中',running:'開催中',paused:'一時停止',ended:'終了'};
+const B426_LINES=[...Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>r*5+c)),...Array.from({length:5},(_,c)=>Array.from({length:5},(_,r)=>r*5+c)),[0,6,12,18,24],[4,8,12,16,20]];
+const b426Now=()=>Math.round(Date.now()+Number(g425ClockOffset||0));
+function b426RandomIndex(n){if(!Number.isInteger(n)||n<1)throw Error('番号の候補がありません');const a=new Uint32Array(1),limit=4294967296-(4294967296%n);do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n;}
+function b426Board(pick=b426RandomIndex){
+ const board={};for(let c=0;c<5;c++){const pool=Array.from({length:15},(_,i)=>c*15+i+1);for(let r=0;r<5;r++){const k='c'+(r*5+c);board[k]=r===2&&c===2?0:pool.splice(pick(pool.length),1)[0];}}return board;
+}
+function b426BoardValid(board){
+ if(!board||Object.keys(board).length!==25)return false;
+ for(let c=0;c<5;c++){const seen=new Set();for(let r=0;r<5;r++){const i=r*5+c,n=board['c'+i];if(i===12){if(n!==0)return false;continue;}if(!Number.isInteger(n)||n<c*15+1||n>(c+1)*15||seen.has(n))return false;seen.add(n);}}return true;
+}
+function b426Progress(board,calls={}){
+ if(!b426BoardValid(board))return {marked:[],lines:[],reach:0};
+ const marked=Array.from({length:25},(_,i)=>i===12||Number.isInteger(calls?.['n'+board['c'+i]]));
+ const lines=B426_LINES.filter(line=>line.every(i=>marked[i]));
+ return {marked,lines,reach:lines.length?0:B426_LINES.filter(line=>line.filter(i=>!marked[i]).length===1).length};
+}
+function b426Initial(interval,auto){return {phase:'lobby',rev:0,count:0,last:0,auto:!!auto,interval,startedAt:0,endedAt:0,nextAt:0};}
+function b426Step(g,cmd,t,pick=b426RandomIndex){
+ if(!g||!B426_LABEL[g.phase]||!Number.isSafeInteger(g.rev)||g.phase==='ended')return;
+ const next={...g,rev:g.rev+1};
+ if(cmd==='start'&&g.phase==='lobby'){next.phase='running';next.startedAt=t;next.nextAt=t+g.interval*1000;return next;}
+ if(cmd==='pause'&&g.phase==='running'){next.phase='paused';next.nextAt=0;return next;}
+ if(cmd==='resume'&&g.phase==='paused'){next.phase='running';next.nextAt=t+g.interval*1000;return next;}
+ if(cmd==='toggle'&&['running','paused'].includes(g.phase)){next.auto=!g.auto;next.nextAt=g.phase==='running'?t+g.interval*1000:0;return next;}
+ if(cmd==='end'){next.phase='ended';next.endedAt=t;next.nextAt=0;return next;}
+ if((cmd==='next'||cmd==='auto')&&g.phase==='running'){
+  if(cmd==='auto'&&(!g.auto||!g.nextAt||t<g.nextAt))return;
+  const pool=Array.from({length:75},(_,i)=>i+1).filter(n=>!Object.prototype.hasOwnProperty.call(g.calls||{},'n'+n));
+  if(!pool.length)return;
+  const n=pool[pick(pool.length)];next.count=g.count+1;next.last=n;next.calls={...(g.calls||{}),['n'+n]:next.count};next.nextAt=t+g.interval*1000;
+  if(next.count===75){next.phase='ended';next.endedAt=t;next.nextAt=0;}return next;
+ }
+}
+function b426Rows(data){return Object.entries(data||{}).filter(([,e])=>e?.info?.name&&B426_LABEL[e?.game?.phase]).sort((a,b)=>Number(b[1].info.createdAt||0)-Number(a[1].info.createdAt||0)||a[0].localeCompare(b[0]));}
+function b426NoticeItems(data,owner){
+ const rows=[];for(const [id,e] of b426Rows(data)){const {info:i,game:g}=e,entry=e.entries?.[owner];const add=(k,at,msg)=>{if(Number.isFinite(at)&&at>0)rows.push({key:id+':'+k,at,msg});};
+ add('created',i.createdAt,'🎊 ビンゴ参加受付：'+i.name);add('start',g.startedAt,'🎊 ビンゴ開催：'+i.name);
+ add('badge',entry?.completedAt,'🏅 ビンゴ達成バッジ：'+i.name);add('end',g.endedAt,'ビンゴ終了：'+i.name);}
+ return rows.sort((a,b)=>b.at-a.at||a.key.localeCompare(b.key)).slice(0,80);
+}
+let b426Cache={},b426Loaded=false,b426Error='',b426PanelDraw=null,b426NoticesDraw=null,b426Selected='',b426Generation=0;
+const b426AdminPending=new Set(),b426BadgePending=new Map(),b426AutoRetry=new Map();
+async function b426Control(id,cmd,expected,owner=uid){
+ if(local||!isAdmin||uid!==owner||b426AdminPending.has(id))return false;
+ b426AdminPending.add(id);
+ try{
+  const path=B426_PATH+'/'+id+'/game',snap=await read(path);
+  if(uid!==owner||!isAdmin||snap?.rev!==expected)return false;
+  const result=await runTransaction(ref(db,path),g=>{if(uid!==owner||g?.rev!==expected)return;return b426Step(g,cmd,b426Now());},{applyLocally:false});
+  return !!result.committed;
+ }finally{b426AdminPending.delete(id);}
+}
+async function b426Join(id,owner){
+ if(local||uid!==owner)throw Error('オンラインでログインしてください');
+ const e=await read(B426_PATH+'/'+id);if(uid!==owner)throw Error('アカウントが変わりました');
+ if(e?.entries?.[owner])return;
+ if(e?.game?.phase!=='lobby')throw Error('参加受付は終了しました');
+ try{await write(B426_PATH+'/'+id+'/entries/'+owner,{board:b426Board(),joinAt:serverTimestamp()});}
+ catch(err){if(!(await read(B426_PATH+'/'+id+'/entries/'+owner)))throw err;}
+}
+function b426RegisterBadges(owner){
+ if(uid!==owner||local)return;
+ for(const [id,e] of b426Rows(b426Cache)){const entry=e.entries?.[owner];
+  if(!entry||entry.completedAt||!b426Progress(entry.board,e.game.calls).lines.length)continue;
+  const key=owner+'/'+id,attempt=b426BadgePending.get(key)||0;
+  if(attempt>Date.now())continue;
+  b426BadgePending.set(key,Date.now()+30000);
+  write(B426_PATH+'/'+id+'/entries/'+owner+'/completedAt',serverTimestamp()).catch(()=>{});
+ }
+}
+function b426StartNotices(){
+ if(local)return;
+ const owner=uid,gen=++b426Generation,seen=new Set();let initial=true;
+ b426Cache={};b426Loaded=false;b426Error='';b426Selected='';b426BadgePending.clear();b426AutoRetry.clear();
+ const subscribed=onValue(ref(db,B426_PATH),snap=>{
+  if(uid!==owner||gen!==b426Generation)return;
+  b426Cache=snap.val()||{};b426Loaded=true;b426Error='';
+  const items=b426NoticeItems(b426Cache,owner);
+  for(const item of items.slice().reverse()){if(!initial&&!seen.has(item.key))notify(item.msg);seen.add(item.key);}initial=false;
+  b426RegisterBadges(owner);b426PanelDraw?.();b426NoticesDraw?.();
+ },()=>{if(uid!==owner||gen!==b426Generation)return;b426Loaded=true;b426Error='ライブビンゴの読み込みに失敗しました。Firebaseルールと通信状態を確認してください。';b426PanelDraw?.();b426NoticesDraw?.();});
+ const timer=setInterval(()=>{
+  if(uid!==owner||gen!==b426Generation||!b426Loaded||b426Error)return;
+  b426RegisterBadges(owner);
+  if(!isAdmin)return;
+  for(const [id,e] of b426Rows(b426Cache)){const g=e.game;if(g.phase==='running'&&g.auto&&g.nextAt>0&&b426Now()>=g.nextAt&&!b426AdminPending.has(id)&&!(b426AutoRetry.get(id)>Date.now())){
+   b426Control(id,'auto',g.rev,owner).then(ok=>{if(ok)b426AutoRetry.delete(id);else b426AutoRetry.set(id,Date.now()+3000);}).catch(()=>{b426AutoRetry.set(id,Date.now()+15000);});
+  }}
+ },1100);
+ socialStops.push(()=>{subscribed();clearInterval(timer);if(gen===b426Generation){b426Generation++;b426Cache={};b426Loaded=false;b426PanelDraw=null;b426NoticesDraw=null;}});
+}
+function b426NoticeHistory(parent){
+ if(local)return;
+ const block=el('div','');block.className='g425notice';parent.append(block);
+ const draw=()=>{if(!block.isConnected)return;block.replaceChildren(el('h3','🎊 ライブビンゴ'));const rows=b426NoticeItems(b426Cache,uid);if(!rows.length)block.append(el('p','ビンゴのお知らせはありません。'));for(const n of rows)block.append(el('p',g425Time(n.at)+'　'+n.msg));};
+ b426NoticesDraw=draw;draw();stop.push(()=>{if(b426NoticesDraw===draw)b426NoticesDraw=null;});
+}
+function b426Panel(){
+ const s=panel('🎊 LIVE BINGO'),owner=uid,admin=!!isAdmin;
+ s.classList.add('b426');s.append(el('p','仲間と同じ番号を楽しむ無料ビンゴ。完成した人全員に、このイベントの記念バッジを記録します。'));
+ if(local){s.append(el('p','オンラインにログインすると参加できます。'));return;}
+ let disposed=false,showHistory=false,historyLimit=10;const busy=new Set(),feedback=el('p',''),list=el('div',''),detail=el('div','');
+ feedback.className='b426feedback';feedback.setAttribute('role','status');list.className='b426list';detail.className='b426detail';
+ const action=(label,key,fn,secondary=false)=>{
+  const b=btn(label,async()=>{if(disposed||uid!==owner||busy.has(key))return;busy.add(key);b.disabled=true;feedback.textContent='';try{await fn();}catch(e){feedback.textContent=e?.message||String(e);}finally{busy.delete(key);b.disabled=false;if(!disposed)draw();}});
+  if(secondary)b.className='secondary';return b;
+ };
+ const label=(title,input)=>{const d=el('label','');d.append(el('strong',title),input);return d;};
+ if(admin){
+  const form=el('details','');form.className='b426manage';form.append(el('summary','＋ ビンゴイベントを作成'));
+  const name=field('例：クリスマス記念ビンゴ'),desc=field('イベント説明（任意）'),interval=field('発表間隔（秒）','8'),auto=el('input','');name.maxLength=80;desc.maxLength=300;interval.type='number';interval.min='5';interval.max='60';interval.step='1';auto.type='checkbox';auto.checked=true;
+  const autoLine=el('label','自動進行を有効にする');autoLine.className='b426check';autoLine.prepend(auto);
+  form.append(label('イベント名',name),label('説明',desc),label('番号の発表間隔（5〜60秒）',interval),autoLine,el('small','記念バッジはビンゴ達成者全員に表示されます。自動進行は管理者が接続中のときに動作します。'),action('参加受付を公開','create',async()=>{
+   const n=name.value.trim(),d=desc.value.trim(),sec=Number(interval.value);if(!n||n.length>80||d.length>300||!Number.isInteger(sec)||sec<5||sec>60)throw Error('イベント名と発表間隔を確認してください');
+   if(!await confirm477(n+' の無料ビンゴの参加受付を開始しますか？'))return;
+   const id=push(ref(db,B426_PATH)).key;
+   await update(ref(db,B426_PATH+'/'+id),{info:{name:n,desc:d,createdAt:serverTimestamp()},game:b426Initial(sec,auto.checked)});
+   b426Selected=id;name.value='';desc.value='';form.open=false;feedback.textContent='参加受付を公開しました。';
+  }));s.append(form);
+ }
+ s.append(feedback,list,detail);
+ function draw(){
+  if(disposed)return;
+  list.replaceChildren();detail.replaceChildren();
+  if(b426Error){list.append(el('p',b426Error));return;}
+  if(!b426Loaded){list.append(el('p','ビンゴイベントを読み込み中…'));return;}
+  const all=b426Rows(b426Cache),active=all.filter(([,e])=>e.game.phase!=='ended'),past=all.filter(([,e])=>e.game.phase==='ended');
+  if(!all.length){list.append(el('p','現在開催予定のビンゴはありません。'));return;}
+  if(!all.some(([k])=>k===b426Selected))b426Selected=(active[0]||past[0])?.[0]||'';
+  const cards=(items,container)=>{
+   for(const [id,e] of items){const g=e.game,mine=e.entries?.[owner],b=btn('',()=>{b426Selected=id;draw();detail.scrollIntoView?.({block:'nearest',behavior:'smooth'});});
+    b.className='b426event'+(id===b426Selected?' b426chosen':'');b.setAttribute('aria-pressed',String(id===b426Selected));const name=el('strong',e.info.name),state=el('small',B426_LABEL[g.phase]+(mine?.completedAt?' · 🏅 達成済み':mine?' · 参加済み':''));b.append(name,state);container.append(b);}
+  };
+  if(active.length){list.append(el('h3','開催中・参加受付'));cards(active,list);}
+  if(past.length){const old=el('details','');old.className='b426manage';old.open=showHistory||past.some(([k])=>k===b426Selected);old.ontoggle=()=>{if(old.isConnected)showHistory=old.open;};old.append(el('summary','過去のビンゴ（'+past.length+'件）'));cards(past.slice(0,historyLimit),old);if(past.length>historyLimit)old.append(btn('さらに表示',()=>{historyLimit+=10;showHistory=true;draw();}));list.append(old);}
+  const row=all.find(([id])=>id===b426Selected);if(!row)return;
+  const [id,e]=row,{info:i,game:g}=e,entries=e.entries||{},entry=entries[owner],progress=entry?b426Progress(entry.board,g.calls):null;
+  const head=el('div','');head.className='b426head';head.append(el('h3',i.name),el('span',B426_LABEL[g.phase]));detail.append(head);
+  if(i.desc)detail.append(el('p',i.desc));
+  const counts=el('p','参加者 '+Object.keys(entries).length+'人　｜　発表 '+g.count+' / 75');counts.className='b426counts';detail.append(counts);
+  if(g.phase==='lobby'){
+   if(entry)detail.append(el('p','参加済みです。開始をお待ちください。'));
+   else detail.append(action('無料で参加',id+':join',async()=>{if(await confirm477('参加すると、このイベントの専用ビンゴカードが1枚発行されます。参加しますか？'))await b426Join(id,owner);}));
+  }else if(!entry){detail.append(el('p','参加受付は終了しました。発表された番号は観覧できます。'));}
+  const current=el('div','');current.className='b426number';current.append(el('small','最新の番号'),el('strong',g.last?String(g.last):'—'));current.setAttribute('aria-live','polite');detail.append(current);
+  const timer=el('p','');timer.className='b426timer';timer.dataset.b426id=id;detail.append(timer);
+  if(entry&&progress){
+   const board=el('div','');board.className='b426board';board.setAttribute('aria-label','ビンゴカード（発表された番号を自動マーク）');
+   for(const letter of ['B','I','N','G','O']){const cell=el('div',letter);cell.className='b426letter';board.append(cell);}
+   const win=new Set(progress.lines.flat());
+   for(let pos=0;pos<25;pos++){const n=entry.board['c'+pos],marked=progress.marked[pos],cell=el('div',pos===12?'FREE':String(n));cell.className='b426cell'+(marked?' b426marked':'')+(win.has(pos)?' b426line':'');cell.setAttribute('aria-label',(pos===12?'中央のフリー枠':String(n))+(marked?' マーク済み':''));board.append(cell);}
+   detail.append(board);
+   const msg=el('p',progress.lines.length?(entry.completedAt?'🏅 BINGO！ 記念バッジ獲得':'🎉 BINGO！ 記念バッジを保存中'):'リーチ '+progress.reach+'列');msg.className='b426result'+(progress.lines.length?' b426success':'');detail.append(msg);
+   if(progress.lines.length&&!entry.completedAt)detail.append(action('バッジ保存を再試行',id+':badge',async()=>{if(uid!==owner)return;await write(B426_PATH+'/'+id+'/entries/'+owner+'/completedAt',serverTimestamp());},true));
+   if(progress.lines.length)detail.append(el('small','完成した列：'+progress.lines.length+'本　ビンゴは最後まで続けられます。'));
+  }
+  const history=Object.entries(g.calls||{}).sort((a,b)=>b[1]-a[1]),calls=el('div','');calls.className='b426calls';detail.append(el('h3','発表された番号'),calls);
+  if(!history.length)calls.append(el('small','まだ番号は発表されていません。'));
+  else for(const [n,index] of history){const chip=el('span',n.slice(1));chip.className='b426chip'+(index===g.count?' b426latest':'');calls.append(chip);}
+  if(admin){
+   const box=el('div','');box.className='b426manage';box.append(el('h3','管理者操作'),el('p','達成バッジ '+Object.values(entries).filter(x=>x?.completedAt).length+' / '+Object.keys(entries).length+'人'));
+   const control=(title,cmd,ask)=>action(title,id+':control',async()=>{if(ask&&!await confirm477(ask))return;const ok=await b426Control(id,cmd,g.rev,owner);if(!ok)feedback.textContent='進行状況が変わりました。最新の状態を確認してください。';},cmd==='toggle'||cmd==='end');
+   if(g.phase==='lobby')box.append(control('ビンゴ開始','start','参加受付を締め切り、ビンゴを開始しますか？'));
+   if(g.phase==='running')box.append(control('次の番号を発表','next'),control('一時停止','pause'));
+   if(g.phase==='paused')box.append(control('再開','resume'));
+   if(['running','paused'].includes(g.phase))box.append(control(g.auto?'手動進行に切替':'自動進行に切替','toggle'));
+   if(g.phase!=='ended')box.append(control('イベント終了','end','イベントを終了しますか？ カード・発表番号・記念バッジは保存されます。'));
+   detail.append(box);
+  }
+  updateTimer();
+ }
+ function updateTimer(){const node=detail.querySelector('.b426timer');if(!node)return;const g=b426Cache[node.dataset.b426id]?.game;if(!g)return;
+  node.textContent=g.phase==='running'?(g.auto?(g.nextAt>b426Now()?'次の発表まで 約'+Math.ceil((g.nextAt-b426Now())/1000)+'秒':'次の発表を待機中（管理者の接続が必要）'):'手動で次の番号を発表します'):g.phase==='paused'?'進行は一時停止中です':g.phase==='ended'?'イベント終了・記録を保存済み':'参加受付中';
+ }
+ b426PanelDraw=draw;draw();const timer=setInterval(updateTimer,500);
+ stop.push(()=>{disposed=true;clearInterval(timer);if(b426PanelDraw===draw)b426PanelDraw=null;});
+}
+
+function giveawayPanel(){b426Panel();g425Panel();giveawayLegacyPanel();}
+function g425Panel(){
+ const s=panel('🎁 GIVEAWAY PLUS'),owner=uid,admin=!!isAdmin;
+ s.classList.add('g425');s.append(el('p','無料配布の開催予定・受取申請・受渡し状況をまとめて確認できます。'));
+ if(local){s.append(el('p','オンラインにログインすると新しい配布を利用できます。'));return;}
+ let publicData={},privateData={},profiles={},playMs=0,filter='all',search='',disposed=false,loaded=0;
+ const pending=new Set(),expanded=new Set(),adminSearch={},resultDrafts={};let stateKey='';const now=()=>Date.now()+g425ClockOffset;
+ const controls=el('div',''),list=el('div',''),feedback=el('p','');controls.className='g425filters';feedback.className='g425feedback';feedback.setAttribute('role','status');list.className='g425list';
+ const action=(label,key,fn,secondary=false)=>{
+  const b=btn(label,async()=>{if(disposed||pending.has(key))return;pending.add(key);b.disabled=true;feedback.textContent='';try{await fn()}catch(err){feedback.textContent=err.message||String(err);}finally{pending.delete(key);b.disabled=false;if(!disposed)draw();}});
+  if(secondary)b.className='secondary';return b;
+ };
+ const label=(t,input)=>{const l=el('label','');l.append(el('strong',t),input);return l;};
+ const input=(t,v='',max=300)=>{const f=field(t,v);f.maxLength=max;return f;};
+ const select=(options)=>{const f=el('select','');for(const [value,title] of options){const o=el('option',title);o.value=value;f.append(o);}f.value=options[0][0];return f;};
+ let fillForm=null,refreshProfiles=null;
+ if(admin){
+  const form=el('details','');form.className='g425admin';form.append(el('summary','＋ 新規配布を作成'));
+  const name=input('配布名','',80),prize=input('景品の名称','',120),desc=input('説明・受渡し方法','',500);
+  const type=select(Object.entries(G425_TYPES));const limit=input('人数','20'),mins=input('累計プレイ時間（分）','30'),recipient=select([['','対象プレイヤーを選ぶ']]);limit.type=mins.type='number';limit.min=mins.min='1';limit.max='100';mins.max='120';limit.step=mins.step='1';
+  const start=input('受付開始'),end=input('受付終了');start.type=end.type='datetime-local';
+  const fmt=t=>{let d=new Date(t-datetimeOffset(t));return d.toISOString().slice(0,16);},datetimeOffset=t=>new Date(t).getTimezoneOffset()*60000;
+  const resetDates=()=>{const t=now();start.value=fmt(t);end.value=fmt(t+7*86400000);};resetDates();
+  const limitRow=label('先着上限（1〜100人）',limit),minsRow=label('SHU WORLD累計プレイ時間（1〜120分）',mins),targetRow=label('配布対象（1人）',recipient);
+  const toggles=()=>{limitRow.hidden=type.value!=='first';minsRow.hidden=type.value!=='achievement';targetRow.hidden=type.value!=='individual';};type.onchange=()=>{toggles();if(type.value==='anniversary'){const t=Date.parse(start.value);end.value=fmt((Number.isFinite(t)?t:now())+86400000);}};toggles();
+  refreshProfiles=()=>{const selected=recipient.value;recipient.replaceChildren();const o=el('option','対象プレイヤーを選ぶ');o.value='';recipient.append(o);for(const [k,v] of Object.entries(profiles).sort((a,b)=>String(a[1]?.name||'').localeCompare(String(b[1]?.name||''),'ja'))){const opt=el('option',String(v?.name||k)+' · '+k.slice(-5));opt.value=k;recipient.append(opt);}recipient.value=selected||'';};
+  const collect=()=>{
+   const t=type.value,n=name.value.trim(),p=prize.value.trim(),st=Date.parse(start.value),en=Date.parse(end.value),l=Number(limit.value),m=Number(mins.value);
+   if(!G425_TYPES[t]||!n||!p||n.length>80||p.length>120||!Number.isFinite(st)||!Number.isFinite(en)||en<=Math.max(st,now()))throw Error('配布名・景品・受付期間を確認してください。');
+   if(t==='first'&&(!Number.isInteger(l)||l<1||l>100))throw Error('先着上限は1〜100人です。');
+   if(t==='achievement'&&(!Number.isInteger(m)||m<1||m>120))throw Error('実績条件は1〜120分です。');
+   if(t==='individual'&&!profiles[recipient.value])throw Error('対象プレイヤーを選択してください。');
+   return {type:t,name:n,prize:p,desc:desc.value.trim().slice(0,500),startsAt:st,endsAt:en,limit:t==='first'?l:0,minMinutes:t==='achievement'?m:0,state:'open',createdAt:serverTimestamp()};
+  };
+  form.append(label('配布方式',type),label('配布名',name),label('景品',prize),label('説明・受渡し方法',desc),label('受付開始（端末の現地時刻）',start),label('受付終了（端末の現地時刻）',end),limitRow,minsRow,targetRow);
+  form.append(action('内容確認・公開','create',async()=>{const i=collect(),target=i.type==='individual'?recipient.value:'',targetText=target?'\n対象：'+profiles[target].name:'';
+   if(!await confirm477(G425_TYPES[i.type]+'\n'+i.name+'\n景品：'+i.prize+'\n受付：'+g425Time(i.startsAt)+' 〜 '+g425Time(i.endsAt)+targetText+(i.type==='first'?'\n先着：'+i.limit+'人':i.type==='achievement'?'\n累計プレイ時間：'+i.minMinutes+'分':'')+'\n\n無料配布として公開しますか？'))return;
+   await add(target?G425_PRIVATE+'/'+target:G425_PUBLIC,{info:i});name.value=prize.value=desc.value='';resetDates();form.open=false;feedback.textContent='配布を公開しました。';filter='all';draw();
+  }));
+  fillForm=r=>{const i=r.e.info;type.value=i.type;name.value=(i.name+'（再開催）').slice(0,80);prize.value=i.prize;desc.value=i.desc||'';limit.value=String(i.limit||20);mins.value=String(i.minMinutes||30);recipient.value=r.recipient||'';resetDates();toggles();form.open=true;form.scrollIntoView?.({block:'start',behavior:'smooth'});feedback.textContent='複製内容を編集してから公開できます。';};
+  s.append(form);
+ }
+ const searchBox=input('配布名・景品を検索','',80);searchBox.oninput=()=>{search=searchBox.value.trim().toLowerCase();draw();};
+ const filterButtons={};for(const [k,t] of [['all','すべて'],['open','受付中'],['scheduled','開催予定'],['mine','受取履歴'],['closed','終了・履歴']]){const b=btn(t,()=>{filter=k;draw()});filterButtons[k]=b;controls.append(b);}
+ s.append(controls,searchBox,feedback,list);
+ function draw(){
+  if(disposed)return;
+  for(const [k,b] of Object.entries(filterButtons)){b.classList.toggle('g425selected',k===filter);b.setAttribute('aria-pressed',String(k===filter));}
+  list.replaceChildren();const rows=g425Rows(publicData,privateData,admin,owner),t=now();stateKey=rows.map(r=>r.path+g425State(r.e.info,t)).join('|');
+  const visible=rows.filter(r=>{const i=r.e.info,state=g425State(i,t),mine=!!r.e.claims?.[owner];return (!search||[i.name,i.prize,i.desc,G425_TYPES[i.type]].some(x=>String(x||'').toLowerCase().includes(search)))&&(filter==='all'?(state!=='archived'||mine||admin):filter==='mine'?mine:filter==='closed'?['closed','archived'].includes(state):state===filter);});
+  const summary=el('div','');summary.className='g425summary';summary.append(el('span','受付中 '+rows.filter(r=>g425State(r.e.info,t)==='open').length),el('span','申請済み '+rows.filter(r=>r.e.claims?.[owner]).length));list.append(summary);
+  if(!visible.length)list.append(el('p',loaded<2?'配布データを読み込み中…':'該当する配布はありません。'));
+  for(const r of visible){
+   const e=r.e,i=e.info,state=g425State(i,t),mine=e.claims?.[owner],delivery=e.delivered?.[owner],elig=g425Eligibility(e,owner,t,playMs),card=el('article',''),head=el('div',''),meta=el('span',G425_TYPES[i.type]||'配布'),badge=el('span',g425StateName[state]);card.className='g425card';head.className='g425head';meta.className='g425type';badge.className='g425state g425'+state;head.append(meta,badge);card.append(head,el('h3',i.name),el('strong','🎁 '+i.prize));
+   if(i.desc)card.append(el('p',i.desc));
+   if(r.recipient)card.append(el('small','🔒 個別配布'+(admin?'：'+(profiles[r.recipient]?.name||r.recipient):'（あなた宛）')));
+   card.append(el('small','受付期間：'+g425Time(i.startsAt)+' 〜 '+g425Time(i.endsAt)));
+   if(i.type==='first'){const n=Object.keys(e.slots||{}).length,p=el('progress','');p.max=i.limit;p.value=n;card.append(el('p','先着枠：残り '+Math.max(0,i.limit-n)+' / '+i.limit+'人'),p);}
+   if(i.type==='achievement')card.append(el('p','条件：SHU WORLD 累計 '+i.minMinutes+'分以上（現在 '+Math.floor(playMs/60000)+'分）'));
+   if(i.result)card.append(el('p','📢 結果・お知らせ：'+i.result));
+   if(mine){const p=el('p',delivery?'✅ 受渡し完了 · '+g425Time(delivery):'✅ 受取申請済み · '+g425Time(mine.at)+'（管理者の受渡し待ち）');p.className='g425receipt';card.append(p);}
+   else if(elig==='ready'&&(!r.recipient||r.recipient===owner))card.append(action('無料で受取申請',r.path+':claim',async()=>{if(!await confirm477(i.prize+' の受取を申請しますか？（無料・1人1回）'))return;await g425Claim(r,owner);feedback.textContent='受取申請を記録しました。';}));
+   else if(elig==='full'||elig==='achievement')card.append(el('p',elig==='full'?'先着枠は終了しました。':'まだ条件を満たしていません。'));
+   if(admin){
+    const tools=el('details','');tools.className='g425manage';tools.open=expanded.has(r.path);tools.ontoggle=()=>{if(!tools.isConnected)return;tools.open?expanded.add(r.path):expanded.delete(r.path);};
+    const people=Object.entries(e.claims||{}).sort((a,b)=>a[1].at-b[1].at||a[0].localeCompare(b[0])),done=people.filter(([k])=>e.delivered?.[k]).length;
+    tools.append(el('summary','管理：申請 '+people.length+'件 / 受渡し '+done+'件'));
+    const buttons=el('div','');buttons.className='g425actions';
+    buttons.append(action('複製',r.path+':dup',()=>fillForm(r),true));
+    if(i.state==='open')buttons.append(action('受付終了',r.path+':close',async()=>{if(await confirm477('受付を終了しますか？ 申請済みの記録は残ります。'))await update(ref(db,r.path+'/info'),{state:'closed',closedAt:serverTimestamp()});},true));
+    if(i.state!=='archived'&&state==='closed')buttons.append(action('履歴へ移動',r.path+':archive',async()=>{if(await confirm477('履歴に移動しますか？ 受取・受渡し履歴は保持されます。'))await update(ref(db,r.path+'/info'),{state:'archived',closedAt:i.closedAt||serverTimestamp()});},true));
+    tools.append(buttons);
+    if(state==='closed'||state==='archived'){
+     const result=input('結果発表・受取案内',resultDrafts[r.path]??i.result??'',300);result.oninput=()=>{resultDrafts[r.path]=result.value;};
+     tools.append(label('結果・受取案内',result),action('お知らせを公開',r.path+':result',async()=>{const msg=result.value.trim();if(!msg)throw Error('お知らせを入力してください。');if(await confirm477('結果・受取案内を公開しますか？')){await update(ref(db,r.path+'/info'),{result:msg,resultAt:serverTimestamp()});delete resultDrafts[r.path];}},true));
+    }
+    const q=input('参加者名で検索',adminSearch[r.path]||'',80),peopleList=el('div','');q.oninput=()=>{adminSearch[r.path]=q.value;paintPeople()};tools.append(q,peopleList);
+    function paintPeople(){peopleList.replaceChildren();const matches=people.filter(([k,v])=>String(v.name||'').toLowerCase().includes(q.value.trim().toLowerCase()));if(!matches.length)peopleList.append(el('small','申請者なし'));
+     for(const [k,v] of matches){const p=el('div',''),copy=el('div','');p.className='g425person';copy.append(el('strong',v.name),el('small','申請：'+g425Time(v.at)+(e.delivered?.[k]?' · 受渡し済み':'')));p.append(copy);
+      if(!e.delivered?.[k])p.append(action('受渡し完了',r.path+':deliver:'+k,async()=>{if(await confirm477(v.name+' に景品を渡したことを記録しますか？'))await write(r.path+'/delivered/'+k,serverTimestamp());},true));peopleList.append(p);}
+    }paintPeople();card.append(tools);
+   }
+   list.append(card);
+  }
+ }
+ const subscribe=(p,fn,count=false)=>{let first=true;stop.push(onValue(ref(db,p),snap=>{if(disposed)return;if(first&&count)loaded++;first=false;fn(snap.val()||{});draw();},err=>{if(disposed)return;if(first&&count)loaded++;first=false;feedback.textContent='新配布の読み込みに失敗しました。Firebaseルールの更新状況を確認してください。';draw();}));};
+ subscribe(G425_PUBLIC,v=>publicData=v,true);
+ subscribe(admin?G425_PRIVATE:G425_PRIVATE+'/'+owner,v=>privateData=v,true);
+ subscribe('world400/playTime479/'+owner,v=>playMs=Number(v.totalMs||0));
+ if(admin)subscribe('profiles',v=>{profiles=v;refreshProfiles();});
+ stop.push(onValue(ref(db,'.info/serverTimeOffset'),snap=>{g425ClockOffset=Number(snap.val()||0);draw();}));
+ // Expiry is checked by rules; refresh only at a state boundary, not while a form is being edited.
+ const timer=setInterval(()=>{const key=g425Rows(publicData,privateData,admin,owner).map(r=>r.path+g425State(r.e.info,now())).join('|');if(key!==stateKey){stateKey=key;draw();}},5000);
+ stop.push(()=>{disposed=true;clearInterval(timer);});draw();
+}
+
+function giveawayLegacyPanel(){const section=panel('🎁 LIVE GIVEAWAY（従来の配布）'), body=el('div','');section.append(body);let events={},offset=0,finishTimer=0,profiles={},historyOpen=false,historyLimit=20,disposed=false,creating=false;const frames=new Set(),pending=new Set();function clearDraw(){for(const f of frames)cancelAnimationFrame(f);frames.clear();clearTimeout(finishTimer);finishTimer=0;}function nextFrame(fn){const f=requestAnimationFrame(()=>{frames.delete(f);if(!disposed)fn()});frames.add(f);}function redrawAt(t){const delay=Math.max(50,t-now()+100);if(!finishTimer||t<finishTimerAt){clearTimeout(finishTimer);finishTimerAt=t;finishTimer=setTimeout(()=>{finishTimer=0;draw()},delay)}}let finishTimerAt=Infinity;const base='giveaways240';const weight=(e,k)=>{const w=e.weights?.[k];return typeof w==='number'&&w>=0&&w<=100?w:1};const eligible=(e)=>Object.entries(e.entries||{}).sort((a,b)=>a[0].localeCompare(b[0])).slice(0,e.info.limit).filter(([k])=>!e.removed?.[k]&&weight(e,k)>0&&!(e.info.winners||[]).some(w=>w.uid===k));const expanded=new Set();const now=()=>Date.now()+offset;const act=(label,fn,key=null)=>{const button=btn(label,async()=>{if(disposed||key&&pending.has(key)||button.disabled)return;if(key)pending.add(key);button.disabled=true;try{await fn()}catch(e){status(e.message)}finally{if(key)pending.delete(key);button.disabled=false;if(key&&!disposed)draw()}});return button;};const admin=!!isAdmin;
 if(admin){const form=el('details','');form.className='card';const name=field('配布名'),prize=field('景品（無料参加）'),desc=field('説明'),limit=field('参加上限','100'),count=field('当選人数','1');limit.type=count.type='number';limit.min=count.min='1';limit.max=count.max='100';const labelled=(title,input)=>{const l=el('label',title);l.style.cssText='display:block;margin:12px 0 4px;font-weight:bold';l.append(input);return l};form.append(el('summary','⚙ 管理者：新しい配布を作成'),el('p','既存の配布を終了せずに追加できます。参加者・倍率・抽選・結果は配布ごとに独立しています。参加は無料です。'),labelled('配布名',name),labelled('景品',prize),labelled('説明',desc),labelled('最大参加人数（1〜100）',limit),labelled('当選人数',count),act('参加受付開始',async()=>{let l=Number(limit.value),c=Number(count.value);if(!name.value.trim()||!prize.value.trim()||!Number.isInteger(l)||!Number.isInteger(c)||l<1||l>100||c<1||c>l)throw Error('入力内容を確認してください（最大100人）');if(creating)return;creating=true;try{await add(base,{info:{name:name.value.trim().slice(0,80),prize:prize.value.trim().slice(0,120),desc:desc.value.slice(0,300),limit:l,count:c,state:'open',createdAt:serverTimestamp()}});name.value=prize.value=desc.value='';status('新しい配布の受付を開始しました。既存の配布はそのまま継続します。')}finally{creating=false}}));section.append(form)}
 function draw(){if(disposed)return;clearDraw();body.replaceChildren();let entries=Object.entries(events).filter(([,e])=>e?.info).sort((a,b)=>(b[1].info.createdAt||0)-(a[1].info.createdAt||0)||a[0].localeCompare(b[0]));const active=entries.filter(([,e])=>e.info.state!=='done'),past=entries.filter(([,e])=>e.info.state==='done');body.append(el('h3','開催中の配布（'+active.length+'件）'),el('p','参加受付中 '+active.filter(([,e])=>e.info.state==='open').length+'件 ／ 受付終了 '+active.filter(([,e])=>e.info.state==='closed').length+'件 ／ 抽選・結果確認 '+active.filter(([,e])=>e.info.state==='spin').length+'件'));if(!active.length)body.append(el('p','開催中の配布はありません'));const history=el('details','');history.open=historyOpen;history.ontoggle=()=>{if(history.isConnected)historyOpen=history.open};history.append(el('summary','過去の配布履歴（'+past.length+'件）'));body.append(history);for(const [id,event] of [...active,...past.slice(0,historyLimit)]){const info=event.info;if(!info)continue;const path=base+'/'+id, people=Object.entries(event.entries||{}).sort((a,b)=>a[0].localeCompare(b[0])), winners=info.winners||[], card=el('div','');card.className='card';if(info.state==='done')history.append(card);else body.insertBefore(card,history);const spinning=info.state==='spin'&&now()<info.start+info.duration;card.append(el('h3',info.name),el('p','景品：'+info.prize),el('p',info.desc||''));const labelState=el('p',({open:'参加受付中',closed:'受付終了',spin:spinning?'抽選中':'抽選結果確認',done:'配布終了'})[info.state]+' · '+people.length+'/'+info.limit+'人 · 当選人数 '+info.count+'人');labelState.style.cssText='font-weight:700;border-left:4px solid '+(info.state==='open'?'#21865e':spinning?'#9e6bc6':'#6c8498')+';padding:7px 10px;background:#f1f8fc';card.append(labelState);if(event.entries?.[uid])card.append(el('small','参加済み'));if(spinning)redrawAt(info.start+info.duration);if(info.state==='open'){if(event.entries?.[uid])card.append(act('参加を取り消す',()=>write(path+'/entries/'+uid,null)));else if(event.removed?.[uid])card.append(el('p','このイベントへの参加は取り消されました'));else card.append(act('無料で参加',async()=>{if(people.length>=info.limit)throw Error('満員です');await write(path+'/entries/'+uid,{name:profile.name.slice(0,24),at:serverTimestamp()})}));}if(admin){if(info.state==='open')card.append(act('受付終了',()=>write(path+'/info/state','closed')));if(info.state==='closed'||(info.state==='spin'&&now()>=info.start+info.duration)){const pool=eligible(event);if(pool.length&&winners.length<info.count)card.append(act('ルーレット開始',async()=>{const snap=await read(path);if(!snap||!['closed','spin'].includes(snap.info.state)||snap.info.state==='spin'&&now()<snap.info.start+snap.info.duration)throw Error('抽選中です');const old=snap.info.winners||[], pool=eligible(snap);if(!pool.length||old.length>=snap.info.count)throw Error('抽選終了');const units=pool.map(([k])=>Math.round(weight(snap,k)*10)),n=units.reduce((a,b)=>a+b,0),max=4294967296-4294967296%n;let r;do{r=crypto.getRandomValues(new Uint32Array(1))[0]}while(r>=max);r%=n;let index=0;while(r>=units[index])r-=units[index++];const result=await runTransaction(ref(db,path+'/info'),cur=>{if(!cur||cur.state!==snap.info.state||cur.start!==snap.info.start||(cur.winners||[]).length!==old.length)return;return {...cur,state:'spin',start:serverTimestamp(),duration:6500,pool:pool.map(([uid,v])=>({uid,name:v.name,weight:weight(snap,uid)})),index,winners:[...old,{uid:pool[index][0],name:pool[index][1].name}]};},{applyLocally:false});if(!result.committed)throw Error('この配布の状態が変わりました。再確認してください')},id+':spin'));card.append(act('配布終了',()=>write(path+'/info/state','done')))}if(info.state==='done')card.append(act('履歴削除',async()=>{if(await confirm477('この配布履歴を削除しますか？'))await write(path,null)}))}
 const pool=info.state==='spin'?info.pool||[]:eligible(event).map(([uid,v])=>({uid,name:v.name,weight:weight(event,uid)}));if(pool.length&&info.state!=='done'){const canvas=el('canvas','');canvas.width=600;canvas.height=600;canvas.style.cssText='width:100%;max-width:420px;display:block;margin:auto';card.append(canvas);const ctx=canvas.getContext('2d'), result=el('p','');card.append(result);function paint(){if(!canvas.isConnected)return;const t=info.state==='spin'?Math.max(0,Math.min(1,(now()-info.start)/info.duration)):0;const sum=pool.reduce((a,p)=>a+(p.weight??1),0),steps=pool.map(p=>2*Math.PI*(p.weight??1)/sum),starts=steps.map((_,i)=>steps.slice(0,i).reduce((a,b)=>a+b,0)),angle=info.state==='spin'?(Math.PI*12-starts[info.index]-steps[info.index]/2)*(1-Math.pow(1-t,3)):0;ctx.clearRect(0,0,600,600);for(let i=0;i<pool.length;i++){let step=steps[i],a=starts[i]+angle-Math.PI/2;ctx.beginPath();ctx.moveTo(300,300);ctx.arc(300,300,265,a,a+step);ctx.closePath();ctx.fillStyle=`hsl(${i*137.5%360} 65% 45%)`;ctx.fill();ctx.save();ctx.translate(300,300);ctx.rotate(a+step/2);ctx.fillStyle='white';ctx.font=`bold ${Math.min(23,Math.max(10,240/pool.length))}px sans-serif`;ctx.textAlign='right';ctx.fillText(pool[i].name.slice(0,14),250,4);ctx.restore()}ctx.beginPath();ctx.arc(300,300,270,0,Math.PI*2);ctx.lineWidth=9;ctx.strokeStyle='#e4b64b';ctx.stroke();ctx.beginPath();ctx.arc(300,300,38,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.fillStyle='#17466e';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText('SHU',300,306);ctx.fillStyle='#173e56';ctx.beginPath();ctx.moveTo(280,5);ctx.lineTo(320,5);ctx.lineTo(300,65);ctx.fill();if(info.state==='spin'){result.textContent=t<1?'抽選中…':'🎉 当選：'+pool[info.index]?.name;if(t<1)nextFrame(paint)}}paint()}
@@ -3579,7 +3940,7 @@ function g419Room(){const id=g419Id,owner=uid,path=G419+'/'+id,s=panel('グル�
   danger.append(role==='owner'?action('グループを解散',async()=>{if(!await confirm477('グループを解散しますか？履歴が削除されます。'))return;await g419Write(path,null);await g419Write(GI419+'/'+owner+'/'+id,null);closeSettings();tab='チャット';g419Id='';render();},'g423danger'):action('グループから退出',async()=>{if(!await confirm477('グループから退出しますか？'))return;await g419Write(GI419+'/'+owner+'/'+id,null);await g419Write(path+'/members/'+owner,null);closeSettings();tab='チャット';g419Id='';render();},'g423danger'));
   settingsBody.scrollTop=top;
  }
- function paint(){if(!live())return;const g=group();if(!g.meta){closeSettings();title.textContent='グループを読み込み中…';return;}title.textContent=g.meta.name+'（'+Object.keys(members).length+'）';const iconSig=String(g.meta.icon||'👥')+'|'+String(g.meta.photo||'');if(groupAvatar.dataset.iconSig!==iconSig){groupAvatar.dataset.iconSig=iconSig;groupAvatar.replaceChildren(...avatarFor({icon:g.meta.icon||'👥',photo:g.meta.photo}).childNodes);}if(ready&&!members[owner]){closeSettings();feedback.textContent='参加していないか、退出済みです。';sendBtn.disabled=input.disabled=true;log.replaceChildren();return;}sendBtn.disabled=input.disabled=!!members[owner]?.silenced;const near=!painted||log.scrollHeight-log.scrollTop-log.clientHeight<90,top=log.scrollTop,opened=new Set([...log.querySelectorAll('details[open][data-key]')].map(x=>x.dataset.key));const rows=g419Rows(g),term=search.hidden?'':chat421SearchNorm(search.value);log.replaceChildren();for(const m of rows){if(g419Blocked[m.from]||term&&!chat421SearchNorm(g419Text(m)+' '+g419Name(m.from,profiles)).includes(term))continue;const mine=m.from===owner,b=el('div','');b.className='bubble'+(mine?' mine':'');if(m.replyId&&!m.canceled){const q=el('div',''),target=g.messages?.[m.replyId];q.className='shu4175quote';q.append(el('strong',g419Name(m.replyUid,profiles)),el('small',target&&!g419Blocked[target.from]?g419Text(target).slice(0,120):'返信先は履歴外・非表示'));b.append(q);if(target&&!g419Blocked[target.from])chat420Quote(q,log,m.replyId);}if(!m.canceled&&(m.all||m.mentions)){const tags=el('small',[...(m.all?['@全員']:[]),...Object.keys(m.mentions||{}).map(u=>'@'+g419Name(u,profiles))].join(' '));tags.className='chat420mentions';b.append(tags);}b.append(document.createTextNode(g419Text(m)));if(!m.canceled&&m.image&&stickerValid168(m.image)){const im=el('img','');im.src=m.image;im.alt='スタンプ';im.style.maxWidth='120px';b.append(im);}const readers=Object.keys(reads).filter(u=>u!==owner&&members[u]&&Number(reads[u])>=m.at);const meta=el('small',(mine?'既読 '+readers.length+'\n':'')+chat420Time(m.at));if(mine&&readers.length){const rb=g419Button('既読者',()=>{feedback.textContent='既読：'+readers.map(u=>g419Name(u,profiles)).join('、');});rb.className='chat423readers';b.append(rb);}if(!m.canceled){const rr=reactions[m.id]||{},counts={};for(const [u,e] of Object.entries(rr))if(members[u]&&!g419Blocked[u])counts[e]=(counts[e]||0)+1;if(Object.keys(counts).length){const reactionsLabel=el('small',Object.entries(counts).map(([e,n])=>e+' '+n).join('　'));reactionsLabel.className='chat420reactions';b.append(reactionsLabel);}const menu=el('details','');menu.className='msgmenu';menu.dataset.key=m.id;menu.open=opened.has(m.id);menu.append(el('summary','…'),g419Button('返信',()=>{reply={id:m.id};paintReply();menu.open=false;input.focus();}));for(const em of ['👍','❤️','😂','🎉','😮'])menu.append(g419Button(em,()=>g419Write(path+'/reactions/'+m.id+'/'+owner,rr[owner]===em?null:em)));if(mine)menu.append(g419Button('送信取り消し',async()=>{if(await confirm477('送信を取り消しますか？'))await g419Write(path+'/messages/'+m.id,{from:owner,at:m.at,text:'',canceled:true});}));else menu.append(g419Button('ブロック',async()=>{if(await confirm477('このプレイヤーのグループ内の発言と通知を非表示にしますか？'))await g419Write('blocks/'+owner+'/'+m.from,true);}),g419Button('通報',async()=>{if(await confirm477('このメッセージを管理者に通報しますか？')){await set(push(g419Ref('groupReports419')),{uid:owner,group:id,message:m.id,from:m.from,text:g419Text(m).slice(0,300),at:serverTimestamp()});feedback.textContent='通報を送信しました';}}));if(mgr())menu.append(g419Button('ピン留め',()=>g419Write(path+'/pin',m.id)));chat421Copy(menu,g419Text(m));b.append(menu);}chat420Message(log,b,{key:m.id,at:m.at,mine,avatar:mine?null:avatarFor(profiles[m.from]),name:g419Name(m.from,profiles),meta});}log.scrollTop=near?log.scrollHeight:top;painted=true;refreshLocal();const pinned=g.messages?.[pinId];pin.hidden=!pinId||!pinned||pinned.canceled||g419Blocked[pinned.from];pin.textContent=pin.hidden?'':'📌 '+g419Text(pinned).slice(0,100);paintReply();if(settings.open&&(settingsDirty||settingsSig!==JSON.stringify([g.meta?.name,g.meta?.desc,g.meta?.icon,g.meta?.photo,g.meta?.inviteMembers,g.meta?.owner,g419Prefs[id]?.mute])))settingsPaint();if(!document.hidden&&rows.length&&members[owner]){const t=rows.at(-1).at;if(t>(Number(reads[owner])||0))runTransaction(g419Ref(path+'/reads/'+owner),x=>Math.max(Number(x)||0,t)).catch(()=>{});}}
+ function paint(){if(!live())return;const g=group();if(!g.meta){closeSettings();title.textContent='グループを読み込み中…';return;}title.textContent=g.meta.name+'（'+Object.keys(members).length+'）';const iconSig=String(g.meta.icon||'👥')+'|'+String(g.meta.photo||'');if(groupAvatar.dataset.iconSig!==iconSig){groupAvatar.dataset.iconSig=iconSig;groupAvatar.replaceChildren(...avatarFor({icon:g.meta.icon||'👥',photo:g.meta.photo}).childNodes);}if(ready&&!members[owner]){closeSettings();feedback.textContent='参加していないか、退出済みです。';sendBtn.disabled=input.disabled=true;log.replaceChildren();return;}sendBtn.disabled=input.disabled=!!members[owner]?.silenced;const near=!painted||log.scrollHeight-log.scrollTop-log.clientHeight<90,top=log.scrollTop,opened=new Set([...log.querySelectorAll('details[open][data-key]')].map(x=>x.dataset.key));const rows=g419Rows(g),term=search.hidden?'':chat421SearchNorm(search.value);log.replaceChildren();for(const m of rows){if(g419Blocked[m.from]||term&&!chat421SearchNorm(g419Text(m)+' '+g419Name(m.from,profiles)).includes(term))continue;const mine=m.from===owner,b=el('div','');b.className='bubble'+(mine?' mine':'');if(m.replyId&&!m.canceled){const q=el('div',''),target=g.messages?.[m.replyId];q.className='shu4175quote';q.append(el('strong',g419Name(m.replyUid,profiles)),el('small',target&&!g419Blocked[target.from]?g419Text(target).slice(0,120):'返信先は履歴外・非表示'));b.append(q);if(target&&!g419Blocked[target.from])chat420Quote(q,log,m.replyId);}if(!m.canceled&&(m.all||m.mentions)){const tags=el('small',[...(m.all?['@全員']:[]),...Object.keys(m.mentions||{}).map(u=>'@'+g419Name(u,profiles))].join(' '));tags.className='chat420mentions';b.append(tags);}b.append(document.createTextNode(g419Text(m)));if(!m.canceled&&m.image&&stickerValid168(m.image)){const im=el('img','');im.src=m.image;im.alt='スタンプ';im.style.maxWidth='120px';b.append(im);}const readCount=Object.keys(reads).filter(u=>u!==owner&&members[u]&&Number(reads[u])>=m.at).length;const meta=el('small',(mine?'既読 '+readCount+'\n':'')+chat420Time(m.at));if(!m.canceled){const rr=reactions[m.id]||{},counts={};for(const [u,e] of Object.entries(rr))if(members[u]&&!g419Blocked[u])counts[e]=(counts[e]||0)+1;if(Object.keys(counts).length){const reactionsLabel=el('small',Object.entries(counts).map(([e,n])=>e+' '+n).join('　'));reactionsLabel.className='chat420reactions';b.append(reactionsLabel);}const menu=el('details','');menu.className='msgmenu';menu.dataset.key=m.id;menu.open=opened.has(m.id);menu.append(el('summary','…'),g419Button('返信',()=>{reply={id:m.id};paintReply();menu.open=false;input.focus();}));for(const em of ['👍','❤️','😂','🎉','😮'])menu.append(g419Button(em,()=>g419Write(path+'/reactions/'+m.id+'/'+owner,rr[owner]===em?null:em)));if(mine)menu.append(g419Button('送信取り消し',async()=>{if(await confirm477('送信を取り消しますか？'))await g419Write(path+'/messages/'+m.id,{from:owner,at:m.at,text:'',canceled:true});}));else menu.append(g419Button('ブロック',async()=>{if(await confirm477('このプレイヤーのグループ内の発言と通知を非表示にしますか？'))await g419Write('blocks/'+owner+'/'+m.from,true);}),g419Button('通報',async()=>{if(await confirm477('このメッセージを管理者に通報しますか？')){await set(push(g419Ref('groupReports419')),{uid:owner,group:id,message:m.id,from:m.from,text:g419Text(m).slice(0,300),at:serverTimestamp()});feedback.textContent='通報を送信しました';}}));if(mgr())menu.append(g419Button('ピン留め',()=>g419Write(path+'/pin',m.id)));chat421Copy(menu,g419Text(m));b.append(menu);}chat420Message(log,b,{key:m.id,at:m.at,mine,avatar:mine?null:avatarFor(profiles[m.from]),name:g419Name(m.from,profiles),meta});}log.scrollTop=near?log.scrollHeight:top;painted=true;refreshLocal();const pinned=g.messages?.[pinId];pin.hidden=!pinId||!pinned||pinned.canceled||g419Blocked[pinned.from];pin.textContent=pin.hidden?'':'📌 '+g419Text(pinned).slice(0,100);paintReply();if(settings.open&&(settingsDirty||settingsSig!==JSON.stringify([g.meta?.name,g.meta?.desc,g.meta?.icon,g.meta?.photo,g.meta?.inviteMembers,g.meta?.owner,g419Prefs[id]?.mute])))settingsPaint();if(!document.hidden&&rows.length&&members[owner]){const t=rows.at(-1).at;if(t>(Number(reads[owner])||0))runTransaction(g419Ref(path+'/reads/'+owner),x=>Math.max(Number(x)||0,t)).catch(()=>{});}}
  g419RoomDraw=paint;watchRoom(path+'/members',v=>{members=v;ready=true;settingsDirty=true;});watchRoom(path+'/reads',v=>reads=v);watchRoom(path+'/reactions',v=>reactions=v);watchRoom(path+'/pin',v=>{pinId=typeof v==='string'?v:'';settingsDirty=true;});watchRoom('profiles',v=>{profiles=v;settingsDirty=true;});paint();}
 // Cross-game DM quote: preserve the existing text-only STAR ARENA wire format.
 function g419DmDecode(text){const m=String(text||'').match(/^返信: (自分|相手)\n> ([^\n]{1,80})\n\n([\s\S]*)$/);return m?{side:m[1],quote:m[2],body:m[3]}:null;}
@@ -3587,11 +3948,27 @@ function g419DmEncode(text,target){if(!target)return text;const quote=(g419DmDec
 
 function g419ReportsPanel(){const s=panel('グループチャット通報');watch('groupReports419',v=>{s.replaceChildren(el('h2','グループチャット通報'));for(const [id,r] of Object.entries(v||{}).sort((a,b)=>b[1].at-a[1].at).slice(0,100)){const item=el('div','');item.className='newsitem';item.append(el('strong','グループ '+r.group),el('p',r.text),el('small',new Date(r.at).toLocaleString('ja-JP')+' · 送信者ID '+r.from),g419Button('確認済み（削除）',async()=>{if(await confirm477('通報記録を削除しますか？'))await g419Write('groupReports419/'+id,null);}));s.append(item);}});}
 
+// Ver.4.23.1 — home return bar and collapsible member directory.
+let home424FamilyOpen=false;
+function home424Nav(){
+ const nav=$('nav');nav.replaceChildren();nav.className='home424nav';nav.hidden=tab==='ホーム';
+ if(nav.hidden)return;
+ const back=btn('‹ ホームへ戻る',()=>{tab='ホーム';chatPeer='';crossPeer='';crossEdit=null;g419Id='';render();if(typeof window!=='undefined')window.scrollTo(0,0);});
+ back.className='home424back';const label=el('span',({'SHU AI':'しゅうくりーむ','GROUP419':'グループチャット','GROUPCREATE419':'グループ作成','フレンド':'チャット','MENU425':'メニュー'})[tab]||tab);
+ label.className='home424pagetitle';nav.append(back,label);nav.setAttribute('aria-label','ページナビゲーション');
+}
+function home424FoldFamily(section){
+ if(!section)return;
+ const title=section.querySelector(':scope > h2'),fold=el('details',''),summary=el('summary','family name'),body=el('div','');
+ title?.remove();fold.className='home424familyfold';summary.className='home424familysummary';body.className='home424familybody';fold.open=home424FamilyOpen;
+ body.append(...section.childNodes);fold.append(summary,body);section.append(fold);
+ fold.addEventListener('toggle',()=>{if(fold.isConnected)home424FamilyOpen=fold.open;});
+}
 // Ver.4.23.0 HOME & CHAT CLARITY
 function home423Go(t){
  if(t==='SHU WORLD'){world401Confirm();return;}
  if(t==='チャット'){chatPeer='';crossPeer='';}
- tab=t;render();
+ tab=t;render();if(typeof window!=='undefined')window.scrollTo(0,0);
 }
 function home423Count(){
  let total=0,requests=0;
@@ -3612,8 +3989,11 @@ function home423Recent(){
  return out.sort((a,b)=>b.at-a.at).slice(0,3);
 }
 function home423Refresh(){
- const root=document.getElementById('home423');if(!root||!root.isConnected)return;
- const badge=root.querySelector('.home423badge'),requests=root.querySelector('.home423requests'),recent=root.querySelector('.home423recentlist'),count=home423Count();
+ const root=document.getElementById('home423'),bottom=$('bottom425nav');
+ if((!root||!root.isConnected)&&(!bottom||bottom.hidden))return;
+ const count=home423Count();if(bottom&&!bottom.hidden)home425Badge(bottom,count);
+ if(!root||!root.isConnected)return;
+ const badge=root.querySelector('.home423badge'),requests=root.querySelector('.home423requests'),recent=root.querySelector('.home423recentlist');
  if(badge){badge.hidden=!count.total;badge.textContent=count.total>99?'99+':String(count.total);}
  if(requests){requests.hidden=!count.requests;requests.textContent=count.requests+'件の申請・招待';}
  if(!recent)return;recent.replaceChildren();const entries=home423Recent();
@@ -3632,11 +4012,66 @@ function home423Panel(){
  const title=el('h2','メインメニュー'),grid=el('div','');grid.className='home423primary';root.append(title,grid);
  const primary=[['💬','チャット','char','トーク・グループ'],['🌍','SHU WORLD','world','街へ遊びに行く'],['🎮','ゲームセンター','game','ゲームを選ぶ'],['📰','タイムライン','feed','みんなの投稿']];
  for(const [icon,label,theme,desc] of primary){const b=btn('',()=>home423Go(label)),i=el('span',icon),copy=el('div','');i.className='home423tileicon';b.className='home423tile home423'+theme;copy.className='home423tiletext';copy.append(el('strong',label),el('small',desc));b.append(i,copy);if(label==='チャット'){const badge=el('span','');badge.className='home423badge';badge.hidden=true;badge.setAttribute('aria-label','未読メッセージ');b.append(badge);const req=el('small','');req.className='home423requests';req.hidden=true;copy.append(req);}grid.append(b);}
- const other=el('div','');other.className='home423secondary';for(const [icon,label] of [['⚔️','オンライン対戦'],['🎁','配布'],['🔔','通知'],['📣','ニュース'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理']]:[])]){
+ root.append(home425NewsCard());
+ const other=el('div','');other.className='home423secondary';for(const [icon,label] of [['⚔️','オンライン対戦'],['🎁','配布'],['🔔','通知'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理']]:[])]){
   const b=btn('',()=>home423Go(label)),i=el('span',icon);i.className='home423shortcuticon';b.append(i,el('span',label));other.append(b);
  }root.append(other);
  const recent=el('div',''),header=el('div',''),all=btn('すべて見る',()=>home423Go('チャット')),list=el('div','');recent.className='home423recent';header.className='home423sectionhead';list.className='home423recentlist';header.append(el('h2','最近のトーク'),all);recent.append(header,list);
  const cream=btn('',()=>home423Go('SHU AI')),creamInfo=el('div','');cream.className='home423cream';creamInfo.append(el('strong','しゅうくりーむ'),el('small','会話AIを開く'));cream.append(shu413Avatar('cover'),creamInfo,el('span','›'));root.append(recent,cream);home423Refresh();
+}
+
+// Ver.4.24.0 — portal navigation and latest update card.
+function home425Release(){return {version:'4.26.0',title:'LIVE BINGO',summary:'リアルタイムの無料ビンゴイベント',detail:'配布ページに5×5のライブビンゴを追加。参加カード・発表番号・達成バッジをFirebaseで同期し、管理者は開催・一時停止・自動進行を操作できます。達成者全員に記念バッジを記録します。既存の配布やチャットは引き続き利用できます。新しいFirebaseルールが必要です。'};}
+function home425NewsCard(){
+ const release=home425Release(),card=btn('',()=>home425Navigate('ニュース')),copy=el('div',''),arrow=el('span','›');
+ card.className='home425news';copy.className='home425newscopy';arrow.className='home425newsarrow';arrow.setAttribute('aria-hidden','true');
+ copy.append(el('small','最新アップデート'),el('strong','Ver.'+release.version+' '+release.title),el('span',release.summary));card.append(copy,arrow);return card;
+}
+function home425Navigate(dest){
+ if(dest==='SHU WORLD'){world401Confirm();return;}
+ if(dest===tab&&(dest!=='チャット'||!crossPeer)){if(typeof window!=='undefined')window.scrollTo(0,0);return;}
+ if(dest==='ホーム'||dest==='チャット'||dest==='MENU425'){chatPeer='';crossPeer='';crossEdit=null;g419Id='';}
+ home423Go(dest);
+}
+function home425Selected(){
+ if(tab==='ホーム')return 'ホーム';
+ if(['チャット','フレンド','SHU AI','GROUP419','GROUPCREATE419'].includes(tab))return 'チャット';
+ if(tab==='SHU WORLD')return 'SHU WORLD';
+ return 'MENU425';
+}
+function home425ShouldHide(){
+ const app=$('app'),view=$('view');
+ return !app||app.hidden||!view||['SHU WORLD','SHU AI','GROUP419'].includes(tab)||!!view.querySelector('.roomopen,.w401full,.bn425immersive');
+}
+function home425Badge(bottom,count){
+ const badge=bottom.querySelector('.bn425badge'),chat=bottom.querySelector('.bn425chatbtn');if(!badge||!chat)return;
+ const total=count.total+count.requests;badge.hidden=!total;badge.textContent=total>99?'99+':String(total);
+ chat.setAttribute('aria-label','チャット'+(total?'（未読 '+count.total+' 件、申請・招待 '+count.requests+' 件）':''));
+}
+function home425SyncBottom(){
+ const bottom=$('bottom425nav'),app=$('app');if(!bottom||!app)return;
+ const hide=home425ShouldHide();bottom.hidden=hide;app.classList.toggle('bn425space',!hide);
+ if(!hide){for(const b of bottom.querySelectorAll('button')){const active=b.dataset.dest===home425Selected();b.classList.toggle('bn425active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}home423Refresh();}
+}
+function home425Bottom(){
+ const bottom=$('bottom425nav');if(!bottom)return;
+ const inner=el('div','');inner.className='bn425inner';
+ for(const [dest,label,icon] of [['ホーム','ホーム','home'],['チャット','チャット','chat'],['SHU WORLD','WORLD','world'],['MENU425','メニュー','menu']]){
+  const b=btn('',()=>home425Navigate(dest)),glyph=el('span','');glyph.className='bn425icon bn425'+icon;glyph.setAttribute('aria-hidden','true');b.className='bn425tab';b.dataset.dest=dest;b.append(glyph,el('span',label));
+  if(dest==='チャット'){b.classList.add('bn425chatbtn');const badge=el('span','');badge.className='bn425badge';badge.hidden=true;badge.setAttribute('aria-hidden','true');b.append(badge);}
+  inner.append(b);
+ }bottom.replaceChildren(inner);home425SyncBottom();
+}
+function home425MenuPanel(){
+ const root=panel('メニュー');root.className='home425menupanel';
+ const groups=[
+  ['交流',[['💬','チャット'],['📰','タイムライン'],['🧁','しゅうくりーむ','SHU AI']]],
+  ['遊ぶ',[['🎮','ゲームセンター'],['⚔️','オンライン対戦'],['🌍','SHU WORLD'],['🎁','配布']]],
+  ['その他',[['👤','マイページ'],['🔔','通知'],['📣','ニュース'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理']]:[])]]
+ ];
+ for(const [title,entries] of groups){const section=el('div','');section.className='home425menugroup';section.append(el('h3',title));const list=el('div','');list.className='home425menulist';
+  for(const [icon,label,dest=label] of entries){const b=btn('',()=>home425Navigate(dest)),symbol=el('span',icon),arrow=el('span','›');symbol.className='home425menuicon';symbol.setAttribute('aria-hidden','true');arrow.className='home425menuarrow';arrow.setAttribute('aria-hidden','true');b.append(symbol,el('strong',label),arrow);list.append(b);}section.append(list);root.append(section);
+ }
 }
 
 // Ver.4.20.0 — shared presentation layer. No network writes or schema changes.
@@ -3648,14 +4083,16 @@ function chat420DmTarget(rows,m,quoted){if(!quoted)return '';const mine=(quoted.
 function chat423Menu(log,key){
  const row=chat420Find(log,key);return row&&!row.hidden?row.querySelector('.chat420menu'):null;
 }
+function chat424ClearSelection(){try{document.getSelection?.()?.removeAllRanges();}catch{}}
 function chat423OpenMenu(log,key){
  if(!log?.isConnected)return;
  const row=chat420Find(log,key),source=chat423Menu(log,key),room=log.closest('.chat420room');
  if(!row||!source||!room)return;
+ chat424ClearSelection();
  const original=[...source.querySelectorAll('button')];if(!original.length)return;
  const existing=room.querySelector('.chat423actiondialog');if(existing){existing.querySelector('.chat423dismiss')?.click();existing.remove();}
  const dialog=el('dialog',''),head=el('div',''),heading=el('h3','メッセージ操作'),dismiss=el('button','閉じる'),preview=el('div',''),contents=el('div',''),reacts=el('div',''),actions=el('div','');
- dialog.className='chat423actiondialog';dialog.setAttribute('aria-label','メッセージ操作');head.className='chat423actionhead';dismiss.type='button';dismiss.className='chat423dismiss';preview.className='chat423preview';contents.className='chat423actionbody';reacts.className='chat423reactiongrid';actions.className='chat423actiongrid';
+ dialog.className='chat423actiondialog';dialog.addEventListener('selectstart',e=>e.preventDefault());dialog.addEventListener('contextmenu',e=>e.preventDefault());dialog.setAttribute('aria-label','メッセージ操作');head.className='chat423actionhead';dismiss.type='button';dismiss.className='chat423dismiss';preview.className='chat423preview';contents.className='chat423actionbody';reacts.className='chat423reactiongrid';actions.className='chat423actiongrid';
  const bubble=row.querySelector('.chat420bubble'),sender=row.querySelector('.chat420sender')?.textContent||(row.classList.contains('chat420mine')?'自分':'相手'),body=bubble?.textContent?.trim()||'スタンプ';
  preview.append(el('strong',sender),el('p',body.slice(0,100)+(body.length>100?'…':'')));
  head.append(heading,dismiss);dialog.append(head,preview,contents);
@@ -3671,20 +4108,40 @@ function chat423OpenMenu(log,key){
  }
  if(reacts.childNodes.length)contents.append(reacts);if(actions.childNodes.length)contents.append(actions);
  room.append(dialog);try{dialog.showModal();}catch(e){dialog.open=true;dialog.classList.add('chat423fallback');}
- dismiss.focus({preventScroll:true});
+ dismiss.focus({preventScroll:true});chat424ClearSelection();
 }
 function chat420Actions(b,menu){
  if(!menu)return;menu.open=false;
  const summary=menu.querySelector('summary'),row=b.closest('.chat420row'),log=b.closest('.chat420log'),key=row?.dataset.chat420key;
- const open=()=>{if(log&&key)chat423OpenMenu(log,key);};
+ const open=()=>{if(log&&key&&b.isConnected){chat424ClearSelection();chat423OpenMenu(log,key);}};
  if(summary){summary.setAttribute('aria-label','メッセージ操作');summary.setAttribute('aria-haspopup','dialog');summary.addEventListener('click',e=>{e.preventDefault();menu.open=false;open();});}
- b.addEventListener('contextmenu',e=>{if(e.target.closest('a,button,input,.chat420jump'))return;e.preventDefault();open();});
- let timer=0,x=0,y=0,long=false;
- const clear=()=>{clearTimeout(timer);timer=0;};
- b.addEventListener('pointerdown',e=>{clear();long=false;if(e.pointerType!=='touch'||e.target.closest('a,button,input,.chat420jump'))return;x=e.clientX;y=e.clientY;timer=setTimeout(()=>{if(b.isConnected){long=true;open();}},520);});
- b.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)clear();});
- for(const type of ['pointerup','pointercancel','pointerleave'])b.addEventListener(type,clear);
- b.addEventListener('click',e=>{if(long){long=false;e.preventDefault();e.stopPropagation();}},true);
+ const interactive=e=>!!e.target?.closest?.('a,button,input,.chat420jump');
+ let press=null,lastTouch=0,suppressUntil=0,opening=false;
+ const start=(mode,id,x,y)=>{press={mode,id,x,y,at:Date.now()};lastTouch=Date.now()+900;};
+ const cancel=()=>{press=null;};
+ const moved=(x,y)=>!!press&&Math.hypot(x-press.x,y-press.y)>12;
+ const finish=(e,mode,id,x,y)=>{
+  if(!press||press.mode!==mode||press.id!==id)return;
+  const isLong=Date.now()-press.at>=500&&!moved(x,y);cancel();lastTouch=Date.now()+900;
+  if(!isLong)return;
+  e.preventDefault();e.stopPropagation();suppressUntil=Date.now()+750;chat424ClearSelection();
+  // Open only after the finger is lifted, so the native iOS selection gesture
+  // cannot continue into the newly created dialog. Scrolling retains its default.
+  if(opening)return;opening=true;setTimeout(()=>{opening=false;open();},0);
+ };
+ b.addEventListener('selectstart',e=>{e.preventDefault();chat424ClearSelection();});
+ b.addEventListener('contextmenu',e=>{if(interactive(e))return;e.preventDefault();if(press||Date.now()<lastTouch){chat424ClearSelection();return;}open();});
+ // Use real touch events when available; pointer events remain a fallback
+ // on touch-enabled platforms without the TouchEvent sequence.
+ b.addEventListener('touchstart',e=>{if(interactive(e)||e.touches.length!==1){cancel();return;}const t=e.touches[0];start('touch',t.identifier,t.clientX,t.clientY);},{passive:true});
+ b.addEventListener('touchmove',e=>{if(press?.mode!=='touch')return;const t=Array.from(e.touches).find(x=>x.identifier===press.id);if(e.touches.length!==1||!t||moved(t.clientX,t.clientY))cancel();},{passive:true});
+ b.addEventListener('touchend',e=>{if(press?.mode!=='touch')return;const t=Array.from(e.changedTouches).find(x=>x.identifier===press.id);if(t)finish(e,'touch',t.identifier,t.clientX,t.clientY);},{passive:false});
+ b.addEventListener('touchcancel',()=>{if(press?.mode==='touch')cancel();});
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!interactive(e)&&press?.mode!=='touch')start('pointer',e.pointerId,e.clientX,e.clientY);});
+ b.addEventListener('pointermove',e=>{if(press?.mode==='pointer'&&e.pointerId===press.id&&moved(e.clientX,e.clientY))cancel();});
+ b.addEventListener('pointerup',e=>finish(e,'pointer',e.pointerId,e.clientX,e.clientY));
+ for(const type of ['pointercancel','pointerleave'])b.addEventListener(type,e=>{if(press?.mode==='pointer'&&e.pointerId===press.id)cancel();});
+ b.addEventListener('click',e=>{if(Date.now()<suppressUntil&&!interactive(e)){e.preventDefault();e.stopPropagation();}},true);
 }
 function chat420Message(log,b,{key,at,mine=false,avatar=null,name='',meta=null}){
  const day=chat420Day(at),prev=log.lastElementChild;
@@ -3693,7 +4150,7 @@ function chat420Message(log,b,{key,at,mine=false,avatar=null,name='',meta=null})
  const content=el('div','');content.className='chat420content';
  if(!mine&&avatar){avatar.classList.add('chat420avatar');row.append(avatar);}
  if(name&&!mine){const title=el('div',name);title.className='chat420sender';content.append(title);}
- let menu=b.querySelector(':scope > .msgmenu');const readers=b.querySelector(':scope > .chat423readers');if(readers){if(!menu){menu=el('details','');menu.className='msgmenu';menu.append(el('summary','…'));}menu.append(readers);}
+ const menu=b.querySelector(':scope > .msgmenu');
  const side=el('div','');side.className='chat420side';
  if(meta){meta.classList.add('chat420time');side.append(meta);}
  if(menu){menu.classList.add('chat420menu');side.append(menu);}

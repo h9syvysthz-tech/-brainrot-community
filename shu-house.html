@@ -364,5 +364,155 @@ html,body{touch-action:manipulation}button,a,summary,label,input,select,textarea
  .home423badge{top:6px;right:6px}
  .home423recent{padding:12px}
 }
-</style><header><strong>✦ SHU HOUSE <small>4.23.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div></div></main>
-<script type="module" src="./shu-house-main.js?v=4.23.0"></script></html>
+/* 4.23.1: prevent native iOS callouts and selection only on messages/actions. */
+.chat420log .chat420bubble,
+.chat420log .chat420bubble *,
+.chat420room .chat420menu,
+.chat420room .chat420menu *,
+.chat420room>.chat423actiondialog,
+.chat420room>.chat423actiondialog *{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.chat420log .chat420bubble{touch-action:pan-y pinch-zoom}
+.chat420room>.chat423actiondialog input,
+.chat420room>.chat423actiondialog textarea{-webkit-user-select:text;user-select:text}
+/* A single return button replaces the old multi-row navigation on subpages. */
+nav.home424nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:14px;padding:8px 11px;border-radius:14px;background:#fafdff;margin:0 0 12px;min-width:0}
+nav.home424nav .home424back{flex:0 0 auto;border:1px solid #baddeb;border-radius:10px;background:#e5f4fb;color:#126486;font-weight:700;font-size:14px;min-height:42px;padding:9px 12px;margin:0;white-space:nowrap}
+nav.home424nav .home424back:hover{background:#d3eaf7}
+.home424pagetitle{font-size:15px;font-weight:700;color:#315d74;flex:1;min-width:0;text-align:right;overflow-wrap:anywhere}
+@media(max-width:540px){
+ nav.home424nav{padding:7px 9px;gap:8px}
+ nav.home424nav .home424back{font-size:13px;padding:8px 10px}
+ .home424pagetitle{font-size:13px}
+}
+/* Keep the existing profile search/list alive inside a native disclosure. */
+.home423directory{padding:0;overflow:hidden}
+.home424familyfold{margin:0}
+.home424familysummary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px;cursor:pointer;color:#204860;font-size:17px;line-height:1.4;font-weight:750;min-height:52px}
+.home424familysummary::-webkit-details-marker{display:none}
+.home424familysummary::after{content:"";display:block;width:9px;height:9px;border-right:2px solid #477b96;border-bottom:2px solid #477b96;transform:rotate(45deg);margin-right:4px;flex:0 0 9px}
+.home424familyfold[open]>.home424familysummary::after{transform:rotate(225deg)}
+.home424familysummary:focus-visible{outline:2px solid #45b9ee;outline-offset:-4px;border-radius:12px}
+.home424familyfold[open]>.home424familysummary{border-bottom:1px solid #d9ebf3}
+.home424familybody{padding:12px 17px 17px;min-width:0}
+.home424familybody>p{font-size:13px;color:#52798f;margin:0 0 8px}
+@media(max-width:430px){.home424familybody{padding:10px 12px 12px}}
+/* Ver.4.24.0 — dashboard latest update card. */
+.home423 .home425news{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:84px;text-align:left;margin:0;padding:15px 17px;background:#fff;color:#20465c;border:1px solid #badde9;border-left:4px solid #1685af;border-radius:15px;box-shadow:0 4px 14px #246a9710}
+.home425newscopy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.home425newscopy small{font-size:12px;color:#587b90;font-weight:650}
+.home425newscopy strong{font-size:17px;color:#17435e;line-height:1.35;overflow-wrap:anywhere}
+.home425newscopy>span{color:#648195;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.home425newsarrow{font-size:30px;color:#3786a4;line-height:1;flex-shrink:0}
+.home423 .home425news:hover{background:#f7fcff;border-color:#81bcd0}
+@media(max-width:430px){.home423 .home425news{padding:12px 14px;min-height:77px}.home425newscopy strong{font-size:15px}}
+/* Fixed, safe-area-aware navigation for standard app pages only. */
+#app.bn425space{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+#bottom425nav{position:fixed;z-index:60;inset:auto 0 0;display:block;margin:0;padding:5px max(8px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));border:0;border-top:1px solid #c2deeb;border-radius:0;background:#f8fcfff7;box-shadow:0 -3px 20px #17435e12;box-sizing:border-box;overscroll-behavior:contain;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#bottom425nav[hidden]{display:none!important}
+.w401playing #bottom425nav{display:none!important}
+.bn425inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:960px;margin:0 auto}
+#bottom425nav .bn425tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:56px;min-width:0;margin:0;padding:6px 3px 5px;background:transparent;color:#55788e;border:0;border-radius:12px;text-align:center;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#bottom425nav .bn425tab.bn425active{background:#e2f1f9;color:#087eb9;font-weight:750}
+#bottom425nav .bn425tab:hover:not(.bn425active){background:#f0f7fa}
+#bottom425nav .bn425tab:focus-visible{outline:2px solid #087eb9;outline-offset:-2px}
+.bn425icon{position:relative;display:block;width:23px;height:23px;color:inherit;flex:0 0 23px}
+.bn425icon::before,.bn425icon::after{content:"";position:absolute;box-sizing:border-box}
+.bn425home::before{width:15px;height:15px;top:1px;left:4px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:rotate(45deg);border-radius:2px}
+.bn425home::after{width:17px;height:14px;top:8px;left:3px;border:2px solid currentColor;border-top:0;border-radius:0 0 3px 3px;background:linear-gradient(currentColor,currentColor) center bottom/2px 6px no-repeat}
+.bn425chat::before{top:3px;left:2px;width:20px;height:16px;border:2px solid currentColor;border-radius:6px}
+.bn425chat::after{width:7px;height:7px;left:5px;top:14px;background:#f8fcff;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:skewY(-40deg)}
+.bn425active .bn425chat::after{background:#e2f1f9}
+.bn425world{border:2px solid currentColor;border-radius:50%}
+.bn425world::before{inset:-2px 4px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:50%}
+.bn425world::after{left:0;right:0;top:8px;border-top:2px solid currentColor}
+.bn425menu::before{width:7px;height:7px;top:3px;left:3px;background:currentColor;border-radius:2px;box-shadow:10px 0 currentColor,0 10px currentColor,10px 10px currentColor}
+.bn425badge{position:absolute;top:2px;left:calc(50% + 7px);min-width:18px;height:18px;line-height:18px;padding:0 4px;background:#168c70;border:1px solid #fff;border-radius:20px;color:#fff;font-weight:750;font-size:10px;text-align:center;white-space:nowrap}
+@media(min-width:700px){#bottom425nav .bn425tab{font-size:12px;min-height:57px}.bn425inner{gap:12px}}
+/* The menu tab makes every existing secondary destination reachable. */
+.home425menupanel{padding:18px;border-radius:17px}
+.home425menupanel h2{margin-bottom:16px}
+.home425menugroup+ .home425menugroup{margin-top:19px}
+.home425menugroup h3{font-size:14px;color:#55788e;margin:0 0 8px}
+.home425menulist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home425menulist button{display:flex;align-items:center;gap:10px;min-height:52px;min-width:0;margin:0;padding:10px 12px;border:1px solid #c7e2ed;background:#f5fbfe;color:#22516a;border-radius:12px;text-align:left}
+.home425menulist button:hover{background:#e8f5fb;border-color:#a9d4e5}
+.home425menuicon{display:grid;place-items:center;flex:0 0 33px;width:33px;height:33px;background:#e1f0f8;border-radius:9px;font-size:19px}
+.home425menulist strong{flex:1;min-width:0;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.home425menuarrow{font-size:24px;line-height:1;color:#5b95af}
+@media(max-width:540px){.home425menupanel{padding:15px}.home425menulist{grid-template-columns:minmax(0,1fr)}}
+
+/* GIVEAWAY PLUS — SHU HOUSE portal palette */
+.g425{padding:18px}
+.g425>p{margin:7px 0 16px;color:#55788e}
+.g425filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.g425filters button{margin:0;padding:10px 13px;background:#e5f3fa;color:#245c7c;border:1px solid #c9e4f0;border-radius:12px;flex:1 0 auto}
+.g425filters button.g425selected{background:#087eb9;color:white;border-color:#087eb9}
+.g425summary{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 12px}
+.g425summary span{padding:8px 12px;border:1px solid #c7e6f2;border-radius:12px;background:#edf8fc;font-size:13px;font-weight:700}
+.g425card{border:1px solid #c4e1ed;background:linear-gradient(155deg,#f6fcff,#fff);border-radius:18px;padding:17px;margin:12px 0;min-width:0}
+.g425card h3{margin:10px 0 8px;overflow-wrap:anywhere}
+.g425card p{margin:8px 0;white-space:pre-wrap}
+.g425card>small{display:block;margin-top:9px;overflow-wrap:anywhere}
+.g425head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.g425type,.g425state{font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;background:#e2f2fa;color:#225e7f}
+.g425state.g425open{background:#d9f3e6;color:#176347}
+.g425state.g425scheduled{background:#fff1d7;color:#805d13}
+.g425state.g425closed,.g425state.g425archived{background:#e8edf1;color:#526679}
+.g425card progress{width:100%;accent-color:#087eb9}
+.g425receipt{background:#e6f5ed;color:#20684e;padding:10px 12px;border-radius:10px}
+.g425admin,.g425manage{border:1px solid #c7e2ef;background:#edf7fc;border-radius:14px;padding:13px;margin:12px 0}
+.g425 summary{cursor:pointer;font-weight:750;padding:5px 0}
+.g425 label{display:block;margin:12px 0;color:#24546e}
+.g425 label[hidden]{display:none!important}
+.g425 label strong{display:block;font-size:13px}
+.g425actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.g425person{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #cce1ed;padding:9px 0}
+.g425person>div{min-width:0;overflow-wrap:anywhere;flex:1}
+.g425person small{display:block}
+.g425person button{font-size:12px;flex-shrink:0;margin:0}
+.g425feedback:empty{display:none}
+.g425feedback{color:#18678b;font-weight:650}
+.g425notice{border-bottom:1px solid #c9e5ef;margin-bottom:14px;padding-bottom:8px}
+@media(max-width:540px){.g425{padding:12px}.g425card{padding:13px}.g425filters button{padding:9px 10px;font-size:13px}.g425person{align-items:flex-start;flex-wrap:wrap}}
+
+/* LIVE BINGO — free cooperative event, portal palette */
+.b426{padding:18px;min-width:0}
+.b426>p{margin-top:6px;color:#55788e}
+.b426list{display:grid;gap:7px;margin:12px 0}
+.b426list h3{margin:7px 0 0;font-size:15px}
+.b426event{display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#edf7fc;color:#24546e;border:1px solid #c6e4ef;padding:12px 14px;margin:0;border-radius:13px;text-align:left;width:100%;min-width:0}
+.b426event strong{overflow-wrap:anywhere}
+.b426event small{font-size:12px;color:#52748a}
+.b426event.b426chosen{border-color:#087eb9;background:#dff3ff;box-shadow:inset 0 0 0 1px #087eb9}
+.b426detail:not(:empty){border:1px solid #c7e2ef;border-radius:18px;padding:16px;background:linear-gradient(150deg,#f5fcff,#fff)}
+.b426head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between}
+.b426head h3{margin:0;overflow-wrap:anywhere;min-width:0}
+.b426head span{background:#e1f1f9;color:#225e7f;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+.b426counts{color:#50758b;font-size:14px;font-weight:650}
+.b426number{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:105px;border-radius:16px;background:linear-gradient(145deg,#d6efff,#e9f6fd);margin:10px 0;color:#087eb9}
+.b426number strong{font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}
+.b426timer{text-align:center;font-size:13px;color:#50758b;min-height:20px;margin:4px 0 12px}
+.b426board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:420px;margin:12px auto}
+.b426letter{text-align:center;color:#087eb9;font-size:20px;font-weight:850;padding:3px 0}
+.b426cell{aspect-ratio:1;display:grid;place-content:center;min-width:0;border:1px solid #c7dfeb;border-radius:12px;background:#edf5fa;color:#274d63;font-size:clamp(13px,4.5vw,24px);font-weight:800;font-variant-numeric:tabular-nums;user-select:none}
+.b426cell.b426marked{background:#ccebdc;border-color:#91cdb0;color:#176b45}
+.b426cell.b426line{background:#b9e2cb;border:2px solid #27835a;color:#145c3e}
+.b426result{text-align:center;padding:10px;background:#edf7fc;border-radius:12px;font-weight:750}
+.b426result.b426success{background:#e3f6ea;color:#176b45;border:1px solid #a9d9bd}
+.b426calls{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.b426chip{background:#e8f3f9;color:#285d79;font-weight:700;padding:7px 9px;min-width:32px;text-align:center;border-radius:9px;font-variant-numeric:tabular-nums}
+.b426chip.b426latest{background:#087eb9;color:#fff}
+.b426manage{border:1px solid #c7e2ef;background:#edf7fc;border-radius:14px;padding:12px;margin:10px 0}
+.b426manage summary{cursor:pointer;font-weight:750;padding:5px 0}
+.b426manage button{margin:4px 3px 4px 0}
+.b426manage label{display:block;margin:10px 0;color:#24546e}
+.b426manage label strong{font-size:13px}
+.b426manage .b426check{display:flex;align-items:center;gap:8px}
+.b426check input{width:auto;min-width:18px;min-height:18px;margin:0;accent-color:#087eb9}
+.b426feedback{color:#18678b;font-weight:650}
+.b426feedback:empty{display:none}
+@media(max-width:540px){.b426{padding:12px}.b426detail:not(:empty){padding:12px}.b426board{gap:5px}.b426cell{border-radius:9px}.b426number strong{font-size:43px}}
+</style><header><strong>✦ SHU HOUSE <small>4.26.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.26.0"></script></html>
