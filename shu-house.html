@@ -514,5 +514,67 @@ nav.home424nav .home424back:hover{background:#d3eaf7}
 .b426feedback{color:#18678b;font-weight:650}
 .b426feedback:empty{display:none}
 @media(max-width:540px){.b426{padding:12px}.b426detail:not(:empty){padding:12px}.b426board{gap:5px}.b426cell{border-radius:9px}.b426number strong{font-size:43px}}
-</style><header><strong>✦ SHU HOUSE <small>4.26.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
-<script type="module" src="./shu-house-main.js?v=4.26.0"></script></html>
+
+/* Admin broadcast — top-centred announcement, distinct from chat toasts. */
+.admin427banner{position:fixed;z-index:2147483001;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94vw,760px);max-height:min(44vh,360px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px;padding:15px 14px 17px;background:linear-gradient(145deg,#12364c,#1b6581);color:#fff;border:1px solid #8bcae0;border-left:4px solid #9cdef0;border-radius:16px;box-shadow:0 10px 34px #0b31465c;text-align:left;pointer-events:none;animation:admin427in .22s ease-out}
+@keyframes admin427in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+.admin427icon{display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff36;border-radius:12px;width:45px;height:45px;font-size:25px;margin-top:1px}
+.admin427body{min-width:0;max-height:calc(min(44vh,360px) - 35px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin}
+.admin427title{display:block;color:#c3edf9;font-size:13px;font-weight:750;letter-spacing:.035em;margin:0 0 6px}
+.admin427message{margin:0!important;color:#fff;font-size:clamp(17px,3.9vw,22px);font-weight:750;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.admin427close{pointer-events:auto;margin:0;padding:0;width:33px;height:33px;display:grid;place-items:center;background:#ffffff20;color:#fff;border:1px solid #ffffff45;border-radius:9px;font-size:22px;line-height:1}
+.admin427showing .pet411notice{top:calc(max(12px,env(safe-area-inset-top)) + var(--admin427occupied,110px) + 8px)!important}
+.admin427dialog{width:min(480px,calc(100vw - 24px));max-height:85dvh;overflow:auto;border:1px solid #bddce9;border-radius:19px;padding:17px;background:#f4fbff;color:#20475e;box-shadow:0 18px 60px #14344877;z-index:2147483646}
+.admin427dialog::backdrop{background:#172f456e}
+.admin427dialog.admin427fallback{position:fixed;inset:0;margin:auto;box-shadow:0 0 0 100vmax #172f456e}
+.admin427dialoghead{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.admin427dialoghead h2{font-size:20px;margin:0}
+.admin427dialoghead button{margin:0}
+.admin427compose{display:grid;gap:8px;margin:8px 0}
+.admin427compose label{font-size:14px;font-weight:700}
+.admin427compose textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;min-height:115px;max-height:40dvh;font-size:16px;line-height:1.55;margin:7px 0 0;white-space:pre-wrap}
+.admin427count{text-align:right;color:#55788f;font-weight:600}
+.admin427feedback{margin:0;color:#245f7b;font-size:13px;overflow-wrap:anywhere}
+.admin427feedback:empty{display:none}
+.admin427send{min-height:46px;margin:0;width:100%}
+.admin427send:disabled{opacity:.48;cursor:not-allowed}
+.admin427history{border-top:1px solid #c9e6ef;padding-top:13px;margin-top:12px}
+.admin427historyentry{margin:8px 0;padding:10px 12px;border:1px solid #cce4ed;border-radius:10px;background:#edf7fc}
+.admin427historyentry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0}
+@media(max-width:540px){.admin427banner{gap:8px;padding:12px 10px 13px;border-radius:13px}.admin427icon{width:34px;height:34px;font-size:19px}.admin427close{width:30px;height:30px}.admin427body{max-height:calc(min(44vh,360px) - 26px)}}
+@media(prefers-reduced-motion:reduce){.admin427banner{animation:none}}
+
+/* 4.26.2 — administrator-only live bingo progress. */
+.b426monitor{padding:13px;margin:12px 0;border:1px solid #c7e2ef;border-radius:15px;background:#f3faff;min-width:0}
+.b426monitorhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.b426monitorhead h3{margin:0;font-size:16px}
+.b426monitorhead small{font-weight:700;color:#327a64;background:#e0f4e9;border-radius:999px;padding:5px 8px}
+.b426monitorcounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.b426monitorstat{display:flex;flex-direction:column;gap:4px;align-items:center;padding:9px 3px;border:1px solid #c9e1ec;border-radius:10px;background:#fff;text-align:center}
+.b426monitorstat small{font-size:11px;color:#52768a;font-weight:650;white-space:normal}
+.b426monitorstat strong{font-size:23px;color:#285b77;font-variant-numeric:tabular-nums}
+.b426s-bingo{background:#e5f6eb;border-color:#afdac0}.b426s-bingo strong{color:#167342}
+.b426s-reach{background:#fff3d8;border-color:#eacb88}.b426s-reach strong{color:#956419}
+.b426monitorsearch{font-size:16px;width:100%;margin:3px 0 8px}
+.b426monitortabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.b426monitortabs button{flex:1 0 auto;margin:0;padding:8px;background:#e5f1f8;color:#285975;border:1px solid #c4dfec;font-size:12px;border-radius:9px}
+.b426monitortabs .b426monitorselected{background:#087eb9;color:#fff;border-color:#087eb9}
+.b426monitorlist{max-height:380px;overflow:auto;overscroll-behavior:contain}
+.b426monitorrow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;margin-top:5px;padding:9px 10px;border:1px solid #d2e5ee;background:#fff;border-radius:11px}
+.b426monitorname{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.b426monitorname small,.b426monitorstatus small{display:block;font-size:11px;color:#52768a;margin-top:4px}
+.b426monitorstatus{flex:0 1 auto;text-align:right;min-width:0;overflow-wrap:anywhere}
+.b426monitorbadge{display:inline-block;font-size:12px;font-weight:750;padding:5px 8px;border-radius:999px;background:#e5f1f8;color:#285975;white-space:nowrap}
+.b426badge-bingo{background:#d9f2e3;color:#166b40}.b426badge-reach{background:#ffefcc;color:#8a5b0d}
+.admin427banner::backdrop{background:transparent;pointer-events:none}
+.admin427banner[popover]{inset:auto;top:max(12px,env(safe-area-inset-top));left:50%;margin:0;overflow:visible;height:auto}
+@media(max-width:540px){.b426monitor{padding:10px}.b426monitorrow{padding:8px}.b426monitorstat strong{font-size:20px}.b426monitorstat small{font-size:10px}.b426monitorstatus small{font-size:10px}}
+
+/* 4.27.0 — assistant navigation buttons, inside the existing chat theme. */
+.shu427action{display:block;margin:8px 0 2px;width:100%;text-align:center;white-space:normal;border-radius:11px;padding:8px 10px;font-size:13px;background:#e1f1fa;color:#176183;border:1px solid #a8cbde;box-shadow:none;min-height:36px}
+.shu427admin{padding:12px;background:#edf8fc;border:1px solid #badde9;border-radius:12px;margin:8px 0}
+.shu427examples button{display:block;width:100%;white-space:normal;margin:5px 0;font-size:13px;text-align:left}
+.shu427admin summary{font-weight:700;color:#20617e;cursor:pointer}
+.shu427admin p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style><header><strong>✦ SHU HOUSE <small>4.27.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.27.0"></script></html>
