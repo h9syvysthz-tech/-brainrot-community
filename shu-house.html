@@ -576,5 +576,78 @@ nav.home424nav .home424back:hover{background:#d3eaf7}
 .shu427examples button{display:block;width:100%;white-space:normal;margin:5px 0;font-size:13px;text-align:left}
 .shu427admin summary{font-weight:700;color:#20617e;cursor:pointer}
 .shu427admin p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-</style><header><strong>✦ SHU HOUSE <small>4.27.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
-<script type="module" src="./shu-house-main.js?v=4.27.0"></script></html>
+
+/* Ver.4.28.0 — Game Center 2.0 */
+.g428root{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0;margin:12px 0 18px;color:#18425a}
+.g428header{display:grid;gap:10px;margin-bottom:12px}
+.g428hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:linear-gradient(125deg,#164c74,#087fb1);color:#fff;padding:22px;border-radius:19px;box-shadow:0 10px 27px #195d8223}
+.g428heading{min-width:0}.g428heading h2{font-size:clamp(20px,4.5vw,30px);margin:0;font-weight:800}.g428heading p{margin:6px 0 0;color:#e0f4ff;font-size:13px}
+.g428counts{display:flex;flex-wrap:wrap;gap:7px}.g428counts span{font-size:12px;white-space:nowrap;color:#f0f9ff;background:#ffffff20;border:1px solid #ffffff4c;border-radius:999px;padding:7px 11px}
+.g428notice{font-size:12px;background:#e6f4fc;border:1px solid #bcdfed;padding:9px 12px;border-radius:10px;color:#285d78;overflow-wrap:anywhere}
+.g428notice[hidden],.g428hero[hidden],.g428listarea[hidden],.g428detail[hidden],.g428recent[hidden]{display:none!important}
+.g428listarea{display:grid;gap:14px;min-width:0}
+.g428searchrow{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #bcd9e9;padding:4px 8px;border-radius:14px}
+.g428searchrow .g428search{width:100%;min-width:0;margin:0;border:0;background:transparent;border-radius:8px;padding:10px 7px;font-size:16px}
+.g428searchrow .g428clearsearch{margin:0;flex:0 0 36px;background:#e9f3f9;color:#34647f;padding:7px}
+.g428filters{display:flex;gap:5px;flex-wrap:wrap}
+.g428filters button{flex:1 1 90px;background:#e2f1fa;color:#315f78;border:1px solid #c5e0ed;border-radius:12px;margin:0;padding:9px 6px;font-size:13px;white-space:nowrap;min-width:0}
+.g428filters button.g428active{background:#087eb9;color:#fff;border-color:#087eb9;box-shadow:0 3px 12px #087eb924}
+.g428recent{min-width:0;padding:13px;background:#fff;border:1px solid #c5e1ed;border-radius:17px}
+.g428sectionhead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.g428sectionhead h3{font-size:15px;margin:0}
+.g428textbtn{font-size:12px;color:#326988;background:#edf6fa;border:1px solid #c5e0ed;padding:6px 9px;border-radius:9px;margin:0;white-space:normal}
+.g428strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(100px,135px);gap:9px;overflow:auto;overscroll-behavior-inline:contain;padding-bottom:5px}
+.g428recentcard{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;border-radius:12px;background:#f0f8fc;color:#20465d;border:1px solid #d6ebf5;margin:0;padding:9px 6px}
+.g428recentcard strong{font-size:11px;overflow-wrap:anywhere;text-align:center;line-height:1.3}
+.g428icon{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:32px;flex-shrink:0;line-height:1;background:#dcf0fb}
+.g428tone-blue{background:linear-gradient(145deg,#e1f5ff,#cce8fa)}
+.g428tone-violet{background:linear-gradient(145deg,#f2ebff,#e0d8fa)}
+.g428tone-rose{background:linear-gradient(145deg,#fff0ed,#fddedb)}
+.g428tone-mint{background:linear-gradient(145deg,#e9f8ec,#ceecdf)}
+.g428tone-amber{background:linear-gradient(145deg,#fff6e2,#fce3b0)}
+.g428recentcard .g428icon{width:48px;height:48px;border-radius:12px;font-size:26px}
+.g428controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px;justify-content:space-between}.g428controls h3{font-size:16px;margin:0;white-space:nowrap}
+.g428selects{display:flex;gap:6px;flex:0 1 auto;flex-wrap:wrap}.g428selects select{width:auto;max-width:100%;background:#f8fcff;margin:0;min-height:36px;padding:7px 8px;border-radius:10px;font-size:12px;color:#315f78}
+.g428grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;min-width:0}
+.g428card{display:flex;flex-direction:column;gap:8px;min-width:0;background:#fff;border:1px solid #c6e2ee;border-radius:17px;padding:13px;box-shadow:0 4px 14px #245d7810}
+.g428cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+.g428fav{width:38px;height:38px;display:grid;place-items:center;font-size:23px;line-height:1;background:#f1f7fc;color:#66899e;border:1px solid #c4dce9;border-radius:12px;margin:0;padding:0;flex-shrink:0}
+.g428favon{background:#fff2c9;color:#b77905;border-color:#f2ce73}.g428fav:disabled,.g428textbtn:disabled{opacity:.55;cursor:default}
+.g428cardmeta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.g428category{font-size:11px;color:#568098}
+.g428gametitle{padding:0;background:transparent;color:#18425a;text-align:left;margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere;line-height:1.4}
+.g428cardmeta p{font-size:12px;color:#52758b;margin:0;line-height:1.5;overflow-wrap:anywhere}
+.g428history{font-size:11px;overflow-wrap:anywhere}
+.g428cardfoot{display:grid;margin-top:auto;gap:5px}
+.g428play{display:block;box-sizing:border-box;text-align:center;text-decoration:none;background:#087eb9;color:#fff;font-weight:750;font-size:13px;line-height:1.4;padding:10px 8px;border-radius:10px;margin:0;min-height:40px;overflow-wrap:anywhere}
+.g428play:visited{color:#fff}.g428fine{font-size:11px;color:#52798e;margin:0;line-height:1.5}
+.g428empty{grid-column:1/-1;padding:28px 12px;text-align:center;border-radius:14px;border:1px dashed #b6d5e6;color:#54788d;background:#f5fbff;font-size:13px}
+.g428detail{display:grid;gap:10px}.g428back{justify-self:start;background:#e2f1fa;color:#215d7c;margin:0;padding:10px 13px;border:1px solid #c1dce9}
+.g428detailbody{border-radius:18px;background:#fff;border:1px solid #c5dfeb;overflow:hidden}
+.g428cover{padding:21px;display:flex;align-items:center;gap:16px;min-width:0}.g428cover .g428icon{width:76px;height:76px;font-size:43px;background:#fff8;border-radius:20px}
+.g428detailtitle{flex:1;min-width:0;overflow-wrap:anywhere}.g428detailtitle small{font-size:12px}.g428detailtitle h2{margin:3px 0 0;font-size:clamp(19px,4.5vw,28px)}
+.g428detailsection{padding:17px 20px;display:grid;gap:10px;border-top:1px solid #dcebf3}.g428detailsection h3{margin:0;font-size:17px}.g428detailsection p{margin:0;font-size:14px;color:#31566b}
+.g428links{display:grid;gap:8px}.g428duallinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g428metrics{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr);gap:8px}.g428metrics>div{padding:10px;border:1px solid #d6e8f2;background:#f3faff;border-radius:11px;min-width:0}
+.g428metrics small,.g428metrics strong{display:block;overflow-wrap:anywhere}.g428metrics small{font-size:11px;margin-bottom:5px}.g428metrics strong{font-size:15px;color:#17435e}
+.g428detailsection .g428textbtn{justify-self:start}
+@media(max-width:600px){.g428hero{padding:15px;gap:9px}.g428root{margin-top:8px}.g428grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g428card{padding:10px;gap:7px}.g428icon{width:52px;height:52px;font-size:28px;border-radius:14px}.g428fav{width:36px;height:36px;font-size:21px}.g428gametitle{font-size:14px}.g428cardmeta p{font-size:11px}.g428controls{align-items:flex-start}.g428selects{flex:1 1 auto}.g428selects select{max-width:100%;flex:1 1 110px;min-width:0}.g428cover{padding:15px;gap:10px}.g428cover .g428icon{width:56px;height:56px;font-size:32px}.g428detailsection{padding:13px}.g428duallinks{grid-template-columns:1fr}}
+@media(max-width:330px){.g428grid{grid-template-columns:1fr}.g428filters button{flex-basis:75px;font-size:12px}}
+/* SHU GAME CONNECT */
+.g429activity{display:block;color:#176a60;background:#e3f7ed;border:1px solid #b5dfcd;padding:7px 9px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.45}
+.g429section .g429activity{font-size:16px;padding:12px;margin:8px 0 12px}
+.g429section .g429share{display:block;margin-top:10px;color:#486d81}
+.g429section .g428metrics{grid-template-columns:1fr}
+.g429section p{line-height:1.6}
+
+/* Ver.4.30.0 — high contrast guide actions, independent of chat theme. */
+.talk .bubble button.shu427action,.chat420room .bubble button.shu427action{
+ display:block;width:100%;min-height:44px;margin:10px 0 1px;padding:10px 12px;
+ color:#fff;background:#12618a;border:1px solid #0d4b70;border-radius:12px;
+ font-size:14px;line-height:1.4;font-weight:700;text-align:center;
+ white-space:normal;overflow-wrap:anywhere;box-shadow:none;touch-action:manipulation
+}
+.talk .bubble button.shu427action:hover,.chat420room .bubble button.shu427action:hover{color:#fff;background:#0e4f73}
+.talk .bubble button.shu427action:focus-visible,.chat420room .bubble button.shu427action:focus-visible{outline:3px solid #76bce4;outline-offset:2px}
+.talk .bubble button.shu427action:active,.chat420room .bubble button.shu427action:active{background:#0a4261;color:#fff}
+</style><header><strong>✦ SHU HOUSE <small>4.31.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.31.0"></script></html>
