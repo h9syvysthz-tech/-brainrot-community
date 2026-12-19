@@ -452,7 +452,7 @@ async function crossSendMessage(base,text,u,image=null){
  try{await cw(base+'/messages/'+id,{text,at:serverTimestamp(),edited:false,...(image?{image}:{})})}catch(e){throw Error('本文の登録失敗（messages）：'+e.message+'。送信間隔を空けて再試行してください');}
 }
 
-function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.30.0','CREAM CONVERSATION PLUS'],['4.29.0','SHU GAME CONNECT'],['4.28.0','GAME CENTER 2.0'],['4.27.0','CREAM ASSISTANT'],['4.26.2','LIVE STATUS'],['4.26.1','ADMIN BROADCAST'],['4.26.0','LIVE BINGO'],['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
+function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.31.0','CREAM NATURAL TALK'],['4.30.0','CREAM CONVERSATION PLUS'],['4.29.0','SHU GAME CONNECT'],['4.28.0','GAME CENTER 2.0'],['4.27.0','CREAM ASSISTANT'],['4.26.2','LIVE STATUS'],['4.26.1','ADMIN BROADCAST'],['4.26.0','LIVE BINGO'],['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
 
 let crossFeedKey='',crossFeedOff=[],crossFeedPeers=[],crossFeedDraw=null;
 function stopCrossFeed(){crossFeedOff.forEach(f=>f());crossFeedPeers.forEach(f=>f());crossFeedOff=[];crossFeedPeers=[];crossFeedKey='';crossFeedDraw=null;}
@@ -617,7 +617,7 @@ function shu4180Context(raw,rows,extra,link,trial){
  return null;
 }
 
-function shu4175ReplyAnswer(raw,rows,extra,link,assistantData={},skipAssistant=false){let normal=shu4178ReplyCore(raw,rows,extra,link);const live=shu422Visible(rows),visible=shu422History(rows);if(visible.length<live.length&&shu422Allowed(raw,normal,normal)){rows=visible;normal=shu4178ReplyCore(raw,rows,extra,link);}const advanced=shu4180Context(raw,rows,extra,link,normal);const special=normal.topic==='chat:musiccontext'?null:shu4179Context(raw,rows,extra,link,normal);const enhanced=shu421Context(raw,rows,extra,link,advanced||special||normal);const evolved=shu422Dialogue(raw,rows,extra,link,enhanced||advanced||special||normal,normal);const base=evolved||enhanced||advanced||special||normal;const assistant=skipAssistant?null:shu427Assistant(raw,rows,extra,link,base,normal,assistantData);const conversational=skipAssistant||assistant?null:shu430Conversation(raw,rows,extra,link,base,normal);const intelligent=assistant||(conversational&&!shu431Generic(conversational))?null:shu431Conversation(raw,rows,extra,link,base,normal);return shu4178Natural(raw,assistant||intelligent||conversational||base);}
+function shu4175ReplyAnswer(raw,rows,extra,link,assistantData={},skipAssistant=false){let normal=shu4178ReplyCore(raw,rows,extra,link);const live=shu422Visible(rows),visible=shu422History(rows);if(visible.length<live.length&&shu422Allowed(raw,normal,normal)){rows=visible;normal=shu4178ReplyCore(raw,rows,extra,link);}const advanced=shu4180Context(raw,rows,extra,link,normal);const special=normal.topic==='chat:musiccontext'?null:shu4179Context(raw,rows,extra,link,normal);const enhanced=shu421Context(raw,rows,extra,link,advanced||special||normal);const evolved=shu422Dialogue(raw,rows,extra,link,enhanced||advanced||special||normal,normal);const base=evolved||enhanced||advanced||special||normal;const assistant=skipAssistant?null:shu427Assistant(raw,rows,extra,link,base,normal,assistantData);const conversational=skipAssistant||assistant?null:shu430Conversation(raw,rows,extra,link,base,normal);const intelligent=assistant||(conversational&&!shu431Generic(conversational))?null:shu432Context(raw,rows,extra,link,base,normal)||shu431Conversation(raw,rows,extra,link,base,normal);return shu4178Natural(raw,assistant||intelligent||conversational||base);}
 function shu4178ReplyCore(raw,rows,extra,link){const all=shu4175LiveRows(rows),normal=shu413Answer(raw,all,extra);if(normal.private||['safety','boundaries','chat:custom','chat:identity','chat:profile','chat:expression','math'].includes(normal.topic)||shu413Private(raw))return normal;const music=shu4178MusicReply(raw,[...all,...extra],link);if(music)return music;if(!link||normal.topic.startsWith('knowledge:'))return normal;const focus=shu4175Focused(rows,link),q=focus.at(-1);if(!q||!shu4173Safe(q.u)||['safety','boundaries','love','confess','breakup'].includes(q.topic))return normal;
  const base=shu4134AnswerCore(raw,shu4134Memory(focus)),ctx=shu4173Context(raw,focus,base)||shu4172Context(raw,focus,base)||shu4164ContextReply(raw,focus,base);if(ctx&&!ctx.private)return shu4163ApplyFace(raw,ctx);if(base.private)return normal;
  const generic=/^(?:それ|そう|じゃあ|でも|その話|その件|あれ|もっと|続き|なぜ|なんで|どう|なるほど|うん|はい|例えば|たとえば|詳しく|教えて|どっち|何|なに)/.test(shu4140Norm(raw));
@@ -4178,7 +4178,7 @@ function home423Panel(){
 }
 
 // Ver.4.24.0 — portal navigation and latest update card.
-function home425Release(){return {version:'4.31.0',title:'CREAM NATURAL TALK',summary:'話題理解・会話の続き・質問への回答を強化',detail:'しゅうくりーむの日常会話、短い返事、学校や開発の質問への理解を改善しました。直前の話題に関する理由や具体例に答え、関連する話題が分からない場合は内容を決めつけずに確認します。'};}
+function home425Release(){return {version:'4.32.0',title:'GAME CONNECT & CREAM PLUS',summary:'プレイ状況の取得改善・会話理解力強化',detail:'STAR ARENAのプレイ人数をサーバーから取得し、通信・ルールの問題を区別します。共有は初回オン、いつでもオフにできるようにし、名前やアカウントIDは共有しません。しゅうくりーむは会話の続き、具体的な質問、言い換えへの対応を強化しました。'};}
 function home425NewsCard(){
  const release=home425Release(),card=btn('',()=>home425Navigate('ニュース')),copy=el('div',''),arrow=el('span','›');
  card.className='home425news';copy.className='home425newscopy';arrow.className='home425newsarrow';arrow.setAttribute('aria-hidden','true');
@@ -4954,7 +4954,7 @@ function gameCenter428Panel(){
  let catalog=g428Catalog(null),saved=Object.create(null),ready=false,gameReady=false,gameFailed=false,prefFailed=false,closed=false,detailId='',beforeDetail=0,clearBusy=false,latestMessage='',pending=new Set();
  const state={filter:'all',search:'',sort:'standard',category:'all'};
  const alive=()=>!closed&&root.isConnected&&g428Owner(owner);
- const activityPaint=()=>{if(!alive())return;for(const n of root.querySelectorAll('.g429activity'))n.textContent=g429StatusText(activity);for(const n of root.querySelectorAll('.g429time'))n.textContent=activity.state==='ready'&&activity.totalMs!==null?g429Duration(activity.totalMs):'—';for(const n of root.querySelectorAll('.g429share'))n.textContent=activity.state==='ready'&&activity.enabled!==null?(activity.enabled?'記録：共有オン':'記録：共有オフ'):'STAR ARENA側で共有設定を確認してください';};
+ const activityPaint=()=>{if(!alive())return;for(const n of root.querySelectorAll('.g429activity'))n.textContent=g429StatusText(activity);for(const n of root.querySelectorAll('.g429time'))n.textContent=activity.state==='ready'&&activity.totalMs!==null?g429Duration(activity.totalMs):'—';for(const n of root.querySelectorAll('.g429share'))n.textContent=activity.state==='ready'&&activity.enabled!==null?(activity.enabled?'記録：共有オン':'記録：共有オフ'):(activity.initialized===false?'初回はSTAR ARENAで共有オンになります':'STAR ARENA側で共有設定を確認してください');};
  async function refreshActivity(){if(!alive()||activityBusy)return;activityBusy=true;try{const value=await g429Read();if(alive()){activity=value;activityPaint();}}finally{activityBusy=false;}}
  const header=el('div',''),hero=el('div',''),heading=el('div',''),title=el('h2','🎮 ゲームセンター'),subtitle=el('p','遊びたいゲームを見つけよう'),gameCount=el('span',''),favCount=el('span',''),counts=el('div','');
  header.className='g428header';hero.className='g428hero';heading.className='g428heading';counts.className='g428counts';heading.append(title,subtitle);counts.append(gameCount,favCount);hero.append(heading,counts);header.append(hero);
@@ -5015,7 +5015,7 @@ function gameCenter428Panel(){
   const cover=el('div',''),body=el('div',''),meta=el('div','');cover.className='g428cover g428tone-'+g.tone;body.className='g428detailbody';meta.className='g428detailtitle';meta.append(el('small',g.category),el('h2',g.name));cover.append(icon(g),meta,favorite(g));body.append(cover);
   const about=el('div','');about.className='g428detailsection';about.append(el('h3','ゲームについて'),el('p',g.desc||'登録されている説明はまだありません。'),links(g));body.append(about);
   const hist=el('div','');hist.className='g428detailsection';const r=g428Get(saved,g.id);hist.append(el('h3','あなたの起動記録'));if(!ready)hist.append(el('p',prefFailed?'起動記録を取得できませんでした。':'読み込み中…'));else{const metrics=el('div','');metrics.className='g428metrics';for(const [label,value] of [['起動操作回数',r.launches+'回'],['最後の起動操作',g428Date(r.lastOpenedAt)]]){const metric=el('div','');metric.append(el('small',label),el('strong',value));metrics.append(metric);}hist.append(metrics);if(r.launches){const reset=el('button','このゲームの履歴を消去');reset.type='button';reset.className='g428textbtn';reset.onclick=async()=>{if(!alive()||!ready||pending.has(g.id))return;if(!await confirm477(g.name+'の起動履歴を削除しますか？お気に入りは残ります。')||!alive())return;pending.add(g.id);try{await g428Write(owner,g.id,'clear');if(!alive())return;if(local)saved=g428Prefs(await read(g428Path(owner)));report('起動履歴を削除しました。');}catch(_){report('履歴を削除できませんでした。');}finally{pending.delete(g.id);if(alive())draw();}};hist.append(reset);}}
-  if(g.id==='default0'){const section=el('div','');section.className='g428detailsection g429section';const badge=el('p',g429StatusText(activity));badge.className='g429activity';const metrics=el('div','');metrics.className='g428metrics';const total=el('div',''),time=el('strong','—');time.className='g429time';total.append(el('small','あなたの累計プレイ時間'),time);metrics.append(total);const stateNote=el('small','');stateNote.className='g429share';const again=el('button','状況を更新');again.type='button';again.className='g428textbtn';again.onclick=refreshActivity;section.append(el('h3','SHU GAME CONNECT'),badge,metrics,stateNote,el('p','約25秒ごとに更新。共有オンの人だけが対象です。メニュー閲覧・観戦は含みません。STAR ARENA 193.1以降で共有をオンにしてください。'),again);body.append(section);}
+  if(g.id==='default0'){const section=el('div','');section.className='g428detailsection g429section';const badge=el('p',g429StatusText(activity));badge.className='g429activity';const metrics=el('div','');metrics.className='g428metrics';const total=el('div',''),time=el('strong','—');time.className='g429time';total.append(el('small','あなたの累計プレイ時間'),time);metrics.append(total);const stateNote=el('small','');stateNote.className='g429share';const again=el('button','状況を更新');again.type='button';again.className='g428textbtn';again.onclick=refreshActivity;section.append(el('h3','SHU GAME CONNECT'),badge,metrics,stateNote,el('p','約25秒ごとに更新。名前やアカウントIDは共有せず、共有中の実プレイ人数のみ表示します。メニュー・観戦は対象外です。STAR ARENA 193.2以降に更新してください。初回オン、いつでもオフにできます。'),again);body.append(section);}
   const hint=el('small','起動記録は実際のプレイ時間やオンライン人数とは異なります。');hint.className='g428fine';hist.append(hint);body.append(hist);detail.append(body);
  }
  function draw(){
@@ -5038,11 +5038,11 @@ function gameCenter428Panel(){
  draw();void refreshActivity();
 }
 
-// Ver.4.29.0 — authenticated game-activity reader. No write access to STAR ARENA game state.
-const G429_ROOT='gameConnect429';
+// Ver.4.32.0 — server-verified anonymous activity reader. No write access to STAR ARENA game state.
+const G429_ROOT='gameConnect429',G432_PRESENCE='gameConnect432/presence/starArena';
 function g429Count(raw,now){
  if(!raw||typeof raw!=='object')return 0;
- return Object.values(raw).filter(x=>x&&typeof x.sid==='string'&&/^[a-f0-9]{32}$/.test(x.sid)&&Number.isFinite(x.at)&&x.at>=now-90000&&x.at<=now+10000).length;
+ return Object.entries(raw).filter(([sid,x])=>/^[a-f0-9]{32}$/.test(sid)&&x&&Number.isFinite(x.at)&&x.at>=now-90000&&x.at<=now+10000).length;
 }
 function g429Duration(ms){
  if(!Number.isSafeInteger(ms)||ms<0)return '—';
@@ -5050,7 +5050,7 @@ function g429Duration(ms){
  return Math.floor(mins/60)+'時間 '+mins%60+'分';
 }
 function g429Context(){
- try{if(!crossLinked())return null;return {owner:uid,db:crossDb,account:cu(),key:cross432Key()};}catch(_){return null;}
+ try{if(!crossLinked())return null;return {owner:uid,db:crossDb,account:cu(),key:cross432Key(),user:crossAuth.currentUser};}catch(_){return null;}
 }
 function g429Alive(c){return !!c&&g428Owner(c.owner)&&g429Context()?.key===c.key&&crossDb===c.db;}
 function g429Info(c,key,waitTrue=false){
@@ -5062,47 +5062,71 @@ function g429Info(c,key,waitTrue=false){
   off=remove;if(done)off();
  });
 }
+// Fetch actual server data, not a potentially stale local SDK snapshot.
+// An unavailable SDK connection flag must not prevent a valid authenticated REST read.
+function g432Failure(status){return status===401||status===403?'permission':status===404?'configuration':'network';}
+async function g432Rest(c,path,params={},refresh=false){
+ if(!g429Alive(c)||!c.user||c.user.uid!==c.account)throw Error('account');
+ const token=await c.user.getIdToken(refresh);
+ if(!g429Alive(c))throw Error('account');
+ const url=new URL(path+'.json',crossConfig.databaseURL);
+ for(const [k,v] of Object.entries(params))url.searchParams.set(k,String(v));
+ url.searchParams.set('auth',token);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4200);
+ try{
+  const response=await fetch(url,{method:'GET',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+  if(!response.ok){if(response.status===401&&!refresh)return await g432Rest(c,path,params,true);throw Error(g432Failure(response.status));}
+  const data=await response.json();
+  if(!g429Alive(c))throw Error('account');
+  return data;
+ }finally{clearTimeout(timer);}
+}
+function g432Reason(reason){return ['permission','configuration','account'].includes(reason?.message)?reason.message:'network';}
 async function g429Read(){
  const c=g429Context();if(!c)return {state:'unlinked'};
  let timer;
  try{
   return await Promise.race([(async()=>{
-   await g429Info(c,'connected',true);
-   const offset=await g429Info(c,'serverTimeOffset');if(typeof offset!=='number'||!Number.isFinite(offset))throw Error('時刻同期なし');
-   const now=Date.now()+offset;
+   // Time offset is useful but a disconnected SDK is not a hard failure.
+   const offset=await g429Info(c,'serverTimeOffset').catch(()=>0);
+   const now=Date.now()+(Number.isFinite(offset)?offset:0);
    const [presence,clock]=await Promise.allSettled([
-    get(query(ref(c.db,G429_ROOT+'/presence/starArena'),orderByChild('at'),startAt(now-90000))),
-    get(ref(c.db,G429_ROOT+'/clock/starArena/'+c.account))
+    g432Rest(c,G432_PRESENCE,{orderBy:JSON.stringify('at'),startAt:now-90000}),
+    g432Rest(c,G429_ROOT+'/clock/starArena/'+encodeURIComponent(c.account))
    ]);
-   const connected=await g429Info(c,'connected');
-   if(connected!==true||!g429Alive(c))throw Error('連携されていません');
-   const result={state:'ready',count:null,totalMs:null,enabled:null,checkedAt:Date.now()+offset};
-   if(presence.status==='fulfilled')result.count=g429Count(presence.value.val(),result.checkedAt);
+   if(!g429Alive(c))return {state:'unlinked'};
+   const result={state:'ready',count:null,totalMs:null,enabled:null,initialized:null,countReason:null,checkedAt:Date.now()+(Number.isFinite(offset)?offset:0)};
+   if(presence.status==='fulfilled')result.count=g429Count(presence.value,result.checkedAt);
+   else result.countReason=g432Reason(presence.reason);
    if(clock.status==='fulfilled'){
-    const v=clock.value.val();
-    if(v===null){result.totalMs=0;result.enabled=false;}
-    else if(Number.isSafeInteger(v.totalMs)&&v.totalMs>=0&&typeof v.enabled==='boolean'){result.totalMs=v.totalMs;result.enabled=v.enabled;}
+    const v=clock.value;
+    if(v===null){result.totalMs=0;result.enabled=null;result.initialized=false;}
+    else if(Number.isSafeInteger(v.totalMs)&&v.totalMs>=0&&typeof v.enabled==='boolean'){result.totalMs=v.totalMs;result.enabled=v.enabled;result.initialized=true;}
    }
-   if(result.count===null&&result.totalMs===null)return {state:'unavailable'};
+   if(result.count===null&&result.totalMs===null)return {state:'unavailable',countReason:result.countReason||'network'};
    return result;
-  })(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),6500);})]);
- }catch(_){return {state:'unavailable'};}finally{clearTimeout(timer);}
+  })(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),11500);})]);
+ }catch(_){return {state:'unavailable',countReason:'network'};}finally{clearTimeout(timer);}
 }
 function g429StatusText(data){
  if(data?.state==='unlinked')return 'アカウント連携が必要です';
  if(data?.state==='loading')return '状況を確認中…';
- if(data?.state!=='ready'||data.count===null)return '人数を取得できません';
+ if(data?.state!=='ready'||data.count===null){
+  if(data?.countReason==='permission'||data?.countReason==='configuration')return '人数取得：STAR ARENAのルールを確認';
+  if(data?.countReason==='account')return 'アカウント連携を確認してください';
+  return '人数取得：通信状態を確認';
+ }
  return '共有中・プレイ中 '+data.count+'人';
 }
 function g429AssistantAnswer(raw,data){
  const n=String(raw||'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
  if(/neon|ブロックブラスト|scorebattle|シューティング|勇者の冒険|他のゲーム|全ゲーム|全てのゲーム|すべてのゲーム/.test(n)||/最高スコア|ランキング|成績/.test(n))return 'そのゲームや成績の連携情報はまだ確認できないよ。現在はSTAR ARENAの共有プレイ人数と自分の累計時間に対応しているよ。';
  if(!data||data.state==='unlinked')return 'STAR ARENAのプレイ状況を確認するには、STAR ARENAとの共通アカウント連携が必要だよ。';
- if(data.state!=='ready')return '今はSTAR ARENAのプレイ状況を取得できなかったよ。通信状態や連携設定を確認してね。';
+ if(data.state!=='ready')return data.countReason==='permission'||data.countReason==='configuration'?'STAR ARENAの人数を取得できなかったよ。STAR ARENA側のFirebaseルールと最新版への更新を確認してね。':'今はSTAR ARENAのプレイ状況を取得できなかったよ。通信状態や連携設定を確認してね。';
  if(/今日|本日|昨日|週間|月間/.test(n)&&/プレイ時間/.test(n))return '今は日別のプレイ時間には対応していないよ。共有開始後の累計時間だけを確認できるよ。';
  if(/誰|フレンド|友達|他人|あの人|その人|個人|プレイヤー名/.test(n)&&/プレイ時間|プレイ中/.test(n))return '他のプレイヤー個人のプレイ時間や名前は確認できないよ。共有中の人数と、自分の累計時間だけ確認できるよ。';
- if(/プレイ時間/.test(n)&&!( /何人|人数/.test(n)))return data.totalMs===null?'自分のプレイ時間は今取得できなかったよ。':'あなたのSTAR ARENAの累計記録は'+g429Duration(data.totalMs)+'だよ。'+(data.enabled?'共有をオンにしてプレイした時間の記録だよ。':'共有は現在オフになっているよ。');
- let text=data.count===null?'STAR ARENAの人数は今取得できなかったよ。':'STAR ARENAで共有をオンにしてプレイ中の人数は、現在'+data.count+'人だよ。全プレイヤーの人数ではないよ。';
+ if(/プレイ時間/.test(n)&&!( /何人|人数/.test(n)))return data.totalMs===null?'自分のプレイ時間は今取得できなかったよ。':'あなたのSTAR ARENAの累計記録は'+g429Duration(data.totalMs)+'だよ。'+(data.initialized===false?'初回はSTAR ARENAを開くと共有がオンで開始されるよ。':data.enabled?'共有をオンにしてプレイした時間の記録だよ。':data.enabled===false?'共有は現在オフになっているよ。':'共有設定は今確認できなかったよ。');
+ let text=data.count===null?(data.countReason==='permission'||data.countReason==='configuration'?'STAR ARENA側のFirebaseルールと最新版への更新を確認してね。':'STAR ARENAの人数は通信状態により今取得できなかったよ。'):'STAR ARENAで共有をオンにしてプレイ中の人数は、現在'+data.count+'人だよ。全プレイヤーの人数ではないよ。';
  if(/プレイ時間/.test(n)&&data.totalMs!==null)text+=' あなたの累計記録は'+g429Duration(data.totalMs)+'だよ。';
  return text;
 }
@@ -5374,5 +5398,75 @@ function shu431Conversation(raw,rows,extra,link,base,normal){
   if(effective==='music')return pick('曲名やアーティストのことかな？ 知りたい部分を教えてね。','think','unknown');
   return pick('どの部分について知りたいか、一つだけ教えてくれる？','think','unknown');
  }
+ return null;
+}
+
+// Ver.4.32.0 — additional grounded explanations and intent-aware clarification.
+// No additional online service, persistent chat logs, or new sensitive input handling.
+SHU431_KNOWLEDGE.push(
+ {key:'cpu',re:/(?:^|[^a-z])cpu(?=$|[^a-z])|中央処理装置/i,label:'CPU',text:'CPUはコンピューターの計算やプログラムの命令を処理する部品だよ。',why:'命令を読み取り、計算や判断を繰り返してプログラムを動かすからだよ。',example:'ゲームの敵の動きや、ボタンを押したときの処理などにもCPUが使われるよ。'},
+ {key:'ram',re:/(?:^|[^a-z])ram(?=$|[^a-z])|メモリ/i,label:'メモリ',text:'メモリは、実行中のプログラムや作業データを一時的に保持する場所だよ。ストレージは長期的な保存に使うよ。',why:'CPUが必要なデータをすばやく読み書きできるようにするためだよ。',example:'たくさんのタブを開くとメモリの使用量が増えることがあるよ。'},
+ {key:'cache',re:/キャッシュ|cache/i,label:'キャッシュ',text:'キャッシュは以前取得したデータを一時保存して、次回の読み込みを速くする仕組みだよ。',why:'毎回同じファイルを取り直さなくて済むからだよ。',example:'画像やCSSを保存しておくと、同じサイトを開いたときに速く表示できることがあるよ。'},
+ {key:'url',re:/url|ユーアールエル/i,label:'URL',text:'URLはWebページや画像などがある場所を示す文字列だよ。',why:'ブラウザがどのサーバーのどの場所にアクセスするか判断できるからだよ。',example:'httpsから始まるWebページのアドレスがよくある例だよ。'},
+ {key:'github',re:/github|ギットハブ/i,label:'GitHub',text:'GitHubはソースコードや変更履歴を管理し、共同開発などに活用できるサービスだよ。',why:'変更前の状態と変更後の状態を比較したり、複数人の変更を整理したりできるからだよ。',example:'HTMLとJavaScriptを別々のファイルで管理して、変更履歴を確認するような使い方があるよ。'},
+ {key:'browser',re:/ブラウザ|browser/i,label:'ブラウザ',text:'ブラウザはWebページを読み込んで表示し、JavaScriptなどの処理を実行するアプリだよ。',why:'HTML、CSS、JavaScriptなどを解釈して、人が操作できるページとして表示するからだよ。',example:'Chrome、Safari、Edgeなどがブラウザの例だよ。'},
+ {key:'motion',re:/運動方程式/,label:'運動方程式',text:'運動方程式は物体に働く力と加速度の関係を表すよ。基本は F=ma（力＝質量×加速度）だよ。',why:'同じ力なら質量が大きい物体ほど加速度が小さくなる関係を表しているよ。',example:'質量2kgの物体に6Nの合力が働くなら、加速度は3m/s²だよ。'},
+ {key:'inertia',re:/慣性(?:の法則)?/,label:'慣性',text:'慣性は物体が静止や等速直線運動の状態を保とうとする性質だよ。',why:'物体に働く合力がゼロなら加速度もゼロだからだよ。',example:'バスが止まると乗客の体が前に動きそうになるのは、慣性の身近な例だよ。'},
+ {key:'photo',re:/光合成/,label:'光合成',text:'光合成は植物などが光のエネルギーを利用して、水と二酸化炭素から有機物を作る仕組みだよ。',why:'光のエネルギーを化学エネルギーとして蓄えられるからだよ。',example:'多くの植物は葉で光合成を行い、その過程で酸素も放出するよ。'},
+ {key:'mean',re:/平均値|算術平均/,label:'平均値',text:'平均値は数値の合計を個数で割ったものだよ。',why:'全体の数値を均等に分けたときの一つ分を表すからだよ。',example:'2、4、6の平均値は (2+4+6)÷3=4 だよ。'},
+ {key:'median',re:/中央値|メジアン/,label:'中央値',text:'中央値は数値を小さい順に並べたときの真ん中の値だよ。個数が偶数なら中央2つの平均を取るよ。',why:'平均値と違って、極端に大きな値が一つあっても影響を受けにくいからだよ。',example:'1、2、3、100、200の中央値は3だよ。'},
+ {key:'proportion',re:/比例(?:の式)?/,label:'比例',text:'比例は、片方の量が2倍、3倍になるともう片方も同じ倍率になる関係だよ。式は y=ax と表せるよ。',why:'xに一定の数aを掛ける関係だからだよ。',example:'1個100円の品をx個買うと代金は100x円になるよ。'},
+ {key:'past',re:/過去形/,label:'過去形',text:'英語の過去形は過去の出来事や状態を表す形だよ。規則動詞は基本的に-edを付け、不規則動詞は別の形を使うよ。',why:'出来事が過去にあったことを示すためだよ。',example:'I play tennis. を過去のことにするなら、I played tennis. になるよ。'}
+);
+function shu432Context(raw,rows,extra,link,base,normal){
+ const n=shu431Norm(raw);
+ const anchor=shu431Anchor(rows,extra,link);
+ const shortExample=/^(?:もう(?:ちょい|ちょっと|少し)?もっと|もっと|もうちょい|もう少し|もうちょっと)?(?:詳しく|くわしく|具体的に|簡単に|かんたんに|わかりやすく|分かりやすく|具体例|例)(?:説明して|教えて|おしえて|を|ほしい|お願い|お願いしたい)*$/.test(n);
+ const shortWhy=/^(?:どういうこと|どういう意味|どゆこと|どうゆうこと|意味わかんない|意味分からない|なんでそうなる|どうしてそうなる|なぜそうなる|なんでなん|何が違う|何のこと|なにそれ|なんそれ)(?:なの|なん|か)?$/.test(n);
+ const autoSearch=r=>(shortExample||shortWhy)&&anchor?.known?.length===1&&r?.topic==='chat:search'&&r.text==='公開情報を検索できるよ。検索先に送る話題名を確認してね。'?{...r,topic:'unknown'}:r;
+ if(!shu422Allowed(raw.replace(/アップデート/g,'更新'),autoSearch(base),autoSearch(normal))||!shu427Safe(raw)||shu4163FaceRequest(raw)||n.length>200||
+ /(?:恋人|付き合って|恋愛ごっこ|結婚|体重|体型|ダイエット|カロリー|賭け|賭博|カジノ|パチンコ|ギャンブル|酒|飲酒|タバコ|薬物|制限|ブロック|フィルタ|回避|脱獄|エロ|性的|最新|検索|調べ|歌詞|全文|個人情報)/.test(raw))return null;
+ const frame=shu422Frame(shu422Normalize(raw));
+ if(frame.forget||frame.intent==='recall'||(link&&!anchor))return null;
+ const pick=(text,face='normal')=>({text,face,topic:'chat:contextplus',private:false});
+ const known=shu431Known(n),d=shu431Domain(n),effective=d||anchor?.domain||'';
+ // "Unlike X" is a comparison, not a statement of a personal preference.
+ if(known.length===2&&/(?:違い|違う|ちがう|比較|どう違)/.test(n)){
+  const k=known.map(x=>x.key);
+  if(k.includes('mean')&&k.includes('median'))return pick('平均値は合計÷個数、中央値は並べたときの真ん中の値だよ。例えば1、2、3、100、200なら平均値は61.2、中央値は3になるよ。','think');
+  if(k.includes('cpu')&&k.includes('ram'))return pick('CPUは命令や計算を処理する部品、メモリは処理中のデータを一時的に保持する部品だよ。','think');
+  if(k.includes('past')&&k.includes('english'))return pick('過去形は過去の出来事、現在完了は過去と今のつながりを表す形だよ。例えば I lived there. は過去、I have lived here for three years. は現在まで続く状態を表すよ。','think');
+ }
+ if(anchor?.known?.length===1&&!known.length&&!d){
+  const item=anchor.known[0];
+  if(shortExample)return pick(/簡単|かんたん|わかりやす|分かりやす/.test(n)?item.text:item.why+' '+item.example,'think');
+  if(shortWhy)return pick(item.text+' '+item.example,'think');
+  if(/^(?:それは|それって|それが|それ)?(?:何に使う|なにに使う|何のため|なにのため|どう使う|何に役立つ)(?:の|ん|かな|か)?$/.test(n))return pick(item.why+' '+item.example,'think');
+ }
+ const weak=shu431Generic(base)||['game','school','music','chat:smalltalk','chat:question','chat:ack','chat:reaction','public','chat:style','chat:daily'].includes(base.topic);
+ if(!weak)return null;
+ // These are concrete recognition patterns, not statements about the AI's own experiences.
+ if(/^(?:話変える|話変わるけど|別の話|違う話|話題変え(?:る|たい))$/.test(n))return pick('いいよ。次はどんな話にする？','normal');
+ if(/^(?:あーそうか|あーなるほど|なるほどね|そっかそっか|そういう意味か|そーいうことか|あーね|おけおけ|りょーかい)$/.test(n))return pick('理解できたんだね。','smile');
+ if(/^(?:うそ|嘘|ほんとに|本当に|ほんまか|まじかよ|マジかよ|えまじ|えマジ)$/.test(n)){
+  if(anchor?.known?.length===1)return pick(anchor.known[0].example,'think');
+  return pick('驚いたね。どの部分が気になった？','surprise');
+ }
+ if(effective==='dev'||/html|css|javascript|firebase|github|ブラウザ|キャッシュ|メモリ|cpu|アップデート|更新|セーブデータ|保存データ/.test(n)){
+  if(/(?:更新|アップデート|ファイル).*(?:反映されな|反映しな|変わら|古いまま)/.test(n))return pick('更新が反映されないなら、実際に公開したファイル名とバージョンを確認してみて。ブラウザのキャッシュや公開先の違いも原因になることがあるよ。','think');
+  if(/(?:スマホ|iphone|パソコン|pc).*(?:だけ|では|だと).*(?:表示|反応|動か|見づら)/i.test(n))return pick('端末によって違うなら、画面の幅やタッチ操作に関するCSS・JavaScriptの差を確認すると原因が絞りやすいよ。','think');
+  if(/(?:firebase|ファイアベース|データベース).*(?:人数|データ|読み込み|保存).*(?:失敗|取得できな|保存できな|読み込めな|出な)/i.test(n))return pick('データの取得に失敗したときは、接続先のプロジェクト、ログイン状態、対象のルール、エラー文を順番に確認してね。アクセス権をむやみに広げないようにしよう。','think');
+  if(/(?:デザイン|レイアウト|画面).*(?:ごちゃ|崩れ|はみ出|重な)/.test(n))return pick('表示が崩れるなら、画面幅に応じて並び方を変えたり、要素の幅や余白を確認したりすると直しやすいよ。','think');
+  if(/(?:保存|セーブ|データ).*(?:消えた|ない|戻った)(?:よ|んだけど|けど|んだ)?$/.test(n))return pick('保存データが見えなくなったんだね。まず上書きや削除はせず、同じアカウントと保存先を使っているか確認しよう。','worry');
+ }
+ if(effective==='school'){
+  if(/(?:宿題|課題|勉強).*(?:やる気|手につか|進まない|やりたくない)/.test(n))return pick('なかなか始められない日もあるよね。まず一問だけ、あるいは最初の見出しだけ見るところから始めると取りかかりやすいよ。','normal');
+  if(/(?:テスト|試験).*(?:点数|結果|返って|かえって)/.test(n)&&!/[?？]/.test(raw))return pick('テストの結果が出たんだね。間違えたところを確認すると、次に何を復習するか見つけやすいよ。','normal');
+  if(/(?:問題|計算|英語).*(?:解けない|とけない|わからん|分からん)/.test(n))return pick('問題文と、途中まで考えたところがあれば送ってね。どこから解くか順番に整理できるよ。','think');
+ }
+ if(/(?:ゲーム|対戦|stararena).*(?:勝てない|勝てなさ|連敗)/.test(n))return pick('なかなか勝てないときは、負けた場面を一つずつ振り返ると改善点が見つかりやすいよ。どのモードで困ってるの？','think');
+ if(/(?:ゲーム|対戦|stararena).*(?:勝った|勝てた|クリアできた|優勝した|記録更新)/.test(n)&&!/(?:なかった|負け|できな)/.test(n))return pick('おめでとう！ どのモードで達成できたの？','celebrate');
+ if(/(?:今日は|今日の|昨日は|昨日の).*(?:楽しかった|面白かった|いい日だった)/.test(n))return pick('楽しいことがあったんだね！ どんなことが特に印象に残った？','smile');
+ if(/(?:明日|あした).*(?:楽しみ|たのしみ)/.test(n))return pick('楽しみな予定があるんだね。準備しておくものはあるかな？','smile');
  return null;
 }
