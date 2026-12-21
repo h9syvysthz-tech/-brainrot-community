@@ -824,5 +824,19 @@ nav.home424nav .home424back:hover{background:#d3eaf7}
  .on442stage:not([data-mode="quiz"]) .on442field>canvas{max-height:calc(100dvh - 64px)}
  .on442stage:not([data-mode="quiz"])>.on442controlbar{left:max(20px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
 }
-</style><header><strong>✦ SHU HOUSE <small>4.38.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
-<script type="module" src="./shu-house-main.js?v=4.38.0"></script></html>
+
+/* 4.38.1 — compact battle state indicators */
+.on447legend{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;font-size:11px;font-weight:800;line-height:1.2}
+.on447legend span{padding:4px 7px;border-radius:6px;border:1px solid #dcf2ff99;white-space:nowrap}
+.on447legend .on447safe{background:var(--floor-safe,#65d9b9);color:#112c3e}
+.on447legend .on447crack{background:#fbc64b;color:#442c0d}
+.on447legend .on447danger{background:#b82640;color:#fff}
+.on447legend .on447hole{background:#0a1425;color:#d8e4f2}
+.on447hunter{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 9px;border:1px solid #ff939e;background:#6f2038;color:#fff;border-radius:9px;min-width:0;font-size:13px;font-weight:800}
+.on447hunterbadge{display:inline-flex;align-items:center;justify-content:center;flex:none;background:#b71e3b!important;color:#fff!important;border:1px solid #ffb9c3;border-radius:5px;font-weight:900;font-size:12px;padding:3px 8px;line-height:1.2}
+.on447huntername{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.on442player.on447hunterrow{border:2px solid #ff8197;background:#612139;color:#fff}
+.on442player.on447hunterrow .on442playerdot{border-radius:2px;transform:rotate(45deg);box-shadow:0 0 0 1px #fff}
+@media(max-height:500px) and (orientation:landscape){.on447legend{gap:2px;font-size:10px}.on447legend span{padding:2px 4px}.on447hunter{padding:3px 5px;font-size:12px}}
+</style><header><strong>✦ SHU HOUSE <small>4.38.1</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.38.1"></script></html>
