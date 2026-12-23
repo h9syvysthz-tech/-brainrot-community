@@ -860,5 +860,49 @@ body:has(.raid453full)>header,body:has(.raid453full) #nav{display:none!important
 body:has(.raid453full) main{padding-top:4px}
 @media(max-width:600px){.raid453full{margin:0;border-radius:12px}.raid453controls .on442controlbar{align-self:end}.raid453controls .on442direction{font-size:12px}}
 
-</style><header><strong>✦ SHU HOUSE <small>4.44.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
-<script type="module" src="./shu-house-main.js?v=4.44.0"></script></html>
+/* 4.45.0 | Shared arena controls and raid reception */
+.arena455reception{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 15px}
+.arena455mode{background:#fff;border:1px solid #bddce9;border-radius:13px;padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.arena455mode.raid{background:#eff4ff;border-color:#b7c9e4}
+.arena455mode h3,.arena455mode p{grid-column:1/-1;margin:0}
+.arena455mode p{font-size:13px;line-height:1.5;color:#31576c}
+.arena455mode button{min-height:44px;margin:0;white-space:normal}
+.arena455mode button:last-child{grid-column:1/-1}
+.arena455mode.raid button{background:#365e9f;color:#fff}
+
+.w401full>.raid455drawer{width:min(690px,calc(100% - 16px));}
+.raid455lobby .raid453cards{grid-template-columns:1fr;gap:10px}
+.raid455lobby .raid453card{display:grid;grid-template-columns:minmax(95px,145px) minmax(0,1fr);gap:5px 12px;align-items:center;padding:12px}
+.raid455lobby .raid453art{grid-column:1;grid-row:1/6;width:100%;height:100%;max-height:155px;object-fit:cover;border-radius:9px}
+.raid455lobby .raid453card>:not(canvas){grid-column:2;margin:0}
+.raid455lobby .raid453card .raid453actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+.raid455lobby .raid453actions button{min-height:44px;white-space:normal;margin:0}
+.raid455lobby .raid453msg:empty{display:none}
+.w401full.raid455world>.w4bar{grid-template-columns:minmax(0,1fr) auto;min-height:48px}
+.w401full.raid455world>.w4bar>button:nth-child(6){grid-area:1/2/3/3}
+.w401full.raid455world>.w4bar>strong:first-child{font-size:15px}
+.w401full.raid455world>.w4bar>small{font-size:11px!important}
+.w401full .raid455hud{top:calc(max(6px,env(safe-area-inset-top)) + 63px);left:12px;right:12px;transform:none;max-width:none;width:auto;box-sizing:border-box;text-align:left;padding:8px 11px;background:#12263bef;color:#fff;border-color:#699ab6;display:grid;gap:3px;font-size:12px}
+.raid455line{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.raid455line strong{font-size:15px}.raid455line span{font-size:12px;color:#dbf3ff}
+.raid455hud progress{width:100%;height:12px;accent-color:#f37c87;margin:0}
+.raid455bossHP{font-size:12px;text-align:right;color:#f9d5d8}
+.raid455warning{font-weight:800;color:#b7f3d0}.raid455warning.danger{color:#ffd395}
+.raid455own{font-weight:800;color:#e7f7ff}.raid455team{display:flex;flex-wrap:wrap;gap:4px}.raid455team:empty{display:none}.raid455team span{font-size:11px;background:#253e58;border:1px solid;border-radius:7px;padding:2px 5px}
+.w401full .raid455stage .w430mini{top:unset;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 132px);left:10px;right:auto;width:83px;height:65px;pointer-events:none;border-radius:8px}
+.w401full .raid455stage .w4actions{max-width:60%;width:min(60%,252px);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.w401full .raid455stage .w4actions button{margin:0;min-height:42px;font-size:12px;padding:6px 4px;border:1px solid #8ebedb;background:#275e83;color:#fff;font-weight:800}
+.w401full .raid455stage .w4actions button:first-child{min-height:49px;background:#087eb9;border:2px solid #b7e8ff}
+.w401full .raid455stage .w4actions button:disabled{opacity:.67;background:#2a4158;color:#c7d7e4}
+.w401full .raid455stage .w4controls{padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+@media (orientation:landscape) and (max-height:560px){
+ .w401full .raid455hud{left:7px;right:auto;width:min(28%,280px);font-size:10px;gap:1px;padding:5px 8px}
+ .raid455line strong{font-size:12px}.raid455line span,.raid455bossHP{font-size:10px}
+ .w401full .raid455stage .w4actions{width:180px;max-width:26%;gap:4px}
+ .w401full .raid455stage .w4actions button{min-height:32px;font-size:10px}
+ .w401full .raid455stage .w4actions button:first-child{min-height:40px}
+ .w401full .raid455stage .w430mini{left:auto;right:8px;bottom:auto;top:65px;width:78px;height:60px}
+}
+
+</style><header><strong>✦ SHU HOUSE <small>4.45.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.45.0"></script></html>
