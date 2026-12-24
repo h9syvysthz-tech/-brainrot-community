@@ -887,7 +887,7 @@ body:has(.raid453full) main{padding-top:4px}
 .raid455line strong{font-size:15px}.raid455line span{font-size:12px;color:#dbf3ff}
 .raid455hud progress{width:100%;height:12px;accent-color:#f37c87;margin:0}
 .raid455bossHP{font-size:12px;text-align:right;color:#f9d5d8}
-.raid455warning{font-weight:800;color:#b7f3d0}.raid455warning.danger{color:#ffd395}
+.raid455warning{font-weight:800;color:#b7f3d0}.raid455warning.danger{color:#ffd395}.raid455warning.break{color:#b7ffdb;background:#184c43;border:1px solid #4dba9a;border-radius:7px;padding:3px 6px}
 .raid455own{font-weight:800;color:#e7f7ff}.raid455team{display:flex;flex-wrap:wrap;gap:4px}.raid455team:empty{display:none}.raid455team span{font-size:11px;background:#253e58;border:1px solid;border-radius:7px;padding:2px 5px}
 .w401full .raid455stage .w430mini{top:unset;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 132px);left:10px;right:auto;width:83px;height:65px;pointer-events:none;border-radius:8px}
 .w401full .raid455stage .w4actions{max-width:60%;width:min(60%,252px);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -904,5 +904,72 @@ body:has(.raid453full) main{padding-top:4px}
  .w401full .raid455stage .w430mini{left:auto;right:8px;bottom:auto;top:65px;width:78px;height:60px}
 }
 
-</style><header><strong>✦ SHU HOUSE <small>4.46.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
-<script type="module" src="./shu-house-main.js?v=4.46.0"></script></html>
+/* 4.49.0 — left thumb dock. Reserved screen space; no joystick over the field or HUD. */
+.on442active.on442stage:not([data-mode="quiz"]){
+ box-sizing:border-box;height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;
+ padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;
+}
+.on442active.on442stage:not([data-mode="quiz"])>.on442board{flex:1 1 0;min-height:0;width:100%;max-width:960px;display:flex;align-items:center;justify-content:center}
+.on442stage:not([data-mode="quiz"]) .on442field{width:100%;height:100%;min-height:0}
+.on442stage:not([data-mode="quiz"]) .on442field>canvas{width:100%;height:100%;max-height:none;object-fit:contain;touch-action:none}
+.on442stage:not([data-mode="quiz"])>.on442top,.on442stage:not([data-mode="quiz"])>.on442hud,.on442stage:not([data-mode="quiz"])>.on442track,.on442stage:not([data-mode="quiz"])>.on442status{max-width:960px}
+.on442stage:not([data-mode="quiz"])>.on442status{min-height:28px;padding:4px 7px;font-size:12px}
+.on442stage:not([data-mode="quiz"])>.on460dock{box-sizing:border-box;width:100%;max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 4px 2px 12px;min-height:0;flex:0 0 auto}
+.on442stage:not([data-mode="quiz"]) .on460dock>.on442controlbar{position:static!important;inset:auto!important;flex:0 0 auto;display:flex;align-items:center;justify-content:flex-start!important;width:auto!important;max-width:none;padding:0;gap:0;pointer-events:auto}
+.on442stage:not([data-mode="quiz"]) .on442controlhelp{display:none}
+.on442stage:not([data-mode="quiz"]) .on442stick{width:clamp(96px,25vw,140px);height:auto;max-height:none;aspect-ratio:1;flex:none;background:radial-gradient(circle,#c3e0ef46 0%,#94bfd34f 42%,#c2e1f05b 84%);border:2px solid #e1f5ffb9;box-shadow:inset 0 0 0 5px #e7f8ff17,0 3px 10px #0004;touch-action:none}
+.on442stage:not([data-mode="quiz"]) .on442knob{width:44%;background:#528fa9d9;border:2px solid #cceafa;box-shadow:0 3px 8px #0c223955}
+.on442stage:not([data-mode="quiz"]) .on442knob::after{border-color:#b2e3ff50}
+.on442stage:not([data-mode="quiz"]) .on442direction{background:transparent!important;color:#e0f3ff9c!important;font-size:15px}
+.on442stage:not([data-mode="quiz"]) .on460dock>.on442scores{flex:1 1 0;min-width:0;max-height:clamp(96px,25vw,140px);grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));align-content:start;overflow:auto;touch-action:pan-y;padding:1px}
+.on442stage:not([data-mode="quiz"]) .on442player{min-height:27px;padding:4px 6px;gap:4px}
+@media(max-height:650px) and (orientation:portrait){
+ .on442stage:not([data-mode="quiz"]) .on442stick{width:94px}
+ .on442stage:not([data-mode="quiz"]) .on460dock>.on442scores{max-height:94px}
+ .on442stage:not([data-mode="quiz"]) .on442hud strong{font-size:16px}
+ .on442stage:not([data-mode="quiz"]) .on442time strong{font-size:23px}
+ .on442stage:not([data-mode="quiz"]) .on442metric,.on442stage:not([data-mode="quiz"]) .on442time{padding:3px}
+ .on442stage:not([data-mode="quiz"]) .on447legend span{padding:2px 5px}
+ .on442stage:not([data-mode="quiz"]) .on447hunter{padding:3px 5px;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ .on442active.on442stage:not([data-mode="quiz"]){display:grid;grid-template-columns:clamp(92px,25dvh,135px) minmax(0,1fr) minmax(140px,24%);grid-template-rows:auto auto 5px auto minmax(0,1fr);align-items:start;gap:6px}
+ .on442stage:not([data-mode="quiz"])>.on442top{grid-column:1/-1;grid-row:1}
+ .on442stage:not([data-mode="quiz"])>.on442board{grid-column:2;grid-row:2/6;align-self:stretch;height:100%;max-width:none}
+ .on442stage:not([data-mode="quiz"])>.on442hud{grid-column:3;grid-row:2;grid-template-columns:1fr 1fr;gap:3px}
+ .on442stage:not([data-mode="quiz"]) .on442time{grid-column:1/-1;grid-row:1}
+ .on442stage:not([data-mode="quiz"]) .on442metric,.on442stage:not([data-mode="quiz"]) .on442time{padding:3px}
+ .on442stage:not([data-mode="quiz"]) .on442hud strong{font-size:16px}
+ .on442stage:not([data-mode="quiz"]) .on442time strong{font-size:22px}
+ .on442stage:not([data-mode="quiz"])>.on442track{grid-column:3;grid-row:3}
+ .on442stage:not([data-mode="quiz"])>.on442status{grid-column:3;grid-row:4;font-size:11px;padding:3px}
+ .on442stage:not([data-mode="quiz"])>.on460dock{display:contents}
+ .on442stage:not([data-mode="quiz"]) .on460dock>.on442controlbar{grid-column:1;grid-row:2/6;align-self:end;justify-self:start;padding:0 0 4px 4px}
+ .on442stage:not([data-mode="quiz"]) .on442stick{width:clamp(82px,23dvh,126px)}
+ .on442stage:not([data-mode="quiz"]) .on460dock>.on442scores{grid-column:3;grid-row:5;align-self:stretch;display:grid;grid-template-columns:1fr;max-height:100%;min-height:0}
+}
+@media(orientation:landscape) and (min-height:581px){
+ .on442active.on442stage:not([data-mode="quiz"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,25%);grid-template-rows:auto auto 5px minmax(0,1fr) auto;align-items:start;gap:8px}
+ .on442stage:not([data-mode="quiz"])>.on442top{grid-column:1/-1;grid-row:1}
+ .on442stage:not([data-mode="quiz"])>.on442board{grid-column:1;grid-row:2/5;align-self:stretch;height:100%;max-width:none}
+ .on442stage:not([data-mode="quiz"])>.on442hud{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr}
+ .on442stage:not([data-mode="quiz"]) .on442time{grid-column:1/-1;grid-row:1}
+ .on442stage:not([data-mode="quiz"])>.on442track{grid-column:2;grid-row:3}
+ .on442stage:not([data-mode="quiz"])>.on442status{grid-column:2;grid-row:4}
+ .on442stage:not([data-mode="quiz"])>.on460dock{grid-column:1/-1;grid-row:5;max-width:none}
+ .on442stage:not([data-mode="quiz"]) .on460dock>.on442scores{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-height:120px}
+}
+.raid460formname{display:inline-block;color:#dceeff;font-size:11px;font-weight:750;white-space:normal}
+.raid455hud[data-form="2"]{border-color:#b7bcf5!important}
+.raid455hud[data-form="3"]{border-color:#ffc398!important}
+.raid460phasegallery{grid-column:1/-1!important;padding:6px 0;margin-top:4px!important;border-top:1px solid #80a0b84b}
+.raid460phasegallery summary{font-size:12px;cursor:pointer;font-weight:800}
+.raid460forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+.raid460formcard{min-width:0;display:grid;align-content:start;justify-items:center;gap:4px;text-align:center;background:#11213c;border:1px solid #54738f;border-radius:8px;color:#e6f5ff;padding:4px}
+.raid460formcard canvas{width:100%;height:auto;display:block;border-radius:6px}
+.raid460formcard small{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+
+.on442stage:not([data-mode="quiz"]) .on442stick .on442direction{pointer-events:none;user-select:none;display:grid;place-items:center}
+
+</style><header><strong>✦ SHU HOUSE <small>4.49.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.49.0"></script></html>

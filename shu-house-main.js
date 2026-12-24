@@ -544,7 +544,7 @@ async function crossSendMessage(base,text,u,image=null){
  try{await cw(base+'/messages/'+id,{text,at:serverTimestamp(),edited:false,...(image?{image}:{})})}catch(e){throw Error('本文の登録失敗（messages）：'+e.message+'。送信間隔を空けて再試行してください');}
 }
 
-function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.45.1','FIREWORKS STABILITY FIX'],['4.45.0','ARENA RAID INTEGRATION'],['4.44.0','FESTIVAL LIGHTS'],['4.43.0','SHU BOSS RAID'],['4.42.0','FIREWORKS & LIVE CROWD'],['4.41.0','WORLD VISUAL RENEWAL'],['4.40.1','ARENA TOUCH FIX'],['4.40.0','CREAM AI 2.0'],['4.39.0','CREAM CHALLENGE'],['4.38.1','VISIBILITY & CHAT FIX'],['4.38.0','SURVIVAL & HIDE PLUS'],['4.36.1','PRESENCE & CONTEXT UPDATE'],['4.36.0','ONLINE ARENA EVOLUTION'],['4.35.0','ONLINE BATTLE RENEWAL'],['4.34.1','ONLINE GAME RULES'],['4.34.0','AI PRACTICE & ONLINE CREAM'],['4.33.4','LIVE VIDEO & VENUE'],['4.33.3','ONLINE MEMBERS & ALL MENTION'],['4.33.2','MOFU FRONTIER & CREAM CONTEXT'],['4.33.1','GROUP & BROADCAST ACCESS'],['4.33.0','LIVE EVENT EXPANSION'],['4.32.2','GAME CONNECT WINDOW FIX'],['4.32.1','GAME CONNECT FIX'],['4.32.0','GAME CONNECT & CREAM PLUS'],['4.31.0','CREAM NATURAL TALK'],['4.30.0','CREAM CONVERSATION PLUS'],['4.29.0','SHU GAME CONNECT'],['4.28.0','GAME CENTER 2.0'],['4.27.0','CREAM ASSISTANT'],['4.26.2','LIVE STATUS'],['4.26.1','ADMIN BROADCAST'],['4.26.0','LIVE BINGO'],['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
+function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.48.0','RAID OVERDRIVE'],['4.47.0','WORLD & AI ENHANCEMENT'],['4.46.0','ARENA UPDATE'],['4.45.1','FIREWORKS STABILITY FIX'],['4.45.0','ARENA RAID INTEGRATION'],['4.44.0','FESTIVAL LIGHTS'],['4.43.0','SHU BOSS RAID'],['4.42.0','FIREWORKS & LIVE CROWD'],['4.41.0','WORLD VISUAL RENEWAL'],['4.40.1','ARENA TOUCH FIX'],['4.40.0','CREAM AI 2.0'],['4.39.0','CREAM CHALLENGE'],['4.38.1','VISIBILITY & CHAT FIX'],['4.38.0','SURVIVAL & HIDE PLUS'],['4.36.1','PRESENCE & CONTEXT UPDATE'],['4.36.0','ONLINE ARENA EVOLUTION'],['4.35.0','ONLINE BATTLE RENEWAL'],['4.34.1','ONLINE GAME RULES'],['4.34.0','AI PRACTICE & ONLINE CREAM'],['4.33.4','LIVE VIDEO & VENUE'],['4.33.3','ONLINE MEMBERS & ALL MENTION'],['4.33.2','MOFU FRONTIER & CREAM CONTEXT'],['4.33.1','GROUP & BROADCAST ACCESS'],['4.33.0','LIVE EVENT EXPANSION'],['4.32.2','GAME CONNECT WINDOW FIX'],['4.32.1','GAME CONNECT FIX'],['4.32.0','GAME CONNECT & CREAM PLUS'],['4.31.0','CREAM NATURAL TALK'],['4.30.0','CREAM CONVERSATION PLUS'],['4.29.0','SHU GAME CONNECT'],['4.28.0','GAME CENTER 2.0'],['4.27.0','CREAM ASSISTANT'],['4.26.2','LIVE STATUS'],['4.26.1','ADMIN BROADCAST'],['4.26.0','LIVE BINGO'],['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
 
 let crossFeedKey='',crossFeedOff=[],crossFeedPeers=[],crossFeedDraw=null;
 function stopCrossFeed(){crossFeedOff.forEach(f=>f());crossFeedPeers.forEach(f=>f());crossFeedOff=[];crossFeedPeers=[];crossFeedKey='';crossFeedDraw=null;}
@@ -709,7 +709,7 @@ function shu4180Context(raw,rows,extra,link,trial){
  return null;
 }
 
-function shu4175ReplyAnswer(raw,rows,extra,link,assistantData={},skipAssistant=false){const restricted=shu449AccessBoundary(raw);if(restricted)return restricted;let normal=shu4178ReplyCore(raw,rows,extra,link);const live=shu422Visible(rows),visible=shu422History(rows);if(visible.length<live.length&&shu422Allowed(raw,normal,normal)){rows=visible;normal=shu4178ReplyCore(raw,rows,extra,link);}const advanced=shu4180Context(raw,rows,extra,link,normal);const special=normal.topic==='chat:musiccontext'?null:shu4179Context(raw,rows,extra,link,normal);const enhanced=shu421Context(raw,rows,extra,link,advanced||special||normal);const evolved=shu422Dialogue(raw,rows,extra,link,enhanced||advanced||special||normal,normal);const base=evolved||enhanced||advanced||special||normal;const local449=shu449Understand(raw,rows,extra,link,base,normal);const assistant=skipAssistant||local449?null:shu427Assistant(raw,rows,extra,link,base,normal,assistantData);const daily=local449||assistant?null:shu437Daily(raw,rows,extra,link,base,normal);const contextual=skipAssistant||local449||assistant||daily?null:shu444Understand(raw,rows,extra,link,base,normal);const conversational=skipAssistant||local449||assistant||daily||contextual?null:shu430Conversation(raw,rows,extra,link,base,normal);const intelligent=local449||assistant||daily||contextual||(conversational&&!shu431Generic(conversational))?null:shu432Context(raw,rows,extra,link,base,normal)||shu431Conversation(raw,rows,extra,link,base,normal);return shu4178Natural(raw,local449||assistant||daily||contextual||intelligent||conversational||base);}
+function shu4175ReplyAnswer(raw,rows,extra,link,assistantData={},skipAssistant=false){const restricted=shu449AccessBoundary(raw);if(restricted)return restricted;let normal=shu4178ReplyCore(raw,rows,extra,link);const live=shu422Visible(rows),visible=shu422History(rows);if(visible.length<live.length&&shu422Allowed(raw,normal,normal)){rows=visible;normal=shu4178ReplyCore(raw,rows,extra,link);}const advanced=shu4180Context(raw,rows,extra,link,normal);const special=normal.topic==='chat:musiccontext'?null:shu4179Context(raw,rows,extra,link,normal);const enhanced=shu421Context(raw,rows,extra,link,advanced||special||normal);const evolved=shu422Dialogue(raw,rows,extra,link,enhanced||advanced||special||normal,normal);const base=evolved||enhanced||advanced||special||normal;const local449=shu458Understand(raw,rows,extra,link,base,normal)||shu449Understand(raw,rows,extra,link,base,normal);const assistant=skipAssistant||local449?null:shu427Assistant(raw,rows,extra,link,base,normal,assistantData);const daily=local449||assistant?null:shu437Daily(raw,rows,extra,link,base,normal);const contextual=skipAssistant||local449||assistant||daily?null:shu444Understand(raw,rows,extra,link,base,normal);const conversational=skipAssistant||local449||assistant||daily||contextual?null:shu430Conversation(raw,rows,extra,link,base,normal);const intelligent=local449||assistant||daily||contextual||(conversational&&!shu431Generic(conversational))?null:shu432Context(raw,rows,extra,link,base,normal)||shu431Conversation(raw,rows,extra,link,base,normal);return shu4178Natural(raw,local449||assistant||daily||contextual||intelligent||conversational||base);}
 function shu4178ReplyCore(raw,rows,extra,link){const all=shu4175LiveRows(rows),normal=shu413Answer(raw,all,extra);if(normal.private||['safety','boundaries','chat:custom','chat:identity','chat:profile','chat:expression','math'].includes(normal.topic)||shu413Private(raw))return normal;const music=shu4178MusicReply(raw,[...all,...extra],link);if(music)return music;if(!link||normal.topic.startsWith('knowledge:'))return normal;const focus=shu4175Focused(rows,link),q=focus.at(-1);if(!q||!shu4173Safe(q.u)||['safety','boundaries','love','confess','breakup'].includes(q.topic))return normal;
  const base=shu4134AnswerCore(raw,shu4134Memory(focus)),ctx=shu4173Context(raw,focus,base)||shu4172Context(raw,focus,base)||shu4164ContextReply(raw,focus,base);if(ctx&&!ctx.private)return shu4163ApplyFace(raw,ctx);if(base.private)return normal;
  const generic=/^(?:それ|そう|じゃあ|でも|その話|その件|あれ|もっと|続き|なぜ|なんで|どう|なるほど|うん|はい|例えば|たとえば|詳しく|教えて|どっち|何|なに)/.test(shu4140Norm(raw));
@@ -2405,41 +2405,95 @@ function online443Actors(ctx,data){
  ctx.restore();
 }
 function online442Field(ctx,data){const d={...data,cam:online446Camera(data)};online443Terrain(ctx,d);online443Actors(ctx,d)}
+// Smooth presentation from authoritative snapshots. All collision, score, and network rules are unchanged.
+function online460Blend(from,to,amount=1,mode='color'){
+ const q=online443Clamp(amount,0,1),x=from.x+(to.x-from.x)*q,y=from.y+(to.y-from.y)*q;
+ if(mode!=='hide')return {x,y};
+ // Interpolate around obstacles without drawing an avatar through solid walls.
+ let a={x:from.x,y:from.y};const count=Math.max(1,Math.ceil(Math.hypot(x-a.x,y-a.y)/.12)),dx=(x-a.x)/count,dy=(y-a.y)/count;
+ const safe=(xx,yy)=>{const cell=online443CellXY(xx,yy,'hide');return !online446Wall(cell.x,cell.y)};
+ if(!safe(a.x,a.y))return to;
+ for(let i=0;i<count;i++){if(safe(a.x+dx,a.y+dy)){a.x+=dx;a.y+=dy}else{if(safe(a.x+dx,a.y))a.x+=dx;if(safe(a.x,a.y+dy))a.y+=dy}}
+ return a;
+}
+function online460Remote(samples,when,mode){
+ if(!samples.length)return null;
+ if(when<=samples[0].at)return samples[0];
+ for(let i=1;i<samples.length;i++){const a=samples[i-1],b=samples[i];if(when<=b.at){const q=(when-a.at)/Math.max(1,b.at-a.at);return online460Blend(a,b,q,mode)}}
+ return samples[samples.length-1];
+}
 function online442Scene(canvas,input=()=>({dx:0,dy:0}),appearance){
  const ctx=canvas.getContext('2d');if(!ctx)return null;let surface=null,terrain=null;
  if(typeof document!=='undefined'&&document.createElement){try{surface=document.createElement('canvas');surface.width=canvas.width;surface.height=canvas.height;terrain=surface.getContext('2d')}catch{surface=null;terrain=null}}
- let frame=0,last=null,stamp=0,lastTs=0,stopped=false,shown=new Map(),dirty=true,lastTerrainKey='',effects=[];
+ let frame=0,last=null,lastTs=0,stopped=false,shown=new Map(),dirty=true,lastTerrainKey='',effects=[],histories=new Map(),lastPacket=null,delay=165,camera=null,viewerId=null,steer={dx:0,dy:0},lastRenderTime=0;
  function render(ts){
   frame=0;if(stopped||!last)return;if(typeof canvas.isConnected==='boolean'&&!canvas.isConnected)return;
   const dt=lastTs?online443Clamp((ts-lastTs)/1000,0,.05):.016;lastTs=ts;const positions=new Map(),walking=new Set(),raw=input(),d=online443Vector(raw?.dx,raw?.dy);
+  const ease=1-Math.exp(-dt/.033);steer={dx:steer.dx+(d.dx-steer.dx)*ease,dy:steer.dy+(d.dy-steer.dy)*ease};
+  if(Math.hypot(d.dx,d.dy)<.001)steer={dx:0,dy:0};
+  const renderTime=Math.max(lastRenderTime,ts-delay);lastRenderTime=renderTime;
   for(const p of last.players){
-   let prev=shown.get(p.id)||{x:p.x,y:p.y},x=prev.x,y=prev.y;
-   if(p.id===last.me&&p.alive&&!(last.mode==='fall'&&p.fallUntil>last.tick)&&Math.hypot(d.dx,d.dy)>0){
-    // Bounded visual prediction is never written to Firebase, never used for scoring.
-    const predicted=online443Destination({...p,...prev},d,dt,last.mode,last.sec,last.tick,p.id===last.seeker),errorX=p.x-predicted.x,errorY=p.y-predicted.y,dist=Math.hypot(errorX,errorY),limit=1.05;
-    x=predicted.x;y=predicted.y;
-    if(dist>limit){x+=errorX*(dist-limit)/dist;y+=errorY*(dist-limit)/dist}if(last.mode==='hide'){const cell=online443CellXY(x,y,'hide');if(online446Wall(cell.x,cell.y)){x=p.x;y=p.y}}
-   }else{const q=Math.min(1,dt*13);x+=(p.x-x)*q;y+=(p.y-y)*q;if(Math.hypot(p.x-x,p.y-y)<.012){x=p.x;y=p.y}}
-   if(Math.hypot(x-prev.x,y-prev.y)>.008)walking.add(p.id);
-   if(!p.alive||last.mode==='fall'&&p.fallUntil>last.tick){x=p.x;y=p.y}
-   positions.set(p.id,{x,y});
+   const prev=shown.get(p.id)||{x:p.x,y:p.y},h=histories.get(p.id),sample=h?.samples[h.samples.length-1],blocked=last.frozen||!p.alive||last.mode==='fall'&&p.fallUntil>last.tick;
+   let pos={x:p.x,y:p.y};
+   if(!shown.has(p.id)||blocked||h?.reset){if(h)h.reset=false}
+   else if(p.id===last.me){
+    // Immediate 60-fps steering and gentle reconciliation (bounded to the same legal map).
+    const fresh=sample&&ts-sample.at<450,age=fresh?online443Clamp((ts-sample.at)/1000,0,.16):0,move=fresh?steer:{dx:0,dy:0};
+    const predicted=online443Destination({...p,...prev},move,dt,last.mode,last.sec,last.tick,p.id===last.seeker);
+    const goal=online443Destination(p,move,age,last.mode,last.sec,last.tick,p.id===last.seeker);
+    pos=online460Blend(predicted,goal,1-Math.exp(-dt/(Math.hypot(d.dx,d.dy)>.001?.13:.075)),last.mode);
+    const err=Math.hypot(pos.x-p.x,pos.y-p.y),limit=1.05;
+    if(err>limit)pos=online460Blend(p,pos,limit/err,last.mode);
+   }else{
+    // Interpolate past snapshots, including turns, rather than jumping at each realtime DB reply.
+    const target=online460Remote(h?.samples||[],renderTime,last.mode)||p;
+    pos=online460Blend(prev,target,1-Math.exp(-dt/.047),last.mode);
+    if(Math.hypot(pos.x-target.x,pos.y-target.y)<.006)pos={x:target.x,y:target.y};
+   }
+   if(!blocked&&Math.hypot(pos.x-prev.x,pos.y-prev.y)>.003)walking.add(p.id);
+   positions.set(p.id,{x:pos.x,y:pos.y});
   }
   shown=positions;
-  const cam=online446Camera(last,positions),data={...last,cam};
+  const targetCam=online446Camera(last,positions),viewer=online446Viewer(last);
+  if(!camera||viewerId!==viewer?.id||last.mode!=='hide')camera={...targetCam};else{const k=1-Math.exp(-dt/.095);camera.x+=(targetCam.x-camera.x)*k;camera.y+=(targetCam.y-camera.y)*k}
+  viewerId=viewer?.id;const cam={x:camera.x,y:camera.y},data={...last,cam};
   if(terrain&&surface){const wide=last.mode==='hide',sx=canvas.width/ONLINE443_WIDTH,sy=canvas.height/ONLINE443_HEIGHT,{w,h}=online446Size(last.mode),tw=Math.round((w*40+64)*sx),th=Math.round((h*40+64)*sy);if(surface.width!==tw||surface.height!==th){surface.width=tw;surface.height=th;dirty=true}
    if(dirty){online443Terrain(terrain,last,true);dirty=false}ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);if(wide)ctx.drawImage(surface,cam.x*sx,cam.y*sy,canvas.width,canvas.height,0,0,canvas.width,canvas.height);else ctx.drawImage(surface,0,0)}
   else online443Terrain(ctx,data);
   effects=effects.filter(e=>ts/1000-e.at<.55);online443Actors(ctx,{...data,positions,walking,appearance,clock:ts/1000,effects});
   if(typeof requestAnimationFrame==='function')frame=requestAnimationFrame(render);
  }
- return {paint(data){if(stopped)return;const key=data.mode==='hide'?'hide-map':data.mode+':'+data.tick+':'+data.sec+':'+(data.mode==='fall'?online446Floor(online446Viewer(data)):0)+':'+(data.mode==='neon'?online446Neon(data.ms??data.sec*1000).phase:'')+':'+data.players.map(p=>p.id+':'+p.color).join(',');if(key!==lastTerrainKey){dirty=true;lastTerrainKey=key}stamp=typeof performance!=='undefined'?performance.now():Date.now();if(last){const prior=new Map(last.players.map(p=>[p.id,p]));for(const p of data.players)if(!p.alive&&prior.get(p.id)?.alive)effects.push({id:p.id,x:p.x,y:p.y,color:p.color,layer:online446Floor(p),at:stamp/1000})}last=data;if(!frame){if(typeof requestAnimationFrame==='function')frame=requestAnimationFrame(render);else render(stamp+125)}},stop(){stopped=true;if(frame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(frame);frame=0;shown.clear()}};
+ function paint(data){
+  if(stopped)return;const stamp=typeof performance!=='undefined'?performance.now():Date.now();
+  const key=data.mode==='hide'?'hide-map':data.mode+':'+data.tick+':'+data.sec+':'+(data.mode==='fall'?online446Floor(online446Viewer(data)):0)+':'+(data.mode==='neon'?online446Neon(data.ms??data.sec*1000).phase:'')+':'+data.players.map(p=>p.id+':'+p.color).join(',');
+  if(key!==lastTerrainKey){dirty=true;lastTerrainKey=key}
+  const newSample=lastPacket===null||lastPacket.tick!==data.tick||!!last?.frozen!==!!data.frozen;
+  if(newSample){if(lastPacket){const interval=stamp-lastPacket.at;if(interval>=40&&interval<=500)delay=online443Clamp(delay*.84+(interval+25)*.16,145,260)}lastPacket={tick:data.tick,at:stamp}}
+  const prior=new Map(last?.players.map(p=>[p.id,p])||[]);
+  for(const p of data.players){
+   const prev=prior.get(p.id),layer=online446Floor(p),h=histories.get(p.id)||{samples:[],reset:true};
+   const lastSample=h.samples[h.samples.length-1];
+   if(!p.alive&&prev?.alive)effects.push({id:p.id,x:p.x,y:p.y,color:p.color,layer,at:stamp/1000});
+   const discontinuity=!lastSample||!!last?.frozen!==!!data.frozen||p.alive!==lastSample.alive||layer!==lastSample.layer||stamp-lastSample.at>700||Math.hypot(p.x-lastSample.x,p.y-lastSample.y)>2.5;
+   if(discontinuity){h.samples=[];h.reset=true}
+   if(newSample||discontinuity||p.x!==lastSample?.x||p.y!==lastSample?.y){
+    h.samples.push({at:Math.max(stamp,(h.samples[h.samples.length-1]?.at??-1)+.01),x:p.x,y:p.y,alive:p.alive,layer});
+    while(h.samples.length>7)h.samples.shift();
+   }
+   histories.set(p.id,h);
+  }
+  for(const k of histories.keys())if(!data.players.some(p=>p.id===k))histories.delete(k);
+  last=data;if(!frame){if(typeof requestAnimationFrame==='function')frame=requestAnimationFrame(render);else render(stamp+125)}
+ }
+ return {paint,stop(){stopped=true;if(frame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(frame);frame=0;shown.clear();histories.clear()}};
 }
+
 function online442Controls(keys,enabled,onChange=()=>{}){
- const box=online442Node('div','on442controlbar'),ring=online442Node('div','on442stick'),knob=online442Node('div','on442knob','移動');let pointer=null;
- const reset=()=>{pointer=null;online443Clear(keys);knob.style.transform='translate(-50%,-50%)';onChange()};
- const update=e=>{const rect=ring.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2,d=Math.hypot(x,y),max=rect.width*.29,dead=rect.width*.07,magnitude=d<=dead?0:Math.min(1,(d-dead)/(max-dead));keys.clear();keys.analog={dx:d?x/d*magnitude:0,dy:d?y/d*magnitude:0};const scale=d?Math.min(1,max/d):0;knob.style.transform='translate(calc(-50% + '+(x*scale)+'px),calc(-50% + '+(y*scale)+'px))';onChange()};
- ring.append(knob);ring.setAttribute('aria-label','360度移動スティック');ring.onpointerdown=e=>{if(!enabled()||pointer!==null)return;e.preventDefault();pointer=e.pointerId;try{ring.setPointerCapture(pointer)}catch{}update(e)};ring.onpointermove=e=>{if(pointer===e.pointerId){if(enabled())update(e);else reset()}};ring.onpointerup=ring.onpointercancel=ring.onlostpointercapture=reset;
- for(const [k,label,desc] of [['u','↑','上'],['l','←','左'],['r','→','右'],['d','↓','下']]){const b=online442Node('button','on442direction on442'+k,label);b.type='button';b.setAttribute('aria-label',desc+'へ移動');b.onpointerdown=e=>{if(!enabled())return;e.stopPropagation?.();e.preventDefault();if(e.clientX!==undefined&&e.clientY!==undefined&&ring.getBoundingClientRect){pointer=e.pointerId;try{ring.setPointerCapture(pointer)}catch{}update(e)}else{keys.analog=null;keys.add(k);onChange()}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(pointer===null){keys.delete(k);onChange()}else if(pointer===e?.pointerId)reset()};ring.append(b)}
+ const box=online442Node('div','on442controlbar'),ring=online442Node('div','on442stick'),knob=online442Node('div','on442knob','');let pointer=null;
+ const reset=()=>{const id=pointer;pointer=null;online443Clear(keys);knob.style.transform='translate(-50%,-50%)';if(id!==null)try{if(ring.hasPointerCapture?.(id))ring.releasePointerCapture(id)}catch{}onChange()};
+ const update=e=>{const rect=ring.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2,d=Math.hypot(x,y),max=Math.max(1,rect.width*.29),dead=rect.width*.045,magnitude=d<=dead?0:Math.min(1,(d-dead)/(max-dead));keys.clear();keys.analog={dx:d?x/d*magnitude:0,dy:d?y/d*magnitude:0};const scale=d?Math.min(1,max/d):0;knob.style.transform='translate(calc(-50% + '+(x*scale)+'px),calc(-50% + '+(y*scale)+'px))';onChange()};
+ ring.append(knob);ring.setAttribute('aria-label','360度移動スティック（PCはWASD・矢印キー）');ring.onpointerdown=e=>{if(!enabled()||pointer!==null)return;e.preventDefault();pointer=e.pointerId;try{ring.setPointerCapture(pointer)}catch{}update(e)};ring.onpointermove=e=>{if(pointer===e.pointerId){e.preventDefault?.();if(enabled())update(e);else reset()}};const release=e=>{if(pointer===e?.pointerId)reset()};ring.onpointerup=ring.onpointercancel=ring.onlostpointercapture=release;ring.oncontextmenu=e=>e.preventDefault();
+ for(const [k,label] of [['u','↑'],['l','←'],['r','→'],['d','↓']]){const arrow=online442Node('span','on442direction on442'+k,label);arrow.setAttribute('aria-hidden','true');ring.append(arrow)}
  const help=online442Node('div','on442controlhelp');help.append(el('strong','360° 自由移動'),el('small','スティックをドラッグ'),el('small','PC：WASD / 矢印キー'));box.append(ring,help);return {box,reset};
 }
 
@@ -2475,14 +2529,14 @@ function online440Practice(root,mode,onExit){
   const board=online442Node('div','on442board'),stage=online442Node('div','on442field'),overlay=online442Node('div','on442overlay'),score=online442Node('div','on442scores');overlay.hidden=true;board.append(stage,overlay);root.append(board,hud.status);let quiz=null;
   if(mode==='quiz'){quiz=online442Node('div','on442quiz');stage.append(quiz)}
   else{const canvas=el('canvas','');canvas.width=ONLINE443_WIDTH*2;canvas.height=ONLINE443_HEIGHT*2;canvas.setAttribute('aria-label','AI練習の対戦フィールド');stage.append(canvas);scene=online442Scene(canvas,()=>!pause&&!countdown&&state?.players[0]?.alive&&!state.done?online443Input(keys):{dx:0,dy:0},appearance);if(!scene){clear();online442Style(root,mode,'setup');toggle(false);root.replaceChildren(el('p','この端末では対戦画面を表示できません。'),btn('戻る',setup));return}
-   const ctrl=online442Controls(keys,()=>!pause&&!state.done&&state.players[0].alive&&!countdown);resetControls=ctrl.reset;root.append(ctrl.box)}
-  root.append(score);window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',blur);
+   const ctrl=online442Controls(keys,()=>!pause&&!state.done&&state.players[0].alive&&!countdown);resetControls=ctrl.reset;const dock=online442Node('div','on460dock');dock.append(ctrl.box,score);root.append(dock)}
+  if(mode==='quiz')root.append(score);window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',blur);
   function update(){
    if(!active())return;
    const me=state.players[0],rows=online442Rows({players:state.players},state.players.map(p=>p.id),id=>state.players[id].name,mode,state.seeker),remaining=Math.max(0,m[2]-state.sec),countSec=Math.ceil(countdown*ONLINE440_STEP/1000),caption=countdown?'まもなくスタート':online442Caption(mode,rows,0,state.sec,state.seeker,state.tiles,state.tick,state.bonus445,state.ms);
    hud.update({players:rows,me:0,remaining,limit:m[2],caption,countdown:countSec,paused:pause,seeker:state.seeker===0});
    online442Roster(score,mode,rows,0,state.seeker);overlay.hidden=!pause&&!countdown;overlay.textContent=pause?'PAUSE':countdown?String(countSec):'';
-   if(scene)scene.paint({...state,players:rows,me:0});
+   if(scene)scene.paint({...state,players:rows,me:0,frozen:pause||!!countdown});
    if(quiz){
     if(countdown){if(lastQuestion!==-2){quiz.replaceChildren(el('h3','準備中'));lastQuestion=-2}return}
     const n=state.question;if(n<0)return;
@@ -2559,16 +2613,16 @@ function raid457BossMove(b,id,live,dt){
 }
 
 const RAID453_BOSSES={
- guardian:{name:'クリスタルガーディアン',en:'CRYSTAL GUARDIAN',difficulty:'NORMAL',color:'#54e0ff',hp:300,time:150,desc:'距離を詰めてくる守護者。直線ビームと衝撃波をかわそう。',title:'結晶の守護者'},
- storm:{name:'テンペスト・コア',en:'TEMPEST CORE',difficulty:'HARD',color:'#bc85ff',hp:340,time:165,desc:'側面を狙う旋回型。電撃をかわし、結晶を壊してバリアを解除。',title:'嵐を制した者'},
- celestial:{name:'セレスティアル・オーバーロード',en:'CELESTIAL OVERLORD',difficulty:'EVENT · EXPERT',color:'#ffcb75',hp:320,time:180,desc:'イベント限定。急接近と十字レーザー、最終形態では星が降る。',title:'星界の討伐者'}
+ guardian:{name:'クリスタルガーディアン',en:'CRYSTAL GUARDIAN',difficulty:'NORMAL+',color:'#54e0ff',hp:425,time:150,desc:'接近型。衝撃波から追撃へつながる連撃と結晶バリア。回避後のBREAKが攻略の鍵。',title:'結晶の守護者'},
+ storm:{name:'テンペスト・コア',en:'TEMPEST CORE',difficulty:'HARD+',color:'#bc85ff',hp:495,time:165,desc:'高速旋回型。十字レーザー・追跡隕石・リング攻撃を組み合わせる。第3形態は3連撃。',title:'嵐を制した者'},
+ celestial:{name:'セレスティアル・オーバーロード',en:'CELESTIAL OVERLORD',difficulty:'EVENT · MASTER',color:'#ffcb75',hp:545,time:180,desc:'イベント限定の最高難度。星界落下・十字破砕を連続で放ち、結晶バリアと最終形態の3連撃が待つ。',title:'星界の討伐者'}
 };
 const raid453Clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const raid453Dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const raid453Active=(e,n)=>!!(e&&e.start<=n&&n<e.end);
 function raid453Code(){return Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}
 function raid453Initial(boss,slots,now){
- const d=RAID453_BOSSES[boss],keys=RAID453_KEYS.filter(k=>slots[k]),hp=Math.round(d.hp*(1+.72*(keys.length-1))),p={};
+ const d=RAID453_BOSSES[boss],keys=RAID453_KEYS.filter(k=>slots[k]),hp=raid459HP(boss,keys.length),p={};
  keys.forEach((k,i)=>{const a=Math.PI/2+(i-(keys.length-1)/2)*.51;p[k]={uid:slots[k].uid,x:Math.round(480+260*Math.cos(a)),y:Math.round(290+225*Math.sin(a)),hp:100,ammo:3,charge:0,attackAt:0,regenAt:now+3000,shieldAt:0,shieldUntil:0,dashAt:0,reviveAt:0,seq:0,damage:0,fxAt:0,fxType:0,fxX:480,fxY:290}});
  return {phase:'play',tick:0,start:now+3000,at:now,until:now+3000+d.time*1000,boss:{x:480,y:255,hp,maxHp:hp,stage:1,next:now+5200,cycle:0,shield:0,nodeA:0,nodeB:0,nodeC:0,kind:'none',hitAt:0,fxUntil:0,ax:480,ay:255,angle:0},p};
 }
@@ -2583,7 +2637,7 @@ function raid453Hazard(b,q){
  return false;
 }
 function raid453Nodes(){return [{key:'nodeA',x:230,y:205},{key:'nodeB',x:730,y:205},{key:'nodeC',x:480,y:490}]}
-function raid453Step(prev,inputs,boss,now){
+function raid459ClassicStep(prev,inputs,boss,now){
  if(!prev||prev.phase!=='play'||now<=prev.at)return prev;
  const s={...prev,boss:{...prev.boss},p:{}},b=s.boss,keys=RAID453_KEYS.filter(k=>prev.p[k]);
  for(const k of keys)s.p[k]={...prev.p[k]};s.tick++;s.at=now;
@@ -2638,12 +2692,197 @@ function raid453Step(prev,inputs,boss,now){
  }
  return s;
 }
+// Ver.4.48.0 — RAID OVERDRIVE. Reuse the exact v4.46 room schema and attack geometry.
+// maxHp identifies the encounter tuning. Legacy in-progress rooms keep their original combat.
+const RAID459_SCALE=.86;
+const RAID459_COMBOS=Object.freeze({
+ guardian:[
+ [['beam'],['nova'],['ring','beam'],['meteor']],
+ [['ring','nova'],['beam','cross'],['meteor','beam']],
+ [['beam','nova','ring'],['cross','meteor'],['ring','beam','nova']]
+ ],
+ storm:[
+ [['beam','meteor'],['cross'],['ring','meteor']],
+ [['cross','meteor','ring'],['beam','cross'],['stars','meteor']],
+ [['meteor','cross','beam'],['ring','stars','cross'],['beam','meteor','nova']]
+ ],
+ celestial:[
+ [['stars','beam'],['nova','meteor'],['cross','ring']],
+ [['cross','stars','ring'],['beam','meteor','cross'],['nova','stars']],
+ [['stars','cross','meteor'],['ring','beam','nova'],['meteor','stars','cross']]
+ ]
+});
+const RAID459_ATTACKS=Object.freeze({
+ beam:{name:'狙撃レーザー',tip:'射線の横へ'},cross:{name:'十字破砕',tip:'斜めへ回避'},
+ nova:{name:'爆裂衝撃波',tip:'円の外へ'},ring:{name:'環状衝撃波',tip:'内側か外側へ'},
+ meteor:{name:'追跡隕石',tip:'赤い円から離れる'},stars:{name:'星界落下',tip:'3つの円を避ける'}
+});
+const RAID459_NUM=Object.freeze({guardian:0,storm:1,celestial:2});
+function raid459HP(id,count){return Math.round(RAID453_BOSSES[id].hp*(1+RAID459_SCALE*(count-1)))}
+function raid459Enhanced(b,id){return !!b&&Object.hasOwn(RAID459_COMBOS,id)&&[1,2,3,4].some(n=>b.maxHp===raid459HP(id,n))}
+function raid459Combo(id,stage,index){
+ const groups=RAID459_COMBOS[id][raid453Clamp(stage-1,0,2)],total=groups.reduce((s,g)=>s+g.length,0);
+ let i=((index%total)+total)%total;
+ for(let group=0;group<groups.length;group++){const g=groups[group];if(i<g.length)return {kind:g[i],step:i+1,length:g.length,group:group+1,finish:i===g.length-1};i-=g.length}
+ return {kind:'beam',step:1,length:1,group:1,finish:true};
+}
+function raid459Current(b,id){return raid459Combo(id,b.stage,Math.max(0,b.cycle-1))}
+function raid459WarningMs(id,b,combo){
+ const level=RAID459_NUM[id],base=[1350,1240,1190][level],stage=b.stage-1;
+ // Wide attacks get longer warning even in a chain; never shrink below 1 second.
+ const wide=combo.kind==='nova'?180:combo.kind==='stars'?100:combo.kind==='ring'?70:0;
+ return Math.max(1000,base-stage*85+(combo.step===1?120:0)+wide);
+}
+function raid459Recovery(id,b,combo){
+ if(!combo.finish)return b.stage===3?630:740;
+ return [2550,2320,2200][RAID459_NUM[id]]-100*(b.stage-1);
+}
+function raid459Exposed(b,id,now){
+ return raid459Enhanced(b,id)&&!b.shield&&b.kind==='none'&&b.cycle>0&&raid459Current(b,id).finish&&now<b.next;
+}
+function raid459FinishCycle(b,id){
+ // Advance to the next combo boundary on a crystal break, so the stagger is explicit.
+ if(b.cycle===0)b.cycle=1;
+ for(let i=0;i<4&&!raid459Current(b,id).finish;i++)b.cycle++;
+}
+function raid459CounterDamage(b,id,now,style){
+ return Math.round(ENERGY457[style].damage*(raid459Exposed(b,id,now)?1.6:1));
+}
+function raid459BossMove(b,id,live,dt,now){
+ if(!live.length||dt<=0||b.kind!=='none'||raid459Exposed(b,id,now))return;
+ const q=live[b.cycle%live.length],stage=b.stage-1,side=b.cycle%2?-1:1;
+ let x,y,speed;
+ if(id==='guardian'){
+  const a=Math.atan2(q.y-b.y,q.x-b.x);
+  const approach=stage===2?78:stage===1?96:120;
+  x=q.x-approach*Math.cos(a)-side*52*Math.sin(a);y=q.y-approach*Math.sin(a)+side*52*Math.cos(a);speed=92+stage*23;
+ }else if(id==='storm'){
+  const a=b.cycle*1.83+.38+stage*.49;
+  x=480+Math.cos(a)*(226+stage*25)+(q.x-480)*.28;y=290+Math.sin(a)*(145+stage*18)+(q.y-290)*.26;speed=137+stage*25;
+ }else{
+  const a=Math.atan2(q.y-b.y,q.x-b.x);
+  if(b.cycle%3===1){x=q.x-60*Math.cos(a);y=q.y-60*Math.sin(a)}
+  else {x=480+side*(210+stage*34)+(q.x-480)*.14;y=290+((b.cycle%4<2)?-1:1)*(120+stage*15)+(q.y-290)*.15}
+  speed=155+stage*27;
+ }
+ x=raid453Clamp(x,132,828);y=raid453Clamp(y,118,466);
+ if(b.shield){x=480+(x-480)*.69;y=250+(y-250)*.63;speed*=.8}
+ const mag=Math.hypot(x-b.x,y-b.y),k=Math.min(1,speed*dt/Math.max(1,mag));
+ b.x=raid453Clamp(b.x+(x-b.x)*k,132,828);b.y=raid453Clamp(b.y+(y-b.y)*k,118,466);
+}
+function raid459NodesFor(id,stage,count){
+ const n=id==='guardian'?(stage===2?2:1):id==='storm'?(stage===2?2:3):3;
+ const hp=[15,20,24][RAID459_NUM[id]]+(count-1)*6+(stage===3?6:0);
+ return {shield:1,nodeA:hp,nodeB:n>=2?hp:0,nodeC:n>=3?hp:0};
+}
+function raid459Power(id,b,group,count){
+ const base=[22,27,30][RAID459_NUM[id]],late=(b.stage-1)*4;
+ return base+late+(group.finish&&group.length>1?3:0)+(id==='celestial'&&count>1?2:0);
+}
+function raid459Step(prev,inputs,id,now){
+ if(!prev||prev.phase!=='play'||now<=prev.at)return prev;
+ const s={...prev,boss:{...prev.boss},p:{}},b=s.boss,keys=RAID453_KEYS.filter(k=>prev.p[k]);
+ for(const k of keys)s.p[k]={...prev.p[k]};s.tick++;s.at=now;
+ if(now<s.start)return s;
+ const from=Math.max(prev.at,s.start),dt=raid453Clamp((now-from)/1000,0,.32);
+ if(now>=s.until){s.phase='lost';return s}
+ const living=()=>keys.map(k=>s.p[k]).filter(p=>p.hp>0);
+ function damage(p,amount){
+  if(p.hp<=0)return;
+  // Blocking a telegraphed hit charges the special attack. No extra state/network field.
+  if(now<p.shieldUntil)p.charge=Math.min(3,p.charge+1);
+  else p.hp=Math.max(0,p.hp-amount);
+ }
+ function action(p,inp){
+  if(!inp||!Number.isSafeInteger(inp.seq)||inp.seq<=p.seq)return;
+  const prior=p.seq;p.seq=inp.seq;if(!p.hp)return;
+  const fresh=k=>Number.isSafeInteger(inp[k])&&inp[k]>prior&&inp[k]<=inp.seq;
+  if((inp.action==='shield'||fresh('shieldSeq'))&&now>=p.shieldAt){p.shieldAt=now+ARENA457.shieldCd;p.shieldUntil=Math.max(p.shieldUntil,now+ARENA457.shieldMs)}
+  if((inp.action==='dash'||fresh('dashSeq'))&&now>=p.dashAt)p.dashAt=now+ARENA457.dashCd;
+  if(inp.primarySeq!=null&&!fresh('primarySeq'))return;
+  const a=inp.action;
+  if(a==='revive'&&now>=p.reviveAt){const ally=keys.map(k=>s.p[k]).filter(q=>q!==p&&q.hp===0&&raid453Dist(p,q)<=100).sort((x,y)=>raid453Dist(p,x)-raid453Dist(p,y))[0];
+   if(ally){ally.hp=30;ally.shieldUntil=now+1800;p.reviveAt=now+22000}return}
+  const style=RAID457_ACTIONS.indexOf(a);if(style<0||now<p.attackAt)return;
+  const special=style===3;if(special?p.charge<3:p.ammo<=0)return;
+  if(special)p.charge=0;else{if(p.ammo===3)p.regenAt=now+ARENA457.reload;p.ammo--}
+  p.attackAt=now+ARENA457.attackCd;p.fxAt=now;p.fxType=style+1;
+  const angle=Number.isFinite(inp.aim)&&Math.abs(inp.aim)<=Math.PI?inp.aim:raid457Angle(b,p);
+  const shot={x:p.x,y:p.y,a:angle,style};p.fxX=p.x;p.fxY=p.y;p.fxA=angle;
+  const target=raid457Targets(b,p).find(q=>arena457Hit(shot,q));if(!target)return;
+  const hit=Math.min(b[target.key],raid459CounterDamage(b,id,now,style));b[target.key]-=hit;p.damage+=hit;
+  if(!special)p.charge=Math.min(3,p.charge+1);
+  if(b.shield&&!b.nodeA&&!b.nodeB&&!b.nodeC){
+   b.shield=0;raid459FinishCycle(b,id);b.kind='none';b.hitAt=0;b.fxUntil=0;b.next=now+2600;
+  }
+ }
+ raid459BossMove(b,id,living(),dt,now);
+ for(const k of keys){
+  const p=s.p[k],inp=inputs[k];
+  while(p.ammo<3&&now>=p.regenAt){p.ammo++;p.regenAt+=ARENA457.reload}
+  if(!inp||!Number.isFinite(inp.at)||now-inp.at>1800||inp.at>now+3000)continue;
+  if(p.hp>0)raid457Move(p,inp,from,now);action(p,inp);
+ }
+ if(b.hp<=0){s.phase='won';return s}
+ const stage=b.hp<=b.maxHp*.34?3:b.hp<=b.maxHp*.68?2:1;
+ if(stage>b.stage){
+  b.stage=stage;b.cycle=0;
+  if(keys.length===1&&s.p.a.hp>0)s.p.a.hp=Math.min(100,s.p.a.hp+([12,10,8][RAID459_NUM[id]]));
+  Object.assign(b,raid459NodesFor(id,stage,keys.length));
+  // A phase transition visibly interrupts the preceding move and gives time to locate crystals.
+  b.kind='none';b.hitAt=0;b.fxUntil=0;b.next=now+2300;
+ }
+ if(b.kind!=='none'&&b.hitAt>0&&now>=b.hitAt&&prev.at<b.hitAt){
+  const power=raid459Power(id,b,raid459Current(b,id),keys.length);
+  for(const p of living())if(raid453Hazard(b,p))damage(p,power);
+  b.fxUntil=now+480;
+ }
+ if(b.kind!=='none'&&b.fxUntil>0&&now>=b.fxUntil){b.kind='none';b.hitAt=0;b.fxUntil=0}
+ if(!living().length){s.phase='lost';return s}
+ if(b.kind==='none'&&now>=b.next){
+  const live=living(),q=live[b.cycle%live.length],g=raid459Combo(id,b.stage,b.cycle);
+  b.kind=g.kind;b.cycle++;
+  b.ax=['meteor','stars'].includes(b.kind)?Math.round(q.x):b.x;
+  b.ay=['meteor','stars'].includes(b.kind)?Math.round(q.y):b.y;
+  b.angle=Math.atan2(q.y-b.y,q.x-b.x);
+  b.hitAt=now+raid459WarningMs(id,b,g);b.fxUntil=0;b.next=b.hitAt+raid459Recovery(id,b,g);
+ }
+ return s;
+}
+function raid453Step(prev,inputs,boss,now){
+ return raid459Enhanced(prev?.boss,boss)?raid459Step(prev,inputs,boss,now):raid459ClassicStep(prev,inputs,boss,now);
+}
+function raid459Status(b,id,now,start){
+ if(!raid459Enhanced(b,id))return null;
+ if(now<start)return {text:'戦闘開始まで '+Math.ceil((start-now)/1000)+'秒',mode:''};
+ const crystals=raid453Nodes().filter(q=>b[q.key]>0).length,shield=b.shield?'結晶 残り'+crystals+'個 · ':'';
+ if(b.kind!=='none'){
+  const g=raid459Current(b,id),a=RAID459_ATTACKS[b.kind]||RAID459_ATTACKS.beam;
+  const time=Math.max(0,b.hitAt-now),name='連撃 '+g.step+'/'+g.length;
+  return {text:shield+name+' · '+a.name+(time>0?' '+(time/1000).toFixed(1)+'秒｜'+a.tip:' 発動中'),mode:'danger'};
+ }
+ if(raid459Exposed(b,id,now))return {text:'BREAK · 反撃！ ダメージ1.6倍 '+Math.max(0,(b.next-now)/1000).toFixed(1)+'秒',mode:'break'};
+ if(b.shield)return {text:shield+'バリアを破壊！',mode:'danger'};
+ return {text:'次の攻撃に備えよう',mode:''};
+}
+
 // Raid telegraphs use the very same ground coordinates tested by raid453Hazard.
 function raid457Stars(b){return [[b.ax,b.ay],[960-b.ax,b.ay],[480,600-b.ay]]}
-function raid457Warn(c,b,now){
+function raid459MiniWarning(c,b){
+ c.save();try{
+  c.beginPath();c.rect(24,24,912,552);c.clip();c.translate(b.ax,b.ay);c.fillStyle='#ff718b75';c.strokeStyle='#ff9bb0';c.lineWidth=6;
+  const tau=Math.PI*2;
+  if(b.kind==='beam'){c.rotate(b.angle);c.fillRect(-30,-45,850,90);c.strokeRect(-30,-45,850,90)}
+  else if(b.kind==='cross'){c.fillRect(-960,-43,1920,86);c.fillRect(-43,-600,86,1200)}
+  else if(b.kind==='stars'){for(const [x,y] of raid457Stars(b)){c.beginPath();c.arc(x-b.ax,y-b.ay,78,0,tau);c.fill();c.stroke()}}
+  else{c.beginPath();c.arc(0,0,b.kind==='ring'?230:b.kind==='meteor'?92:205,0,tau);if(b.kind==='ring'){c.moveTo(105,0);c.arc(0,0,105,0,tau,true)}c.fill();c.stroke()}
+ }finally{c.restore()}
+}
+function raid457Warn(c,b,now,id=null){
  if(b.kind==='none'||!b.hitAt)return;
  const live=now>=b.hitAt,tau=2*Math.PI,t=raid453Clamp((now-b.hitAt)/500,0,1);
- const progress=raid453Clamp(1-(b.hitAt-now)/1100,0,1);
+ const warning=id&&raid459Enhanced(b,id)?raid459WarningMs(id,b,raid459Current(b,id)):1100;
+ const progress=raid453Clamp(1-(b.hitAt-now)/warning,0,1);
  const sites=b.kind==='stars'?raid457Stars(b):[[b.ax,b.ay]];
  const color=live?'#fff0ad':'#ff707d';
  c.save();c.beginPath();c.rect(24,24,912,552);c.clip();c.lineCap='round';c.lineJoin='round';
@@ -2701,99 +2940,140 @@ function raid457Warn(c,b,now){
  }
  c.restore();
 }
-function raid457Crystal(c,x,y,hp,t){
+function raid457Crystal(c,x,y,hp,t,form){
  c.save();c.translate(x,y);
  const off=Math.sin(t*2+x)*3;
  c.fillStyle='#051124af';c.beginPath();c.ellipse(0,19,18,6,0,0,Math.PI*2);c.fill();c.translate(0,off-4);
- c.strokeStyle='#d9fcff';c.lineWidth=2;c.fillStyle='#55cdea';c.beginPath();c.moveTo(0,-27);c.lineTo(19,-3);c.lineTo(0,24);c.lineTo(-19,-3);c.closePath();c.fill();c.stroke();
- c.beginPath();c.moveTo(0,-24);c.lineTo(0,18);c.lineTo(-12,-5);c.fillStyle='#dcffff';c.fill();
- c.beginPath();c.moveTo(0,19);c.lineTo(15,-2);c.lineTo(0,-6);c.fillStyle='#377bee';c.fill();
+ c.strokeStyle=form?.colors[3]||'#d9fcff';c.lineWidth=2;c.fillStyle=form?.colors[2]||'#55cdea';c.beginPath();c.moveTo(0,-27);c.lineTo(19,-3);c.lineTo(0,24);c.lineTo(-19,-3);c.closePath();c.fill();c.stroke();
+ c.beginPath();c.moveTo(0,-24);c.lineTo(0,18);c.lineTo(-12,-5);c.fillStyle=form?.colors[3]||'#dcffff';c.fill();
+ c.beginPath();c.moveTo(0,19);c.lineTo(15,-2);c.lineTo(0,-6);c.fillStyle=form?.colors[1]||'#377bee';c.fill();
  c.font='bold 19px system-ui';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='#112949';c.lineWidth=4;c.strokeText(String(hp),0,46);c.fillText(String(hp),0,46);c.restore()
 }
+// Ver.4.49.0 — stage-specific silhouettes and synchronized, non-blocking transformation effects.
+const RAID460_FORMS={
+ guardian:[
+  {name:'蒼晶の守護者',colors:['#173b61','#276f9d','#6deafa','#edffff','#43d7ff']},
+  {name:'紫晶の重装形態',colors:['#312955','#7054a7','#bd8df9','#f6eaff','#a98dff']},
+  {name:'紅蓮晶・覚醒',colors:['#44253a','#a14450','#ffaf68','#fff2ce','#ffb16b']}
+ ],
+ storm:[
+  {name:'嵐の核',colors:['#28224e','#6752ad','#c39cff','#f9efff','#a28cff']},
+  {name:'雷嵐・双極形態',colors:['#183c58','#237b9c','#62e7ee','#d9ffff','#53dcff']},
+  {name:'極雷・超新星',colors:['#292046','#7d3e99','#efa7fd','#fff1bb','#ffd27e']}
+ ],
+ celestial:[
+  {name:'星冠の覇者',colors:['#543647','#ad7447','#ffdb86','#fff6d4','#ffe195']},
+  {name:'月冕・星翼形態',colors:['#262b5e','#5567aa','#a3d7ff','#eff4ff','#b2c9ff']},
+  {name:'日蝕・天星覚醒',colors:['#372439','#9f4656','#ffc66e','#fff5df','#ff9979']}
+ ]
+};
+function raid460Form(id,stage){return RAID460_FORMS[id][Math.max(0,Math.min(2,(Number(stage)||1)-1))]}
+function raid460Reduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
+function raid460Transition(b,id,now){
+ if(!raid459Enhanced(b,id)||b.stage<2||b.cycle!==0||b.kind!=='none'||!b.shield)return null;
+ // next is assigned once by the authoritative phase change (2300 ms). No new fields or timers.
+ const remain=b.next-now;
+ return remain>0&&remain<=2300?Math.max(0,Math.min(1,1-remain/2300)):null;
+}
 function raid457BossArt(c,b,id,now,hit=false){
- const tau=Math.PI*2,t=(now%120000)*.001,d=RAID453_BOSSES[id],ink='#0b1530',shine=d.color;
- const tint=id==='guardian'?['#155478','#218eb6','#8af8ff','#e2ffff']:id==='storm'?['#3e2e72','#7956cf','#d8adff','#fbebff']:['#78442a','#c68137','#ffe5a0','#fff8d4'];
- const poly=(pts,col,line=null,lw=2)=>{c.beginPath();for(let i=0;i<pts.length;i++)i?c.lineTo(...pts[i]):c.moveTo(...pts[i]);c.closePath();c.fillStyle=col;c.fill();if(line){c.strokeStyle=line;c.lineWidth=lw;c.stroke()}};
- const disc=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()};
- const arc=(r,a,z,col,w)=>{c.beginPath();c.arc(0,0,r,a,z);c.lineWidth=w;c.strokeStyle=col;c.stroke()};
- const glow=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col+'7f');g.addColorStop(1,col+'00');disc(x,y,r,g)};
+ const p=Math.max(1,Math.min(3,b.stage)),form=raid460Form(id,p),[dark,mid,lit,white,accent]=form.colors,tau=Math.PI*2,reduced=raid460Reduced(),t=reduced?0:(now%120000)*.001,ink='#0b1327';
+ const charging=b.kind!=='none'&&b.hitAt>now,blink=charging?raid453Clamp(1-(b.hitAt-now)/(raid459Enhanced(b,id)?raid459WarningMs(id,b,raid459Current(b,id)):1100),0,1):0,exposed=raid459Exposed(b,id,now),evolve=raid460Transition(b,id,now);
+ const poly=(pts,fill,line=ink,w=2)=>{c.beginPath();for(let i=0;i<pts.length;i++)i?c.lineTo(...pts[i]):c.moveTo(...pts[i]);c.closePath();c.fillStyle=fill;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}};
+ const circle=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()};
+ const ellipse=(x,y,rx,ry,rot,col)=>{c.beginPath();c.ellipse(x,y,rx,ry,rot,0,tau);c.fillStyle=col;c.fill()};
+ const line=(pts,col,w)=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+ const ring=(r,a,z,col,w)=>{c.beginPath();c.arc(0,0,r,a,z);c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+ const glow=(x,y,r,col,opacity='55')=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col+opacity);g.addColorStop(1,col+'00');circle(x,y,r,g)};
+ const grad=(x,y,x2,y2,...colors)=>{const g=c.createLinearGradient(x,y,x2,y2);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g};
+ const gem=(x,y,w,h,rotate=0)=>{c.save();c.translate(x,y);c.rotate(rotate);poly([[0,-h],[w,-h*.22],[w*.75,h*.5],[0,h],[-w*.75,h*.5],[-w,-h*.22]],grad(-w,0,w,0,mid,lit,dark),white,1.8);poly([[0,-h],[-w,-h*.22],[0,0]],white,null);poly([[0,0],[w,-h*.22],[w*.75,h*.5],[0,h]],mid,null);line([[0,-h],[0,h]],lit,1.1);c.restore()};
+ // The phase threshold is authoritative. Brief local morph + single expanding energy wave.
+ if(evolve!==null&&evolve<.29&&!reduced){c.save();c.globalAlpha*=.6*(1-evolve/.29);raid457BossArt(c,{...b,stage:p-1,shield:0,kind:'none',cycle:0},id,now);c.restore()}
  c.save();c.translate(b.x,b.y);c.lineJoin='round';c.lineCap='round';
- c.fillStyle='#030c2080';c.beginPath();c.ellipse(0,31,71,22,0,0,tau);c.fill();
- c.translate(0,-4+Math.sin(t*2)*3);glow(0,0,103,shine);
- const charging=b.kind!=='none'&&b.hitAt>now,blink=charging?raid453Clamp(1-(b.hitAt-now)/1100,0,1):0;
- for(let i=0;i<6;i++){let angle=t*.36+i*tau/6;arc(63+b.stage*2,angle,angle+.81,shine+'b0',2.4);arc(72,angle+.38,angle+.46,tint[3],2)}
- for(const sign of [1,-1]){
-  c.save();c.scale(sign,1);
-  if(id==='guardian'){
-   // Separate prismatic gauntlets with illuminated shoulder plates.
-   c.translate(0,Math.sin(t*2.6+sign)*3);
-   poly([[22,-35],[46,-61],[78,-41],[83,-12],[58,2],[29,-11]],tint[1],ink,4);
-   poly([[24,-34],[46,-60],[75,-40],[49,-29]],tint[3],shine);
-   poly([[48,-29],[75,-39],[80,-15],[58,0]],tint[0]);
-   poly([[42,-10],[74,-19],[88,8],[74,42],[47,49],[36,24]],'#20375e',shine,2.6);
-   poly([[51,-5],[72,-12],[76,9],[63,35],[50,23]],tint[1]);
-   poly([[53,-4],[64,3],[61,25],[50,14]],tint[2]);
-   for(let j=0;j<3;j++)poly([[45+j*10,29-j*3],[52+j*10,34-j*3],[49+j*10,45-j*3],[42+j*10,43-j*3]],tint[0],tint[2],1.3);
-   if(b.stage>1)poly([[35,-33],[47,-80],[54,-41]],tint[2],tint[3]);
-  }else if(id==='storm'){
-   for(let j=0;j<3;j++){
-    c.save();c.rotate(t*.95+j*Math.PI*2/3);
-    const r=80+5*Math.sin(t*3+j);
-    poly([[21,-8],[49,-39],[r,-24],[56,-15],[61,-3],[33,9]],tint[0],shine);
-    poly([[26,-6],[52,-32],[r-7,-25],[47,-17],[54,-10]],tint[2]);c.restore();
-   }
-  }else{
-   const wing=Math.sin(t*2)*.075;c.rotate(wing);
-   for(let j=0;j<3;j++){
-    const oy=j*24,tip=112-j*9;
-    poly([[21,-18+oy*.38],[58,-35+oy],[tip,-65+oy*1.56],[tip-19,-20+oy*1.4],[47,24+oy*.55],[24,17]],tint[0],shine,2.2);
-    poly([[39,-8+oy*.5],[65,-30+oy],[tip-7,-56+oy*1.56],[tip-28,-18+oy*1.4]],j%2?tint[2]:tint[3]);
-    poly([[48,3+oy*.5],[tip-24,-23+oy*1.4],[tip-29,-11+oy*1.4]],tint[1]);
-   }
+ if(evolve!==null&&!reduced){const q=Math.min(1,evolve/.27),ease=q*q*(3-2*q),scale=.78+.22*ease;c.scale(scale,scale);c.globalAlpha*=.6+.4*ease}
+ ellipse(0,28,64+p*7,20+p*2,0,'#020817a0');
+ // Low-opacity ground sigil: distinct from the red/orange damaging telegraphs.
+ c.save();c.translate(0,23);c.scale(1,.36);ring(76+p*10,0,tau,accent+'45',2);for(let i=0;i<6+p*2;i++){const a=i*tau/(6+p*2)+t*.12;ring(67+p*10,a,a+.26,accent+'99',3)}c.restore();
+ c.translate(0,-5+(reduced?0:Math.sin(t*2)*2.5));
+ glow(0,0,112+p*7,accent,p===3?'62':'3d');
+ // Old form fades into new form via a local reveal sweep, no field-wide flash.
+ if(evolve!==null&&!reduced){const fade=1-evolve;ring(47+evolve*100,0,tau,white+Math.round(fade*150).toString(16).padStart(2,'0'),2+4*fade);ring(40+evolve*83,0,tau,accent+Math.round(fade*115).toString(16).padStart(2,'0'),1.8);for(let i=0;i<16;i++){const a=i*tau/16+t*.3,r=44+evolve*83;circle(Math.cos(a)*r,Math.sin(a)*r,1+fade*2,lit);const v=(r+25)*(1-evolve*.22);line([[Math.cos(a)*v,Math.sin(a)*v],[Math.cos(a)*(v-12*fade),Math.sin(a)*(v-12*fade)]],accent+Math.round(fade*155).toString(16).padStart(2,'0'),2)}}
+ // Back silhouette. Every form changes its actual geometry, not only the palette.
+ if(id==='guardian'){
+  for(const sign of [-1,1]){c.save();c.scale(sign,1);c.translate(0,Math.sin(t*2.2+sign)*2);
+   if(p>=2){gem(40,-62,14,p===3?45:36,.26);gem(65,-41,12,29,.52);if(p===3)gem(84,-14,12,36,.92)}
+   poly([[19,-29],[43,-51-p*4],[70+p*5,-40],[83+p*5,-9],[64,7],[37,-4]],grad(26,-50,78,14,lit,mid,dark),white,2.6);
+   poly([[30,-29],[47,-48-p*4],[66,-37],[49,-23]],white,null);line([[53,-22],[72,-33],[78,-12]],lit,2);
+   poly([[37,-4],[64,-15],[82+p*4,1],[89+p*4,26],[70,50],[43,43],[32,22]],grad(42,-9,74,45,mid,dark),lit,2.8);
+   poly([[47,0],[66,-8],[78,5],[73,31],[61,39],[47,21]],grad(46,0,72,32,white,lit,mid),dark,2);
+   if(p===1){for(let i=0;i<3;i++)poly([[45+i*10,34],[51+i*10,39],[48+i*10,50],[40+i*10,45]],mid,lit,1.2)}
+   else{poly([[64,22],[101+p*5,4],[87,39],[80,54],[58,64],[62,44]],grad(70,18,88,50,white,lit,mid),white,2.1);line([[66,44],[85,25]],dark,2);}
+   if(p===3){gem(30,56,14,25,-.14);line([[47,19],[65,17],[70,29]],white,2.2)}
+   c.restore();
   }
-  c.restore()
+  if(p>=2){gem(0,-55,14,p===3?44:31);if(p===3){gem(-22,-60,9,26,-.34);gem(22,-60,9,26,.34)}}
+ }else if(id==='storm'){
+  const finCount=p===1?3:p===2?4:6,omega=p===3?-.56:.42+p*.09;
+  for(let i=0;i<finCount;i++){
+   c.save();c.rotate(i*tau/finCount+t*omega);const r=76+p*9;
+   poly([[19,-10],[37,-34],[r-15,-35],[r,-11],[r-22,5],[52,17],[28,13]],grad(26,-25,r,9,mid,dark,lit),lit,2.3);
+   poly([[34,-21],[r-17,-30],[r-7,-12],[r-29,-13],[48,-4]],white,null);
+   line([[36,5],[54,8],[r-23,-3]],accent,2.4);
+   if(p>=2){gem(r+4,-8,9,17,Math.PI/2);poly([[52,16],[r-12,17],[r-3,36],[63,28]],mid,white,1.8)}
+   c.restore();
+  }
+  if(p>=2){ring(106,-t*.28,Math.PI-t*.28,accent+'bf',3);ring(106,Math.PI-t*.28+.15,tau-t*.28-.15,lit+'ac',3)}
+  if(p===3){for(let i=0;i<4;i++){const a=i*tau/4-t*.38,x=Math.cos(a)*113,y=Math.sin(a)*113;gem(x,y,9,18,a);line([[x*.55,y*.55],[x*.66+6,y*.67-8],[x*.82-4,y*.80+5],[x,y]],accent,2.1)}}
+ }else{
+  for(const sign of [-1,1]){c.save();c.scale(sign,1);c.rotate(Math.sin(t*1.7)*.055*sign);
+   const layers=p===1?2:p===2?3:4;
+   for(let j=layers-1;j>=0;j--){
+    const tip=104+p*5-j*6,oy=j*23-(layers-2)*14;
+    poly([[25,-16+oy*.38],[60,-39+oy],[tip,-65+oy*1.35],[tip-13,-31+oy*1.24],[57,8+oy*.9],[23,12+oy*.45]],grad(30,oy-25,tip,oy+14,dark,mid,lit),lit,2.2);
+    poly([[38,-12+oy*.38],[63,-34+oy],[tip-7,-56+oy*1.35],[tip-23,-32+oy*1.25],[54,-2+oy*.75]],grad(45,oy-30,tip,oy-10,mid,lit,white),null);
+    line([[47,oy*.55],[73,-19+oy],[tip-18,-37+oy*1.25]],white,1.5);
+   }
+   if(p>=2)gem(99,17,8,23,.74);
+   if(p===3)poly([[24,28],[59,45],[78,83],[49,64],[34,51]],grad(45,40,71,83,lit,mid,dark),white,2);
+   c.restore();
+  }
+  c.save();c.translate(0,-62-p*6);c.rotate(t*.06);c.beginPath();c.ellipse(0,0,43+p*8,12+p*3,0,0,tau);c.lineWidth=p===3?5:3;c.strokeStyle=lit;c.stroke();c.beginPath();c.ellipse(0,-1,34+p*8,9+p*3,0,0,tau);c.strokeStyle=white;c.lineWidth=1.5;c.stroke();
+  gem(0,-3,10,p===3?25:17);if(p>=2){gem(-32,1,6,12,-.45);gem(32,1,6,12,.45)}c.restore();
+  if(p===3){ring(119,-.95,2.9,accent+'ab',2.8);ring(126,2.98,5.2,accent+'65',1.5)}
  }
- if(id==='storm')for(let i=0;i<3+b.stage;i++){
-  const u=t*1.28+i*tau/(3+b.stage),x=Math.cos(u)*88,y=Math.sin(u)*75;
-  c.beginPath();c.moveTo(x*.34,y*.34);c.lineTo(x*.59+8,y*.59-9);c.lineTo(x*.62-6,y*.62+8);c.lineTo(x,y);c.strokeStyle='#f1d9ff';c.lineWidth=2.6;c.stroke();
-  glow(x,y,22,shine);disc(x,y,9,tint[1]);disc(x,y,5,tint[3]);
+ // Shared core and face / distinct per-boss crest.
+ const shell=id==='guardian'?[[0,-46],[35,-30],[43,6],[27,39],[0,52],[-27,39],[-43,6],[-35,-30]]:id==='storm'?[[0,-50],[26,-40],[47,-8],[38,29],[0,43],[-38,29],[-47,-8],[-26,-40]]:[[0,-48],[28,-35],[44,-7],[26,29],[0,55],[-26,29],[-44,-7],[-28,-35]];
+ poly(shell,ink,ink,7);poly(shell,grad(-28,-44,26,40,mid,dark,mid),lit,2.8);
+ for(const sign of [-1,1]){c.save();c.scale(sign,1);poly([[0,-44],[29,-28],[20,-14],[0,-18]],grad(0,-44,27,-12,lit,mid),null);poly([[21,-11],[39,-5],[27,24],[8,36],[0,20]],grad(8,-10,32,34,mid,dark),lit,1.5);if(p>=2)poly([[29,7],[44,13],[31,36],[16,47],[20,28]],mid,lit,1.5);c.restore()}
+ poly([[-34,-15],[0,-9],[34,-15],[25,8],[0,15],[-25,8]],ink,lit,1.7);
+ const eye=charging?'#ffdcac':white;
+ for(const sign of [-1,1]){c.save();c.scale(sign,1);glow(15,0,16,eye,'71');poly(p===3?[[4,0],[25,-8],[20,3],[9,7]]:[[7,-1],[23,-5],[19,3],[8,5]],eye,null);c.restore()}
+ gem(0,-30,p===3?11:8,p===3?16:12);
+ glow(0,27,p===3?34:22,exposed?'#80ffdb':accent,'83');gem(0,27,p===3?13:9,p===3?16:12);
+ if(p===3){for(const sign of [-1,1]){line([[sign*9,16],[sign*23,22],[sign*29,17],[sign*34,31]],white,2)}}
+ if(hit&&!reduced){c.save();c.globalAlpha=.28;poly(shell,white,null);c.restore()}
+ if(b.shield){
+  // Faceted bubble with separated lock points, rather than an opaque covering.
+  circle(0,0,100,'#9ccaff16');ring(100,0,tau,'#b9e6ff',2.5);for(let j=0;j<8;j++){const u=j*tau/8-t*.25;ring(96,u,u+.36,'#ddf4ff',3);const x=Math.cos(u)*99,y=Math.sin(u)*99;circle(x,y,3,'#e7faff')}
  }
- if(id==='celestial'){
-  c.beginPath();c.ellipse(0,-60,47,11,.05*Math.sin(t),0,tau);c.strokeStyle=tint[2];c.lineWidth=3;c.stroke();
-  for(let j=-1;j<=1;j++){const x=j*21,y=j===0?-66:-55;poly([[x-8,y+8],[x,y-15],[x+8,y+8],[x,y+14]],tint[2],tint[3])}
- }
- const shell=[[0,-50],[35,-30],[42,5],[24,37],[0,51],[-24,37],[-42,5],[-35,-30]];
- poly(shell,ink,ink,6);poly(shell,tint[0],shine,2.8);
- for(const side of [1,-1]){c.save();c.scale(side,1);
-  poly([[0,-48],[33,-28],[22,-13],[0,-22]],side===1?tint[1]:tint[2]);
-  poly([[0,-22],[22,-13],[34,-27],[39,2],[0,15]],tint[1]);
-  poly([[39,5],[23,36],[0,49],[0,17],[24,12]],side===1?tint[0]:tint[1]);
-  poly([[22,15],[34,8],[21,29],[8,36]],tint[2]);
-  c.restore()}
- poly([[-34,-16],[0,-9],[34,-16],[24,9],[0,17],[-24,9]],ink,tint[2],1.7);
- const eye=charging?'#ffb18e':tint[3];
- for(const sign of [-1,1]){c.save();c.scale(sign,1);glow(15,0,13,eye);poly([[6,-1],[24,-6],[19,3],[8,5]],eye);c.restore()}
- poly([[0,-41],[9,-30],[0,-19],[-9,-30]],tint[3],tint[0],1.6);
- if(b.stage===3||charging){glow(0,27,16+12*blink,charging?'#ff8679':shine);disc(0,27,5+blink*5,'#fff2cc')}
- if(hit){c.save();c.globalAlpha=.34;poly(shell,'#ffffff');c.restore()}
- if(b.shield){disc(0,0,94,'#81bfff22');arc(94,0,tau,'#a4e2ff',2.8);for(let j=0;j<10;j++){const u=-t*.52+j*tau/10;arc(89,u,u+.36,'#e2faff',4)}}
- if(charging){arc(80,-Math.PI/2,tau*blink-Math.PI/2,'#ff927a',4)}
+ if(p===3&&!exposed){for(let j=0;j<8;j++){const a=j*tau/8+t*.18;ring(125,a,a+.21,accent+'a0',2.5);if(!reduced){const r=106+9*Math.sin(t*1.9+j);circle(r*Math.cos(a),r*Math.sin(a),1.6,white)}}}
+ if(exposed){ring(83,0,tau,'#81f5d2',3.8);glow(0,27,31,'#7cfbd0','75');circle(0,27,6,'#d9fff0');c.font='bold 17px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#152d42';c.strokeText('BREAK',0,-108);c.fillStyle='#b0ffdb';c.fillText('BREAK',0,-108)}
+ if(charging)ring(80,-Math.PI/2,tau*blink-Math.PI/2,'#ff927a',4);
  c.restore();
 }
 
 function raid453Draw(c,s,boss,me,appearance,positions,now,drawPlayer=null,attacks=null){
- const d=RAID453_BOSSES[boss],b=s.boss,W=960,H=600;let g=c.createRadialGradient(480,265,25,480,280,570);g.addColorStop(0,'#263e63');g.addColorStop(.7,'#10223c');g.addColorStop(1,'#091121');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const d=RAID453_BOSSES[boss],b=s.boss,W=960,H=600,form=raid460Form(boss,b.stage),accent=form.colors[4];let g=c.createRadialGradient(480,265,25,480,280,570);g.addColorStop(0,form.colors[0]);g.addColorStop(.7,'#10223c');g.addColorStop(1,'#091121');c.fillStyle=g;c.fillRect(0,0,W,H);
  // Stone arena, bevelled concentric rings and floor engravings.
  c.strokeStyle='#52749344';c.lineWidth=1;for(let x=24;x<960;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=24;y<H;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
- for(const r of [100,185,275]){c.strokeStyle=r===275?d.color+'70':'#9abde22c';c.lineWidth=r===275?3:1.5;c.beginPath();c.ellipse(480,290,r*1.35,r,0,0,Math.PI*2);c.stroke()}
- for(let i=0;i<16;i++){const a=i*Math.PI/8,x=480+360*Math.cos(a),y=290+255*Math.sin(a);c.save();c.translate(x,y);c.rotate(a+Math.PI/4);c.fillStyle='#385372';c.fillRect(-12,-12,24,24);c.strokeStyle=d.color;c.strokeRect(-8,-8,16,16);c.restore()}
+ for(const r of [100,185,275]){c.strokeStyle=r===275?accent+'80':'#9abde22c';c.lineWidth=r===275?3:1.5;c.beginPath();c.ellipse(480,290,r*1.35,r,0,0,Math.PI*2);c.stroke()}
+ for(let i=0;i<16;i++){const a=i*Math.PI/8,x=480+360*Math.cos(a),y=290+255*Math.sin(a);c.save();c.translate(x,y);c.rotate(a+Math.PI/4);c.fillStyle='#385372';c.fillRect(-12,-12,24,24);c.strokeStyle=accent;c.strokeRect(-8,-8,16,16);c.restore()}
  c.strokeStyle='#729eb7';c.lineWidth=3;c.strokeRect(24,24,912,552);
  // Corner pillars, inset arena wall, and boss-specific luminous floor motifs.
- for(const [px,py] of [[46,46],[914,46],[46,554],[914,554]]){c.save();c.translate(px,py);c.fillStyle='#0a1428';c.fillRect(-22,-22,44,44);c.strokeStyle='#496d91';c.lineWidth=4;c.strokeRect(-20,-20,40,40);c.fillStyle=d.color;c.fillRect(-8,-8,16,16);c.restore()}
- c.save();c.strokeStyle=d.color+'44';c.lineWidth=2;for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;c.beginPath();c.moveTo(480+110*Math.cos(a),290+90*Math.sin(a));c.lineTo(480+360*Math.cos(a),290+255*Math.sin(a));c.stroke()}c.restore();
- raid457Warn(c,b,now);
+ for(const [px,py] of [[46,46],[914,46],[46,554],[914,554]]){c.save();c.translate(px,py);c.fillStyle='#0a1428';c.fillRect(-22,-22,44,44);c.strokeStyle='#496d91';c.lineWidth=4;c.strokeRect(-20,-20,40,40);c.fillStyle=accent;c.fillRect(-8,-8,16,16);c.restore()}
+ c.save();c.strokeStyle=accent+'44';c.lineWidth=2;for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;c.beginPath();c.moveTo(480+110*Math.cos(a),290+90*Math.sin(a));c.lineTo(480+360*Math.cos(a),290+255*Math.sin(a));c.stroke()}c.restore();
+ raid457Warn(c,b,now,boss);
  raid457BossArt(c,positions?.boss?{...b,x:positions.boss.x,y:positions.boss.y}:b,boss,now,!!positions?.boss?.hit&&now-positions.boss.hit.at<140);
- for(const q of raid453Nodes())if(b[q.key])raid457Crystal(c,q.x,q.y,b[q.key],now/1000);
+ for(const q of raid453Nodes())if(b[q.key])raid457Crystal(c,q.x,q.y,b[q.key],now/1000,form);
  if(attacks)attacks();
  for(const [k,p] of Object.entries(s.p)){
   const pos=positions?.[k]||p,col=RAID453_COLORS[RAID453_KEYS.indexOf(k)];
@@ -2805,11 +3085,11 @@ function raid455Controller(host){
  const owner=uid,root=el('div',''),body=el('div',''),msg=el('p','');root.className='raid453root raid455lobby';msg.className='raid453msg';msg.setAttribute('role','status');root.append(msg,body);const offs=[];
  let room='',wire=null,slot='',boss='guardian',event=null,eventLoaded=local,delta=0,connected=local,alive=true,busy=false,roomOff=null,screen='',loop=0,lastPublish=0,sending=false,stepping=false,match=null,commands={},seq=0,positions={},lastMovement='',syncError='',eventLabel=null,recorded='',lastKey='',inputDirty=false;const appearance=online443Appearance(false,owner,k=>read('profiles/'+k));
  const now=()=>Math.round(Date.now()+delta),valid=()=>alive&&host.root.isConnected&&uid===owner,refRoom=()=>ref(db,RAID453_BASE+'/'+room),note=t=>{if(valid())msg.textContent=t||''};
- const savedKey='shuRaid453Last:'+owner,recordKey='shuRaid453Records:'+owner;
+ const savedKey='shuRaid453Last:'+owner,recordKey='shuRaid453Records:'+owner,newRecordKey='shuRaid459Records:'+owner;
  function saved(){try{return localStorage.getItem(savedKey)||''}catch{return ''}}
  function remember(id){try{id?localStorage.setItem(savedKey,id):localStorage.removeItem(savedKey)}catch{}}
- function records(){try{const v=JSON.parse(localStorage.getItem(recordKey)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
- function record(s){if(s.phase!=='won'||!s.p[slot]||s.p[slot].hp<=0&&s.p[slot].damage<=0)return;const id=room||'solo-'+s.start;if(recorded===id)return;recorded=id;try{const r=records(),entry=r[boss]||{wins:0,best:0,last:''};const seen=Array.isArray(entry.seen)?entry.seen:entry.last?[entry.last]:[];if(seen.includes(id))return;const sec=Math.max(1,Math.ceil((s.at-s.start)/1000));r[boss]={wins:Math.max(0,Number(entry.wins)||0)+1,best:entry.best?Math.min(entry.best,sec):sec,last:id,seen:[...seen,id].slice(-100)};localStorage.setItem(recordKey,JSON.stringify(r))}catch{}}
+ function records(legacy=false){try{const v=JSON.parse(localStorage.getItem(legacy?recordKey:newRecordKey)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
+ function record(s){if(s.phase!=='won'||!s.p[slot]||s.p[slot].hp<=0&&s.p[slot].damage<=0)return;const id=room||'solo-'+s.start;if(recorded===id)return;recorded=id;try{const legacy=!raid459Enhanced(s.boss,boss),r=records(legacy),entry=r[boss]||{wins:0,best:0,last:''};const seen=Array.isArray(entry.seen)?entry.seen:entry.last?[entry.last]:[];if(seen.includes(id))return;const sec=Math.max(1,Math.ceil((s.at-s.start)/1000));r[boss]={wins:Math.max(0,Number(entry.wins)||0)+1,best:entry.best?Math.min(entry.best,sec):sec,last:id,seen:[...seen,id].slice(-100)};localStorage.setItem(legacy?recordKey:newRecordKey,JSON.stringify(r))}catch{}}
  const act=(label,f)=>{const b=btn(label,async()=>{if(!valid()||busy)return;busy=true;b.disabled=true;try{await f()}catch(e){note(/permission.denied/i.test(String(e?.code||e.message))?'権限エラー：4.46.0のFirebaseルール・ログイン・開催状況を確認してください。':e.message)}finally{busy=false;b.disabled=false;updateEvent()}});return b};
  const state=()=>room?wire?.state:match;
  function mount(){if(!root.isConnected)host.mount(root)}
@@ -2817,8 +3097,8 @@ function raid455Controller(host){
  function leave(forget=false){roomOff?.();roomOff=null;room='';wire=null;slot='';match=null;lastPublish=0;lastKey='';recorded='';stopScene();if(forget)remember('');lobby()}
  function eventText(){return !eventLoaded?'開催状況を確認中…':raid453Active(event,now())?event.title+' 開催中 · '+online442Clock((event.end-now())/1000)+' 残り':event&&event.start>now()?event.title+' · '+new Date(event.start).toLocaleString('ja-JP')+' 開始':'限定ボス開催予定なし'}
  function lobby(){
-  if(!valid())return;screen='lobby';mount();body.replaceChildren();const cards=el('div','');cards.className='raid453cards';eventLabel=el('p',eventText());eventLabel.className='raid453event';body.append(eventLabel,el('p','攻撃をタップで自動照準、ドラッグして離すと方向を指定。赤い予告を見てダッシュで避けよう。協力時は倒れた味方に近づくと救助できます。'),cards);
-  for(const [id,d] of Object.entries(RAID453_BOSSES)){const card=el('article','');card.className='raid453card';card.style.setProperty('--raidaccent',d.color);const title=el('h3',d.name),en=el('small',d.en+' · '+d.difficulty),tag=el('span',id==='celestial'?'期間限定':'常設ボス'),art=el('canvas','');art.width=320;art.height=130;art.className='raid453art';const preview=raid453Initial(id,{a:{uid:owner}},now());preview.p={};preview.boss.stage=id==='celestial'?3:id==='storm'?2:1;art.getContext('2d').save();const c=art.getContext('2d');c.translate(160,65);c.scale(.55,.55);c.translate(-480,-255);raid453Draw(c,preview,id,owner,null,null,0);c.restore();const buttons=el('div','');buttons.className='raid453actions';const solo=act('ソロ挑戦',()=>startSolo(id)),create=act('協力ルーム作成',()=>createRoom(id));solo.dataset.raidEvent=id==='celestial'?'1':'0';create.dataset.raidEvent=id==='celestial'?'1':'0';create.disabled=local;buttons.append(solo,create);const r=records()[id],rec=el('small',r?.wins?'討伐 '+r.wins+'回 · 最速 '+r.best+'秒 · '+d.title:'討伐記録なし');card.append(art,en,title,tag,el('p',d.desc),rec,buttons);cards.append(card)}
+  if(!valid())return;screen='lobby';mount();body.replaceChildren();const cards=el('div','');cards.className='raid453cards';eventLabel=el('p',eventText());eventLabel.className='raid453event';body.append(eventLabel,el('p','連撃を回避してBREAKを狙おう（ダメージ1.6倍）。シールドで攻撃を防ぐと必殺ゲージ+1。結晶をすべて壊すと反撃チャンス。協力時は倒れた味方に近づいて救助。'),cards);
+  for(const [id,d] of Object.entries(RAID453_BOSSES)){const card=el('article','');card.className='raid453card';card.style.setProperty('--raidaccent',d.color);const title=el('h3',d.name),en=el('small',d.en+' · '+d.difficulty),tag=el('span',id==='celestial'?'期間限定':'常設ボス'),art=el('canvas','');art.width=320;art.height=130;art.className='raid453art';const preview=raid453Initial(id,{a:{uid:owner}},now());preview.p={};preview.boss.stage=id==='celestial'?3:id==='storm'?2:1;art.getContext('2d').save();const c=art.getContext('2d');c.translate(160,65);c.scale(.55,.55);c.translate(-480,-255);raid453Draw(c,preview,id,owner,null,null,0);c.restore();const buttons=el('div','');buttons.className='raid453actions';const solo=act('ソロ挑戦',()=>startSolo(id)),create=act('協力ルーム作成',()=>createRoom(id));solo.dataset.raidEvent=id==='celestial'?'1':'0';create.dataset.raidEvent=id==='celestial'?'1':'0';create.disabled=local;buttons.append(solo,create);const r=records()[id],legacy=records(true)[id],rec=el('small',r?.wins?'新レイド討伐 '+r.wins+'回 · 最速 '+r.best+'秒 · '+d.title:'新レイド討伐記録なし');card.append(art,en,title,tag,el('p',d.desc),el('small','ソロHP '+d.hp+' · '+d.time+'秒 · 3形態'),rec);if(legacy?.wins)card.append(el('small','旧記録：討伐 '+legacy.wins+'回 · 最速 '+legacy.best+'秒'));const gallery=el('details','');gallery.className='raid460phasegallery';gallery.append(el('summary','3形態の外見を見る'));gallery.ontoggle=()=>{if(!gallery.open||gallery.childNodes.length>1)return;const grid=el('div','');grid.className='raid460forms';for(let st=1;st<=3;st++){const form=raid460Form(id,st),tile=el('div',''),pic=el('canvas','');tile.className='raid460formcard';pic.width=274;pic.height=250;const pc=pic.getContext('2d');if(pc){pc.fillStyle='#0c172d';pc.fillRect(0,0,274,250);pc.save();pc.translate(137,123);pc.scale(.91,.91);raid457BossArt(pc,{...preview.boss,x:0,y:0,stage:st,shield:0,kind:'none',cycle:0},id,0);pc.restore()}tile.append(pic,el('strong','PHASE '+st),el('small',form.name));grid.append(tile)}gallery.append(grid)};card.append(gallery,buttons);cards.append(card)}
   const join=el('div','');join.className='raid453join';const code=field('10文字のルームコード',saved());code.autocomplete='off';code.maxLength=10;code.autocapitalize='characters';join.append(el('h3','フレンドのルームに参加'),code,act('参加・再接続',()=>joinRoom(code.value.trim().toUpperCase())),el('small','コードを知っている人だけが参加できます。途中で画面を閉じても、同じコードで再接続できます。'));if(!local)body.append(join);else body.append(el('p','協力プレイ・期間限定イベントはオンラインログインが必要です。'));updateEvent()
  }
  function updateEvent(){if(eventLabel?.isConnected)eventLabel.textContent=eventText();if(screen==='lobby')for(const b of body.querySelectorAll('[data-raid-event="1"]'))b.disabled=local||!eventLoaded||!raid453Active(event,now());}
@@ -2891,7 +3171,7 @@ function raid455Controller(host){
   });
  }
  function result(s){
-  record(s);stopScene();screen='result';mount();body.replaceChildren();const r=el('div','');r.className='raid453result';r.append(el('h2',s.phase==='won'?'RAID CLEAR':s.phase==='aborted'?'中断':'RAID FAILED'),el('h3',RAID453_BOSSES[boss].name),el('p','討伐時間 '+Math.max(0,Math.ceil((s.at-s.start)/1000))+'秒'));for(const [k,p] of Object.entries(s.p).sort((a,b)=>b[1].damage-a[1].damage))r.append(el('p',(wire?.slots?.[k]?.name||(p.uid===owner?profile.name:k))+' · ダメージ '+p.damage+' · HP '+p.hp));if(s.phase==='won')r.append(el('p','討伐称号：'+RAID453_BOSSES[boss].title+'（端末内記録）'));r.append(act('ロビーへ戻る',()=>leave(true)));body.append(r)
+  record(s);stopScene();screen='result';mount();body.replaceChildren();const r=el('div','');r.className='raid453result';r.append(el('h2',s.phase==='won'?'RAID CLEAR':s.phase==='aborted'?'中断':'RAID FAILED'),el('h3',RAID453_BOSSES[boss].name),el('p','討伐時間 '+Math.max(0,Math.ceil((s.at-s.start)/1000))+'秒'));for(const [k,p] of Object.entries(s.p).sort((a,b)=>b[1].damage-a[1].damage))r.append(el('p',(wire?.slots?.[k]?.name||(p.uid===owner?profile.name:k))+' · ダメージ '+p.damage+' · HP '+p.hp));if(raid459Enhanced(s.boss,boss)){r.append(el('p','到達形態 '+s.boss.stage+'/3 · ボス残りHP '+s.boss.hp+'/'+s.boss.maxHp));if(s.phase==='lost')r.append(el('p',s.at>=s.until?'時間切れ：結晶を早めに破壊し、BREAK中に必殺を使おう。':'戦闘不能：連撃の順番を覚え、危険な範囲はダッシュかシールドで回避しよう。'));}if(s.phase==='won')r.append(el('p','討伐称号：'+RAID453_BOSSES[boss].title+'（端末内記録）'));r.append(act('ロビーへ戻る',()=>leave(true)));body.append(r)
  }
  async function tick(){
   if(!valid())return;updateEvent();if(screen!=='fight')return;const n=now(),s=state();if(!s)return;if(!room){stepSolo();return}
@@ -2949,8 +3229,8 @@ function draw(){
  }
  hud=online442HUD(mode);root.append(hud.hud,hud.track);const board=online442Node('div','on442board'),field=online442Node('div','on442field');overlay=online442Node('div','on442overlay');overlay.hidden=true;board.append(field,overlay);root.append(board,hud.status);score=online442Node('div','on442scores');last=-1;
  if(mode==='quiz'){quizBox=online442Node('div','on442quiz');field.append(quizBox)}
- else{canvas=el('canvas','');canvas.width=ONLINE443_WIDTH*2;canvas.height=ONLINE443_HEIGHT*2;canvas.setAttribute('aria-label','オンライン対戦フィールド');field.append(canvas);scene=online442Scene(canvas,()=>r?.phase==='play'&&now()>=r.start&&r.state?.players?.[uid]?.alive?online443Input(keys):{dx:0,dy:0},appearance);if(!scene)field.append(el('p','対戦画面を表示できません。退出して再度お試しください。'));const ctrl=online442Controls(keys,()=>r?.phase==='play'&&now()>=r.start&&r.state?.players?.[uid]?.alive,sendMotion);resetControls=ctrl.reset;root.append(ctrl.box)}
- root.append(score);present();
+ else{canvas=el('canvas','');canvas.width=ONLINE443_WIDTH*2;canvas.height=ONLINE443_HEIGHT*2;canvas.setAttribute('aria-label','オンライン対戦フィールド');field.append(canvas);scene=online442Scene(canvas,()=>r?.phase==='play'&&now()>=r.start&&r.state?.players?.[uid]?.alive?online443Input(keys):{dx:0,dy:0},appearance);if(!scene)field.append(el('p','対戦画面を表示できません。退出して再度お試しください。'));const ctrl=online442Controls(keys,()=>r?.phase==='play'&&now()>=r.start&&r.state?.players?.[uid]?.alive,sendMotion);resetControls=ctrl.reset;const dock=online442Node('div','on460dock');dock.append(ctrl.box,score);root.append(dock)}
+ if(mode==='quiz')root.append(score);present();
 }
 function present(){
  if(!r||r.phase!=='play'||!r.state||!hud||!root.isConnected)return;
@@ -2958,7 +3238,7 @@ function present(){
  const caption=countdown?'まもなくスタート':online442Caption(mode,rows,uid,sec,seeker,st.tiles,st.tick,st.bonus445,Math.max(0,elapsed));
  hud.update({players:rows,me:uid,remaining:Math.max(0,modes[mode][2]-sec),limit:modes[mode][2],caption,countdown,seeker:uid===seeker});
  overlay.hidden=!countdown;overlay.textContent=countdown?String(countdown):'';online442Roster(score,mode,rows,uid,seeker);
- if(scene)scene.paint({mode,tiles:st.tiles,tick:st.tick,sec,ms:Math.max(0,elapsed),bonus445:st.bonus445,players:rows,me:uid,seeker});
+ if(scene)scene.paint({mode,tiles:st.tiles,tick:st.tick,sec,ms:Math.max(0,elapsed),bonus445:st.bonus445,players:rows,me:uid,seeker,frozen:!!countdown});
  if(mode==='quiz'){
   if(countdown){if(last!==-2){quizBox.replaceChildren(el('h3','準備中'));last=-2}return}
   const n=Math.min(9,Math.floor(sec/15)),answered=me?.answered===n||r.inputs?.[uid]?.q===n||questionPending===n,signature=n+':'+answered;
@@ -3697,26 +3977,118 @@ function world451Pier(c,detail,v){
  w4Rect(c,x,y+h-7,w,7,'#745845',2);w4Rect(c,x+4,y+4,10,h-12,'#d3ad7e',3);w4Rect(c,x+w-14,y+4,10,h-12,'#d3ad7e',3);
  for(const sx of [x+7,x+w-7])for(let yy=y+15;yy<y+h-5;yy+=64){w4Ellipse(c,sx+2,yy+4,8,5,'#5b4c3e35');w4Rect(c,sx-4,yy-5,8,9,'#906b4c',2);w4Ellipse(c,sx,yy-5,4,2.6,'#e0c4a0')}
 }
+// Ver.4.47.0: client-only seasonal presentation. No gameplay, account or weather scheduling changes.
+function world458Season(ms){
+ const m=new Date(ms+32400000).getUTCMonth()+1;
+ return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter';
+}
+const WORLD458_SEASONS=Object.freeze({
+ spring:{ground:'#b8d8a0',shade:'#a9cd92',trees:['#b781a0','#e2a8bb','#fbe0e8'],ever:['#3f8d63','#75b67b','#b8dc9a'],decor:'#f7d1df',name:'春'},
+ summer:{ground:'#a4cc8b',shade:'#92bc7f',trees:['#397952','#64ac61','#b2dc88'],ever:['#286f57','#4b9b75','#9ccf9b'],decor:'#ffedb0',name:'夏'},
+ autumn:{ground:'#c4c699',shade:'#b5b787',trees:['#a36d45','#d09249','#f6cf7e'],ever:['#51805c','#79a66b','#becf8d'],decor:'#dc9b54',name:'秋'},
+ winter:{ground:'#d7e4de',shade:'#c4d8d1',trees:['#497e77','#78a9a0','#eef7f7'],ever:['#326d68','#578f85','#d9eeeb'],decor:'#f8ffff',name:'冬'}
+});
+function world458Tree(c,x,y,detail,season){
+ const s=WORLD458_SEASONS[season]||WORLD458_SEASONS.summer,a=world451Hash(x,y,31),[dark,mid,light]=a>.78?s.ever:s.trees;
+ c.save();try{
+ w4Ellipse(c,x+14,y+14,28,11,'#304b4930');w4Rect(c,x-5,y-8,10,31,'#8f775d',3);
+ w4Ellipse(c,x,y-10,25,26,dark);w4Ellipse(c,x+12,y-10,15,19,dark);
+ w4Ellipse(c,x-9,y-18,17,20,mid);w4Ellipse(c,x+7,y-23,18,19,mid);w4Ellipse(c,x+15,y-9,12,14,mid);
+ w4Ellipse(c,x-8,y-29,13,10,light);w4Ellipse(c,x+5,y-31,8,6,light);
+ if(detail)for(let i=0;i<5+detail*2;i++){const dx=-14+world451Hash(x,y,41+i)*30,dy=-32+world451Hash(x,y,61+i)*27;
+  w4Ellipse(c,x+dx,y+dy,3.6,2.3,i%2?light:mid);
+ }
+ if(season!=='summer')for(let i=0;i<(detail?7:3);i++){const dx=world451Hash(x,y,81+i)*46-23,dy=world451Hash(x,y,91+i)*14+10;w4Ellipse(c,x+dx,y+dy,season==='winter'?6:3.8,season==='winter'?2.3:1.7,s.decor)}
+ }finally{c.restore()}
+}
+function world458Pavement(c,t,v,profile,weather,light,season,still){
+ const d=profile.detail,clock=still?8000:t,rain=weather.weather==='雨',snow=weather.weather==='雪';
+ // Only known central roads. No overlay on buildings, water, or game objects.
+ const roads=[[60,860,3080,120],[1520,80,140,2200],[60,1450,3080,100]];
+ c.save();try{
+ for(const [x,y,w,h] of roads){if(!world451Visible(v,x,y,w,h))continue;
+  if(rain){c.fillStyle='#294b6930';c.fillRect(x+3,y+3,w-6,h-6)}
+  const horizontal=w>h,len=horizontal?w:h,step=d===2?116:170;
+  for(let i=1;i<len/step;i++){const u=i*step+world451Hash(i,x+y,3)*26,edge=i%2===0;
+   const px=horizontal?x+u:x+(edge?23:w-23),py=horizontal?y+(edge?19:h-19):y+u;
+   if(!world451Visible(v,px-30,py-14,60,28))continue;
+   if(rain){
+    w4Ellipse(c,px,py,horizontal?24:9,horizontal?7:23,'#d2efff32');
+    if(d){const p=((clock/1100+world451Hash(i,x,23))%1);c.strokeStyle='rgba(229,249,255,'+(.6*(1-p))+')';c.lineWidth=1.3;c.beginPath();c.ellipse(px,py,3+p*15,1.4+p*4,0,0,Math.PI*2);c.stroke()}
+   }else if(snow||season==='winter'){w4Ellipse(c,px,py,horizontal?20:7,horizontal?5:19,'#f5ffffad')}
+  }
+ }
+ // Warm glow around existing central avenue lamps; final light pass retains the night tint.
+ if(light.lights>.04&&d)for(let x=1190;x<3060;x+=180){const px=x+53,py=823;if(!world451Visible(v,px-62,py-30,124,60))continue;
+  const g=c.createRadialGradient(px,py,2,px,py,64);g.addColorStop(0,'rgba(255,223,152,'+light.lights*.44+')');g.addColorStop(1,'rgba(255,223,152,0)');
+  c.save();c.translate(px,py);c.scale(1,.46);c.translate(-px,-py);c.fillStyle=g;c.fillRect(px-64,py-64,128,128);c.restore();
+ }
+ }finally{c.restore()}
+}
+function world458BuildingLights(c,buildings,v,light,season,detail){
+ if(light.lights<.05||!detail)return;
+ const colors=season==='winter'?['#fff0bd','#bcf2ff','#fff5d6']:season==='spring'?['#fff0d6','#ffd1e5','#ffefbe']:season==='autumn'?['#ffd28e','#ffeeb0','#ffac82']:['#ffeaa1','#bbf6e3','#ffe3c7'];
+ c.save();try{
+ for(const b of buildings){if(!world451Visible(v,b.x-15,b.y-40,b.w+30,b.h+40)||b.mini)continue;
+  const dx=b.w/2+14;for(let side=0;side<2;side++)for(let i=1;i<=Math.min(9,Math.floor(dx/24));i++){
+   const f=i/(Math.min(9,Math.floor(dx/24))+1),x=b.x+b.w/2+(side?1:-1)*dx*f,y=b.y-35+87*f;
+   c.globalAlpha=light.lights*.5;w4Ellipse(c,x,y,6.3,6.3,colors[(i+side)%3]);c.globalAlpha=light.lights;w4Ellipse(c,x,y,2.8,2.8,'#fff9e8');
+  }
+ }
+ }finally{c.restore()}
+}
+function world458Water(c,t,detail,v,light,weather){
+ if(!detail||!world451Visible(v,3420,4080,1520,780))return;
+ const rain=weather?.weather==='雨',night=light.lights>.2,center=night?4380:3980;
+ c.save();try{
+ c.beginPath();c.ellipse(4180,4470,725,358,0,0,Math.PI*2);c.clip();
+ // Broken reflections on the lake, with an expanding ripple during rain.
+ for(let i=0;i<(detail===2?46:24);i++){const y=4140+world451Hash(i,11,58)*655,spread=22+(y-4140)*.17,x=center+(world451Hash(i,12,58)-.5)*spread*3+Math.sin(t/1250+i)*11,len=8+world451Hash(i,13,58)*spread;
+  if(!world451Visible(v,x-len,y-4,len*2,8)||y<4358&&x+len>=3790&&x-len<=4390)continue;
+  c.globalAlpha=(.25+.16*Math.sin(t/860+i))*(night?.82:1);w4Ellipse(c,x,y,len,1.7+world451Hash(i,15,58)*1.5,night?'#ffeabc':'#e9fffd');
+ }
+ if(rain)for(let i=0;i<(detail===2?30:14);i++){const x=3465+world451Hash(i,22,58)*1430,y=4130+world451Hash(i,23,58)*680,p=(t/1400+world451Hash(i,24,58))%1;
+  if(!world451Visible(v,x-24,y-10,48,20)||y<4358&&x+24>=3790&&x-24<=4390)continue;
+  c.globalAlpha=(1-p)*.7;c.strokeStyle='#e5f9ff';c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,2+18*p,1+5*p,0,0,Math.PI*2);c.stroke();
+ }
+ }finally{c.restore()}
+}
+function world458Atmosphere(c,t,w,h,z,profile,weather,light,still,season){
+ if(w<=0||h<=0)return;
+ const d=profile.detail,clock=still?8000:t,scale=Math.max(.75,z),rain=weather.weather==='雨',snow=weather.weather==='雪';
+ const wrap=(x,n)=>((x%n)+n)%n;
+ c.save();try{
+ if(rain||snow){
+  const mist=world451Gradient(c,0,0,0,h,[[0,rain?'#8daabd24':'#dbeaf525'],[.56,'#ffffff00'],[1,rain?'#38557110':'#cfe4ee18']]);c.fillStyle=mist;c.fillRect(0,0,w,h);
+  for(let i=0;i<profile.particles;i++){
+   const depth=.38+world451Hash(i,2,58)*1.1,phase=world451Hash(i,3,58)*6.28;
+   const x=wrap(world451Hash(i,1,58)*w+clock*(rain?.16:.023)*depth*scale+(!rain?Math.sin(clock/1000+phase)*19*depth*scale:0),w),y=wrap(world451Hash(i,4,58)*h+clock*(rain?.63:.052)*depth*scale,h);
+   if(rain){const len=(15+depth*15)*scale;c.globalAlpha=.25+.35*depth;w4Line(c,x,y,x+len*.25,y+len,'#d6ecff',Math.max(.65,depth*scale*1.1));}
+   else{const r=(.9+depth*1.7)*scale;c.globalAlpha=.32+.42*depth;if(d&&i%3===0){w4Ellipse(c,x,y,r*2,r*2,'#e2f1ff30')}w4Ellipse(c,x,y,r,r*.91,'#fff')}
+  }
+ }else if(d&&['spring','autumn'].includes(season)){
+  const n=d===2?17:9;for(let i=0;i<n;i++){const a=world451Hash(i,9,58)*6.28,x=wrap(world451Hash(i,10,58)*w+clock*.027*scale+Math.sin(clock/900+a)*16*scale,w),y=wrap(world451Hash(i,11,58)*h+clock*.041*scale,h);c.globalAlpha=.6;c.save();c.translate(x,y);c.rotate(Math.sin(clock/800+a)*1.2);w4Ellipse(c,0,0,3.6*scale,1.8*scale,WORLD458_SEASONS[season].decor);c.restore()}
+ }
+ }finally{c.restore()}
+}
+function world458ActorPose(c,p,t,still){
+ const moving=p.walking&&!['sit','sleep','ridePark'].includes(p.action),riding=!!p.vehicle,clock=still?0:t;
+ const lift=still?0:moving?Math.abs(Math.sin(clock/(riding?115:91)))*(riding?1.6:2.7):p.action==='sit'?Math.sin(clock/620)*.65:Math.sin(clock/850)*.7;
+ w4Ellipse(c,p.x,p.y+2,riding?23:16,5.2,'#213c4326');
+ return lift;
+}
+
 function world451WaterMotion(c,t,detail,v,light){
  if(!detail||!world451Visible(v,3420,4080,1520,780))return;
  c.save();c.beginPath();c.ellipse(4180,4470,730,363,0,0,Math.PI*2);c.clip();
  for(let i=0;i<(detail===2?36:17);i++){const x=3450+world451Hash(i,19,2)*1450+Math.sin(t/1150+i)*12,y=4110+world451Hash(i,4,2)*724,l=12+world451Hash(i,8,1)*38;if(!world451Visible(v,x,y,l,3,12)||(y>=4046&&y<4358&&x+l>=3790&&x<=4390))continue;c.globalAlpha=(.35+Math.sin(t/950+i)*.17)*(1-light.shade*.35);w4Line(c,x,y,x+l,y,'#ecfffa',1.6);if(detail===2)w4Line(c,x+l*.2,y+4,x+l*.75,y+4,'#d2ffff',1)}
  c.restore();
 }
-function world451Atmosphere(c,t,w,h,z,profile,weather,light,still=false){
+function world451Atmosphere(c,t,w,h,z,profile,weather,light,still=false,season=null){
  const detail=profile.detail,clock=still?8000:t;z=Math.max(.75,z);c.save();
  if(weather.weather==='雨'||weather.weather==='曇り'){
   c.fillStyle=weather.weather==='雨'?'#38557118':'#5b719012';c.fillRect(0,0,w,h);
   if(detail){const g=world451Gradient(c,0,0,0,h,[[0,'#c5d7e830'],[.55,'#c2d6e208'],[1,'#3b567010']]);c.fillStyle=g;c.fillRect(0,0,w,h)}
- }
- if(weather.weather==='雨'||weather.weather==='雪'){
-  const rain=weather.weather==='雨',n=profile.particles;
-  for(let i=0;i<n;i++){
-   const depth=.45+world451Hash(i,2,3)*.9,xx=world451Hash(i,1,3)*w,yy=world451Hash(i,4,3)*h;
-   const x=((xx+clock*(rain?.16:.022)*depth*z+(!rain?Math.sin(clock/950+i)*11*z:0))%w+w)%w,y=(yy+clock*(rain?.55:.061)*depth*z)%h;
-   if(rain){w4Line(c,x,y,x-5*depth*z,y+20*depth*z,i%3?'#d8efff8c':'#effbffd1',Math.max(.6,1.15*depth*z))}
-   else{const r=(1.1+depth*1.45)*z;w4Ellipse(c,x,y,r,r*.94,i%4===0?'#fffefeea':'#f1f8ffb5')}
-  }
  }
  const night=light.hr>=18||light.hr<6,theme=weather.event;
  if(theme==='星空観察'&&night&&weather.weather==='晴れ'){for(let i=0;i<(detail===2?26:12);i++){const x=world451Hash(i,6,3)*w,y=world451Hash(i,7,3)*h,r=(1.2+Math.sin(clock/1100+i)*.45)*z;w4Ellipse(c,x,y,r,r,'#fff2bdb0')}}
@@ -3724,6 +4096,7 @@ function world451Atmosphere(c,t,w,h,z,profile,weather,light,still=false){
  if(theme==='街のライトアップ'&&night){for(let i=0;i<(detail===2?18:9);i++){const x=world451Hash(i,8,1)*w,y=world451Hash(i,9,1)*h;w4Ellipse(c,x,y,2*z,2*z,['#ffdf9ca0','#a8e6fa90','#e9beeaa0'][i%3])}}
  if(detail&&light.shade>.13){const g=c.createRadialGradient(w*.5,h*.46,Math.min(w,h)*.2,w*.5,h*.46,Math.max(w,h)*.83);g.addColorStop(0,'#172d4900');g.addColorStop(1,'#14284020');c.fillStyle=g;c.fillRect(0,0,w,h)}
  c.restore();
+ world458Atmosphere(c,t,w,h,z,profile,weather,light,still,season);
 }
 
 // Ver.4.42.0 — FIREWORKS & LIVE CROWD. Deterministic, presentation-only effects.
@@ -4635,7 +5008,7 @@ function cream4156Context(raw){const n=shu4140Norm(raw),here=cream4156Here(),nea
  const nature436={museumBug:[[5100,4470],[5350,4590],[5620,4690],[5890,4510],[6160,4380],[6200,4700]],museumPlant:[[1750,4720],[1950,4380],[2050,4700],[2290,4390],[2450,4710],[2630,4730]],museumGem:[[220,4690],[530,4380],[570,4700],[890,4380],[990,4710],[1230,4620]]};
  for(let j=0;j<18;j++){const kind=['museumBug','museumPlant','museumGem'][j%3],[x,y]=nature436[kind][Math.floor(j/3)];W430NODES.push([kind,x,y,['虫捕り','採集','採掘'][j%3]])}
 
- function expandedGround(){world451Land(ctx,3200,0,3200,4800,'#a6cb91',gfx451Detail(),gfx451Bounds);world451Land(ctx,0,2400,3200,2400,'#a9cf94',gfx451Detail(),gfx451Bounds);for(let x=0;x<W430W;x+=140)for(let y=0;y<W430H;y+=140)if((x>=3200||y>=2400)&&((x+y)%420===0)&&world451Visible(gfx451Bounds,x,y,90,90,40)&&!resortCovers465({x:x-20,y:y-20,w:120,h:120})&&!npc461Homes().some(b=>npc461Overlap(npc461Rect(b,32),{x,y,w:80,h:80}))){w4Ellipse(ctx,x+20,y+20,16,8,'#98be84');if((x*3+y)%700===0)tree(x+45,y+45)}road(3080,860,3260,120);road(1520,2180,140,2550);road(60,2480,6280,100);road(3260,80,100,4600);road(60,4160,6280,100);for(let x=3400;x<6300;x+=550)road(x+250,1030,65,3000);for(let y=1090;y<4000;y+=380)road(3350,y+200,2950,54);for(let y=2680;y<4100;y+=320)road(60,y+200,3120,54);w4Text(ctx,'SHU EAST · 商業地区',4850,110,40);w4Text(ctx,'SHU SOUTH · 緑地・生活地区',1590,2420,34);w4Text(ctx,'SHU NATURE · 自然地区',4800,4120,34);
+ function expandedGround(){world451Land(ctx,3200,0,3200,4800,WORLD458_SEASONS[world458Season(duelNow())].shade,gfx451Detail(),gfx451Bounds);world451Land(ctx,0,2400,3200,2400,WORLD458_SEASONS[world458Season(duelNow())].ground,gfx451Detail(),gfx451Bounds);for(let x=0;x<W430W;x+=140)for(let y=0;y<W430H;y+=140)if((x>=3200||y>=2400)&&((x+y)%420===0)&&world451Visible(gfx451Bounds,x,y,90,90,40)&&!resortCovers465({x:x-20,y:y-20,w:120,h:120})&&!npc461Homes().some(b=>npc461Overlap(npc461Rect(b,32),{x,y,w:80,h:80}))){w4Ellipse(ctx,x+20,y+20,16,8,'#98be84');if((x*3+y)%700===0)tree(x+45,y+45)}road(3080,860,3260,120);road(1520,2180,140,2550);road(60,2480,6280,100);road(3260,80,100,4600);road(60,4160,6280,100);for(let x=3400;x<6300;x+=550)road(x+250,1030,65,3000);for(let y=1090;y<4000;y+=380)road(3350,y+200,2950,54);for(let y=2680;y<4100;y+=320)road(60,y+200,3120,54);w4Text(ctx,'SHU EAST · 商業地区',4850,110,40);w4Text(ctx,'SHU SOUTH · 緑地・生活地区',1590,2420,34);w4Text(ctx,'SHU NATURE · 自然地区',4800,4120,34);
  for(let i=W435LIMIT;i<W402LOTS.length;i++){if(visiblePlot(i)||npc461Layout().reserved.has(i)||W4B.some(b=>newFacility452(b)&&b.siteLot===i))continue;const [x,y]=W402LOTS[i];if(!world451Visible(gfx451Bounds,x-30,y-45,275,255,40)||resortCovers465({x:x-30,y:y-45,w:275,h:255}))continue;w4Rect(ctx,x-20,y-30,252,211,i%3===0?'#90ba83':'#b4d39d',24);w4Rect(ctx,x+88,y-20,36,184,'#d9d4b4',8);if(i%3===0){for(let k=0;k<4;k++)tree(x+24+(k%2)*175,y+35+Math.floor(k/2)*90)}else if(i%3===1){for(let k=0;k<8;k++)w4Ellipse(ctx,x+18+(k%2)*178,y+15+Math.floor(k/2)*43,12,8,['#f2d38e','#d795ad','#ab8bc8'][k%3]);w4Furniture(ctx,'chair',x+53,y+108,0,.8)}else{w4Ellipse(ctx,x+46,y+40,31,22,'#8fcbd6');w4Ellipse(ctx,x+168,y+120,29,18,'#8fcbd6');tree(x+175,y+25);tree(x+24,y+135)}}
  for(const b of W4B.filter(b=>['library','bakery'].includes(b.id))){w4Rect(ctx,b.x-26,b.y-46,b.w+52,b.h+120,'#d7e4c4',15);}
 
@@ -5390,7 +5763,7 @@ function arena445HitLabel(hit,now,own=false){
  async function homeHistory(){const p=modal('訪問記録・インターホン');const [a,b]=await Promise.all([get(ref(db,base+'visits/'+owner)),get(ref(db,base+'doorbells/'+owner))]);if(!p.isConnected||drawer.hidden)return;for(const [label,data] of [['最近の訪問（人ごとの最終訪問）',a.val()||{}],['インターホン',b.val()||{}]]){p.append(el('h3',label));let rows=Object.entries(data).sort((x,y)=>y[1]-x[1]).slice(0,50);if(!rows.length)p.append(el('p','記録なし'));for(const [id,at] of rows){const profileSnap=await get(ref(db,'profiles/'+id)).catch(()=>null);if(!p.isConnected||drawer.hidden)return;p.append(el('p',(profileSnap?.val()?.name||'メンバー')+' · '+new Date(at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})))}p.append(actionButton(label==='インターホン'?'インターホンを消去':'訪問履歴を消去',async()=>{await set(ref(db,base+(label==='インターホン'?'doorbells/':'visits/')+owner),null);homeHistory()}))}}
  function worldWeather(){const now=Date.now()+offset,slot=Math.floor(now/1800000),day=Math.floor((now+32400000)/86400000),hr=Number(W4CLOCK.format(new Date(now))),weather=['晴れ','晴れ','曇り','雨','晴れ','曇り','雪'][((slot*17+Math.floor(slot/11)*3)%7+7)%7];return {weather,day,hr,event:['花の季節','星空観察','水辺の散歩','街のライトアップ'][day%4]}}
  function worldLight467(w,h){const l=light467(duelNow());ctx.save();ctx.setTransform(1,0,0,1,0,0);if(l.shade){ctx.fillStyle=`rgba(17,30,72,${l.shade})`;ctx.fillRect(0,0,w,h)}if(l.warm){ctx.fillStyle=`rgba(255,140,66,${l.warm})`;ctx.fillRect(0,0,w,h)}if(scene.id==='town'&&l.lights>.02){ctx.setTransform(cam.z,0,0,cam.z,-cam.x*cam.z,-cam.y*cam.z);const glow=(x,y,r)=>{if(gfx451Profile.detail===2)r*=1.18;if(x<cam.x-r||x>cam.x+w/cam.z+r||y<cam.y-r||y>cam.y+h/cam.z+r)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,232,170,${l.lights*(gfx451Profile.detail?.64:.55)})`);g.addColorStop(.4,`rgba(255,203,110,${l.lights*(gfx451Profile.detail?.22:.17)})`);g.addColorStop(1,'rgba(255,203,110,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)};for(let x=1190;x<3060;x+=180)glow(x+53,791,67);for(const x of [1250,1410,2200,2360])glow(x+3,1000,65);for(const b of W4B){if(isParkAnnex472(b.id)){glow(b.x+b.w/2,b.y+b.h*.55,Math.min(40,b.w*.4));continue}if(b.id==='park'){for(const r of park462Rides())glow(r.x,r.y,r.r*1.35);continue}if(b.id==='hotel'){for(let row=0;row<3;row++)for(let col=0;col<6;col++){const ww=(b.w-72)/6,hh=(b.h-115)/3;glow(b.x+36+col*ww+ww/2,b.y+58+row*hh+hh/2,26)}continue}for(const dx of [61,b.w-61])glow(b.x+dx,b.y+104,35)}for(const b of [...townBuildings(),...npc461Homes()]){for(const dx of [36*.6,b.w-86*.6]){const x=b.x+dx+4*.6,y=b.y+86*.6;if(x<cam.x-30||x>cam.x+w/cam.z+30||y<cam.y-30||y>cam.y+h/cam.z+30)continue;ctx.save();ctx.globalAlpha=l.lights*.65;w4Rect(ctx,x,y,42*.6,37*.6,'#ffe3a1',2);ctx.restore();glow(x+12,y+10,23)}}}ctx.restore();}
- function weatherOverlay(t,w,h){const v=worldWeather(),l=light467(duelNow());world451Atmosphere(ctx,t,w,h,pixelRatio,gfx451Profile,v,l,gfx451Still());const label=pet411Room()?('SPEED '+pet411Data().speed.toLocaleString()+' · 卵更新 '+Math.ceil((300000-pet411Now()%300000)/1000)+'秒'):l.clock+' · '+v.weather+' · '+v.event;if(weatherLabel.textContent!==label)weatherLabel.textContent=label;}
+ function weatherOverlay(t,w,h){const v=worldWeather(),l=light467(duelNow());world451Atmosphere(ctx,t,w,h,pixelRatio,gfx451Profile,v,l,gfx451Still(),scene.id==='town'||scene.id.startsWith('res')?world458Season(duelNow()):null);const label=pet411Room()?('SPEED '+pet411Data().speed.toLocaleString()+' · 卵更新 '+Math.ceil((300000-pet411Now()%300000)/1000)+'秒'):l.clock+' · '+v.weather+' · '+v.event;if(weatherLabel.textContent!==label)weatherLabel.textContent=label;}
  function weatherMenu(){const p=modal('ワールド情報'),v=worldWeather();p.append(el('p','天候：'+v.weather+' / 日本時間 '+light467(duelNow()).clock+'（'+light467(duelNow()).period+'）'),el('p','今日の自然テーマ：'+v.event),el('p','天候は30分ごと、自然テーマとおすすめ商品は日ごとに更新します。すべての商品はいつでも購入できます。採集物は専用の湖・森・鉱石広場・植物の丘・化石の砂地でのみ入手でき、種類は5分ごとに更新します。発見済み '+Object.keys(foundSpecimens).length+' / 100。'));}
  function mapMenu(){if(!ready)throw Error('読み込み中です');const p=modal('街の地図');p.append(el('p','青＝自宅・緑＝空き・灰色＝使用中。番号を押すと区画情報を確認できます。'));const detail=el('div','');detail.className='w421plotdetail';const refresh=townPlotMap(p,i=>{const [x,y]=W402LOTS[i],v=allocation().slots[i];detail.replaceChildren(el('strong','区画 '+(i+1)+' · '+(cream4167Plot(i)?'しゅうくりーむの家':v?.[1]?.name||(claims[i]?'予約済み':'空き区画'))),actionButton('区画の前へ',()=>go('public','town',{x:x+105,y:y+205})));refresh(i)});p.append(detail,actionButton('建築・引っ越し区画を選ぶ',plotMenu),actionButton('中央広場',()=>go('public','town',{x:2090,y:950})),actionButton('住宅一覧',visitMenu));for(const [name,x,y] of [['湖畔の釣り場',3860,4060],['自然の森',5300,4300],['鉱石広場',400,4400],['植物の丘',1800,4400],['化石の砂地',2900,4400]])p.append(actionButton(name,()=>go('public','town',{x,y})));for(const b of W4B)p.append(actionButton(b.name,()=>go('public','town',isParkAnnex472(b.id)?parkAnnexFront472(b):{x:b.x+b.w/2,y:b.y+b.h+45})));if(ownHouse())p.append(actionButton('自宅の前へ',()=>goHomeFront(owner)));npc461Directory(p);}
  function hall(){const p=modal('市役所');p.append(el('p','住宅の建築・街の案内'),actionButton('住宅を管理',homeMenu),actionButton('住宅案内',visitMenu),actionButton('街の案内',mapMenu),jobButton('hall'),actionButton('街のお手伝い（300 SC）',async()=>{const now=Date.now()+offset;await txn(a=>{if(now-(a.questAt||0)<3600000)return;a.questAt=now;a.coins+=300;return a});report('街のお手伝い報酬：300 SC（1時間に1回）');close()}))}
@@ -5490,17 +5863,18 @@ function duelNow(){return Math.round(Date.now()+offset)}
   ctx.restore();ctx.setTransform(1,0,0,1,0,0);
   // Readable independent HUD; update only on simulation cadence, not every frame.
   if(t-raid455HudAt<120&&duelHud.childNodes.length)return;raid455HudAt=t;
-  const boss=s.boss,countdown=n<s.start?'開始まで '+Math.ceil((s.start-n)/1000)+'秒':online442Clock((s.until-n)/1000),live=!!self?.hp&&n>=s.start&&s.phase==='play';
-  const row=el('div','');row.className='raid455line';row.append(el('strong',RAID453_BOSSES[api.boss()].name),el('span','PHASE '+boss.stage+' · '+countdown));const meter=el('progress','');meter.max=boss.maxHp;meter.value=boss.hp;
+  const boss=s.boss,form=raid460Form(api.boss(),boss.stage),countdown=n<s.start?'開始まで '+Math.ceil((s.start-n)/1000)+'秒':online442Clock((s.until-n)/1000),live=!!self?.hp&&n>=s.start&&s.phase==='play';
+  const row=el('div','');row.className='raid455line';row.append(el('strong',RAID453_BOSSES[api.boss()].name),el('span','PHASE '+boss.stage+' · '+countdown));const formName=el('span',form.name);formName.className='raid460formname';formName.style.color=form.colors[3];if(duelHud.dataset)duelHud.dataset.form=String(boss.stage);const evolution=raid460Transition(boss,api.boss(),n);const meter=el('progress','');meter.max=boss.maxHp;meter.value=boss.hp;
   const hp=el('div','BOSS '+boss.hp.toLocaleString('ja-JP')+' / '+boss.maxHp.toLocaleString('ja-JP'));hp.className='raid455bossHP';
-  const warn=el('div',(boss.shield?'◆ 結晶を破壊　':'')+(boss.kind!=='none'?('⚠ '+({beam:'直線レーザー',cross:'十字レーザー',nova:'広範囲衝撃波',ring:'リング衝撃波',meteor:'追尾隕石',stars:'星の連続落下'})[boss.kind]):boss.shield?'':n<s.start?'準備中':'攻撃チャンス'));warn.className='raid455warning'+(boss.shield||boss.kind!=='none'?' danger':'');
+  const overdrive=raid459Status(boss,api.boss(),n,s.start);
+  const warn=el('div',evolution!==null?form.name+'へ進化！ 結晶を破壊':overdrive?overdrive.text:(boss.shield?'◆ 結晶を破壊　':'')+(boss.kind!=='none'?('⚠ '+({beam:'直線レーザー',cross:'十字レーザー',nova:'広範囲衝撃波',ring:'リング衝撃波',meteor:'追尾隕石',stars:'星の連続落下'})[boss.kind]):boss.shield?'':n<s.start?'準備中':'攻撃チャンス'));warn.className='raid455warning'+(overdrive?(overdrive.mode?' '+overdrive.mode:''):(boss.shield||boss.kind!=='none'?' danger':''));
   const own=el('div',self?'HP '+self.hp+'/100　弾 '+self.ammo+'/3　必殺 '+self.charge+'/3'+(self.hp?'':'　救助待ち'):'');own.className='raid455own';
   const team=el('div','');team.className='raid455team';for(const [k,p] of Object.entries(s.p))if(k!==slot){const chip=el('span',String(api.name(k,p)).slice(0,12)+' '+p.hp+(p.hp?'':' 救助待ち'));chip.style.borderColor=RAID453_COLORS[RAID453_KEYS.indexOf(k)];team.append(chip)}
-  const status=api.status();duelHud.replaceChildren(row,meter,hp,warn,own,team);if(status)duelHud.append(el('small',status));
+  const status=api.status();duelHud.replaceChildren(row,formName,meter,hp,warn,own,team);if(status)duelHud.append(el('small',status));
   const cooldown=(at,label)=>n<at?label+' '+Math.ceil((at-n)/1000)+'秒':label;
   duelBtn.textContent=['パルス','ビーム','リング'][attackStyle]+' '+(self?.ammo||0)+'/3';typeBtn.textContent='タイプ：'+energy436[attackStyle].name+' ('+energy436[attackStyle].damage+')';specialBtn.textContent='必殺 '+(self?.charge||0)+'/3';dashBtn.textContent=cooldown(self?.dashAt,'ダッシュ');shieldBtn.textContent=cooldown(self?.shieldAt,'シールド');raid455Rescue.textContent=cooldown(self?.reviveAt,'救助');
   duelBtn.disabled=!live||!!pending.primary||!self.ammo||n<self.attackAt;typeBtn.disabled=!live;specialBtn.disabled=!live||!!pending.primary||self.charge<3||n<self.attackAt;dashBtn.disabled=!live||!!pending.dash||n<self.dashAt;shieldBtn.disabled=!live||!!pending.shield||n<self.shieldAt;raid455Rescue.hidden=Object.keys(s.p).length<2;raid455Rescue.disabled=!live||!!pending.primary||n<self.reviveAt||!Object.values(s.p).some(p=>p.uid!==owner&&!p.hp&&raid453Dist(p,self)<=100);
-  const m=mini.getContext('2d');m.setTransform(1,0,0,1,0,0);m.fillStyle='#162942';m.fillRect(0,0,240,180);m.save();m.translate(0,15);m.scale(.25,.25);m.strokeStyle='#9fc2de';m.lineWidth=7;m.strokeRect(24,24,912,552);m.strokeStyle='#50799d';m.lineWidth=5;m.strokeRect(ox,oy,visibleW,visibleH);m.fillStyle=RAID453_BOSSES[api.boss()].color;m.beginPath();m.arc(boss.x,boss.y,31,0,Math.PI*2);m.fill();m.fillStyle='#ffe190';for(const q of raid453Nodes())if(boss[q.key])m.fillRect(q.x-18,q.y-18,36,36);for(const [k,p] of Object.entries(s.p)){m.fillStyle=k===slot?'#fff':p.hp?'#73efb2':'#ef8593';m.beginPath();m.arc(p.x,p.y,19,0,Math.PI*2);m.fill()}m.restore();
+  const m=mini.getContext('2d');m.setTransform(1,0,0,1,0,0);m.fillStyle='#162942';m.fillRect(0,0,240,180);m.save();m.translate(0,15);m.scale(.25,.25);m.strokeStyle='#9fc2de';m.lineWidth=7;m.strokeRect(24,24,912,552);m.strokeStyle='#50799d';m.lineWidth=5;m.strokeRect(ox,oy,visibleW,visibleH);if(boss.kind!=='none'&&boss.hitAt>n)raid459MiniWarning(m,boss);m.fillStyle=RAID453_BOSSES[api.boss()].color;m.beginPath();m.arc(boss.x,boss.y,31,0,Math.PI*2);m.fill();m.fillStyle='#ffe190';for(const q of raid453Nodes())if(boss[q.key])m.fillRect(q.x-18,q.y-18,36,36);for(const [k,p] of Object.entries(s.p)){m.fillStyle=k===slot?'#fff':p.hp?'#73efb2':'#ef8593';m.beginPath();m.arc(p.x,p.y,19,0,Math.PI*2);m.fill()}m.restore();
  }
 
  function duelLobby(){if(!ready||!connected)throw Error('接続を確認してください');const p=modal('SHU ARENA · 対戦受付'),list=el('div',''),modeList=el('div','');modeList.className='arena455reception';const duel=el('section',''),raid=el('section','');duel.className='arena455mode';raid.className='arena455mode raid';duel.append(el('h3','⚔️ 1 VS 1 / AI練習'),el('p','HP 100、90秒のエネルギーバトル。パルス・ビーム・リング・必殺技・ダッシュ・シールド対応。攻撃ボタンをドラッグで方向指定。'),actionButton('対戦ルームを作る',createDuel),actionButton('AI練習',practiceMode),actionButton('個人戦績',arenaStatsMenu));raid.append(el('h3','💎 SHU BOSS RAID'),el('p','1〜4人でボスに挑戦。通常バトルと同じ操作で、予告攻撃を回避し味方を救助。ソロ・協力・期間限定ボスに対応。'),actionButton('ボスレイド受付',openRaid455));modeList.append(duel,raid);p.append(modeList,el('h3','1 VS 1 募集中のルーム'),list);duelListOff=watch4(base+'duels',all=>{if(!list.isConnected)return;list.replaceChildren();const own=all[W420DUEL+owner];if(own&&!duelOver(own))list.append(actionButton('自分のルームに戻る',()=>enterDuel(owner,own)));for(const [room,d] of Object.entries(all)){const id=room.slice(W420DUEL.length);if(!room.startsWith(W420DUEL)||id===owner||blockedByMe[id]||duelOver(d))continue;if(d.guest===owner){list.append(actionButton('参加中のルームに戻る',()=>enterDuel(id,d)));continue}if(d.guest)continue;const line=el('div','');line.className='w4bar';line.append(el('span',(d.name||'プレイヤー')+' · 募集中'),actionButton('参加する',()=>joinDuel(id)));list.append(line)}if(!list.children.length)list.append(el('p','募集中のルームはありません。'));});}
@@ -5624,9 +5998,9 @@ function duelNow(){return Math.round(Date.now()+offset)}
  else if(predict){const lead=Math.max(0,Math.min(80,render-arrival))*Math.max(0,1-Math.max(0,age-210)/170);x+=vx*lead;y+=vy*lead;}}
  return {x,y};}
  function remoteDraw476(id,sample,t,dt,d,predict){const p=sample.p,target=remoteTarget476(sample,t,predict);target.x=Math.max(0,Math.min(d.w,target.x));target.y=Math.max(0,Math.min(d.h,target.y));let q=smooth.get(id);if(!q||sample.reset){q={x:p.x,y:p.y};sample.reset=false;}else{const gain=1-Math.exp(-Math.max(0,dt)/(p.walking?.035:.025));q.x+=(target.x-q.x)*gain;q.y+=(target.y-q.y)*gain;}smooth.set(id,q);return q;}
- function tree(x,y){if(!world451Visible(gfx451Bounds,x-26,y-47,65,78))return;if(gfx451Detail()){world451Tree(ctx,x,y,gfx451Detail());return}w4Ellipse(ctx,x+7,y+8,24,13,'#35533a25');w4Rect(ctx,x-5,y-7,10,28,'#967552',3);w4Ellipse(ctx,x,y-12,23,25,'#649b65');w4Ellipse(ctx,x-6,y-20,19,17,'#83b879');w4Ellipse(ctx,x+10,y-8,12,17,'#74ad70')}
+ function tree(x,y){if(!world451Visible(gfx451Bounds,x-30,y-48,70,83))return;world458Tree(ctx,x,y,gfx451Detail(),world458Season(duelNow()));}
  function road(x,y,w,h){if(!world451Visible(gfx451Bounds,x,y,w,h,20))return;if(gfx451Detail()){world451Road(ctx,x,y,w,h,gfx451Detail(),gfx451Bounds);return}w4Rect(ctx,x-15,y-15,w+30,h+30,'#c9b99d',8);w4Rect(ctx,x-10,y-10,w+20,h+20,'#e9dfc9',8);w4Rect(ctx,x,y,w,h,'#c5c5ba',4);if(w>h)for(let i=x+20;i<x+w-10;i+=70)w4Rect(ctx,i,y+h/2-2,32,4,'#f2eee2',2);else for(let i=y+20;i<y+h-10;i+=70)w4Rect(ctx,x+w/2-2,i,4,32,'#f2eee2',2)}
- function townMotion440(t){const lighting=light467(duelNow());for(const b of W4B){if(isParkAnnex472(b.id))continue;if(b.x+b.w<cam.x-100||b.x>cam.x+canvas.width/cam.z+100||b.y+b.h<cam.y-120||b.y>cam.y+canvas.height/cam.z+100)continue;if(b.id==='park')continue;if(lighting.lights>.02){ctx.save();ctx.globalAlpha=lighting.lights*.95;if(b.id==='hotel'){const ww=(b.w-72)/6,hh=(b.h-115)/3;for(let row=0;row<3;row++)for(let col=0;col<6;col++)w4Rect(ctx,b.x+46+col*ww,b.y+66+row*hh,ww-20,hh-22,'#ffe3a1',3)}else for(const dx of [36,b.w-86])w4Rect(ctx,b.x+dx+4,b.y+86,42,37,'#ffdf8b',3);ctx.restore()}if(b.id==='bakery'){for(let j=0;j<5;j++){const a=(t/900+j*.4)%2;w4Ellipse(ctx,b.x+b.w*.7+a*13,b.y-10-a*34,6+a*5,5+a*5,'#f5f0e780')}}if(b.id==='station'){const x=b.x+b.w/2,y=b.y+103,a=t/60000*Math.PI*2;w4Line(ctx,x,y,x+Math.sin(a)*12,y-Math.cos(a)*12,'#4b6678',2)}}if(gfx451Profile.detail)world451WaterMotion(ctx,gfx451Still()?8000:t,gfx451Profile.detail,gfx451View(),lighting);else if(world451Visible(gfx451View(),3420,4080,1520,780))for(let j=0;j<14;j++){const x=3500+j*100,y=4460+Math.sin(j)*60;w4Line(ctx,x+Math.sin(t/800+j)*12,y,x+20+Math.sin(t/800+j)*12,y,'#e2f7ff88',2)}if(running440('meteor')){const a=running440();for(let j=0;j<7;j++){const phase=(t/1200+j*.28)%2,x=cam.x+(j*.177%1)*canvas.width/cam.z,y=cam.y+80+(j%3)*90;for(let k=0;k<12;k++){const angle=k*Math.PI/6,r=phase*42;w4Ellipse(ctx,x+Math.cos(angle)*r,y+Math.sin(angle)*r,3,3,['#ffe1a2','#f4b3e1','#a6e8ff'][j%3])}}}}
+ function townMotion440(t){const lighting=light467(duelNow());for(const b of W4B){if(isParkAnnex472(b.id))continue;if(b.x+b.w<cam.x-100||b.x>cam.x+canvas.width/cam.z+100||b.y+b.h<cam.y-120||b.y>cam.y+canvas.height/cam.z+100)continue;if(b.id==='park')continue;if(lighting.lights>.02){ctx.save();ctx.globalAlpha=lighting.lights*.95;if(b.id==='hotel'){const ww=(b.w-72)/6,hh=(b.h-115)/3;for(let row=0;row<3;row++)for(let col=0;col<6;col++)w4Rect(ctx,b.x+46+col*ww,b.y+66+row*hh,ww-20,hh-22,'#ffe3a1',3)}else for(const dx of [36,b.w-86])w4Rect(ctx,b.x+dx+4,b.y+86,42,37,'#ffdf8b',3);ctx.restore()}if(b.id==='bakery'){for(let j=0;j<5;j++){const a=(t/900+j*.4)%2;w4Ellipse(ctx,b.x+b.w*.7+a*13,b.y-10-a*34,6+a*5,5+a*5,'#f5f0e780')}}if(b.id==='station'){const x=b.x+b.w/2,y=b.y+103,a=t/60000*Math.PI*2;w4Line(ctx,x,y,x+Math.sin(a)*12,y-Math.cos(a)*12,'#4b6678',2)}}world458BuildingLights(ctx,W4B.filter(b=>!['park','hotel','aquarium','livestage'].includes(b.id)&&!newFacility452(b)&&!isParkAnnex472(b.id)),gfx451View(),lighting,world458Season(duelNow()),gfx451Profile.detail);if(gfx451Profile.detail)world451WaterMotion(ctx,gfx451Still()?8000:t,gfx451Profile.detail,gfx451View(),lighting);else if(world451Visible(gfx451View(),3420,4080,1520,780))for(let j=0;j<14;j++){const x=3500+j*100,y=4460+Math.sin(j)*60;w4Line(ctx,x+Math.sin(t/800+j)*12,y,x+20+Math.sin(t/800+j)*12,y,'#e2f7ff88',2)}if(running440('meteor')){const a=running440();for(let j=0;j<7;j++){const phase=(t/1200+j*.28)%2,x=cam.x+(j*.177%1)*canvas.width/cam.z,y=cam.y+80+(j%3)*90;for(let k=0;k<12;k++){const angle=k*Math.PI/6,r=phase*42;w4Ellipse(ctx,x+Math.cos(angle)*r,y+Math.sin(angle)*r,3,3,['#ffe1a2','#f4b3e1','#a6e8ff'][j%3])}}}}
 
  function experience462(mode,title){
    const p=modal(title+' · 体験'),c=el('canvas',''),info=el('p',''),controls=el('div','');c.width=640;c.height=340;c.style.cssText='width:100%;height:auto;max-height:45vh;object-fit:contain;border-radius:12px;touch-action:manipulation;background:#263d54';controls.className='w440choices';p.append(info,c,controls);
@@ -5688,7 +6062,7 @@ function indoorRideBoard463(type,roomId){if(scene.id!==roomId||type!=='haunted'|
  function restStart463(f,a){const key=furnitureId(f);let slot=0;if(hotelBed465(f)&&a==='sleep'){const used=bedSlots465(f);slot=[0,1].find(i=>!used.has(i));if(slot===undefined)throw Error('キングベッドは満員です');}else for(const [id,ss] of Object.entries(people)){if(id===owner)continue;if(Object.values(ss||{}).some(p=>p.fxKey===key&&['sit','sleep','read','music'].includes(p.action)&&duelNow()-p.at<22000))throw Error('他のプレイヤーが使用しています');}restOff463();ride='';rest463={f:{...f},from:{...pos},action:a,slot};if(a==='sit'||a==='sleep'){pos=furnitureSpot463(f,slot);dir=(f.rot||0)%4;}action=a;walking=false;furnitureKey=key;furnitureAt=duelNow();send(true);report(a==='sleep'?'休憩中です。移動するか「起きる」で解除できます。':a==='sit'?'座りました。移動すると立ちます。':'移動すると終了します。');}
  function restTick463(){if(!rest463)return;const f=interiorObjects().find(v=>furnitureId(v)===furnitureId(rest463.f));if(!f||f.x!==rest463.f.x||f.y!==rest463.f.y||(f.rot||0)!==(rest463.f.rot||0)||f.id!==rest463.f.id){restOff463();return}if(hotelBed465(f)&&rest463.action==='sleep'){const used=bedSlots465(f),other=used.get(rest463.slot);if(other&&other<owner){const alt=1-rest463.slot;if(used.has(alt)){restOff463();report('ベッドが満員になりました');return}rest463.slot=alt;pos=furnitureSpot463(f,alt);send(true)}}action=rest463.action;if(duelNow()-furnitureAt>=3000)furnitureAt=duelNow();}
  
- function actor463(p,id,t){const custom=character473(p.avatar,id),special=p.avatar?.mode==='adminShu'&&id===W473ADMIN,draw=(x,y,act,scale)=>custom?w4Person(ctx,x,y,p.avatar,p.dir,p.walking,t/1000,special&&act==='idle'?(id===owner&&dashing()?'dash':p.say?'talk':'idle'):act,scale):profileToken(ctx,x,y,id,p.dir,p.walking,t/1000,act,scale);if(p.action==='ridePark'){draw(p.x,p.y+5,'sit',.53);return}if(p.action==='sleep'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate((p.dir||0)*Math.PI/2);if(custom){w4Person(ctx,0,24,p.avatar,0,false,t/1000,special?'sleep':'idle',.84)}else if(id===CREAM415_ID)cream415Token(ctx,0,25,false,t/1000,'sleep',.72,0);else profileToken(ctx,0,0,id,0,false,t/1000,'sit',.75);w4Rect(ctx,isHotel465(scene.id)?-34:-22,-10,isHotel465(scene.id)?68:44,isHotel465(scene.id)?77:40,isHotel465(scene.id)?'#ffffff':'#86a9d3',5);w4Text(ctx,'z Z',25,-29,12,isHotel465(scene.id)?'#7c8294':'#586f99');ctx.restore();return}draw(p.x,p.y-(p.vehicle?10:0),p.action,p.vehicle?.85:1.18);if(p.action==='read'){w4Rect(ctx,p.x-15,p.y-28,30,17,'#f8e5b9',3);w4Line(ctx,p.x,p.y-27,p.x,p.y-12,'#b79a6e',1)}if(p.action==='music'){w4Text(ctx,'♫',p.x+26,p.y-50-Math.sin(t/250)*8,21,'#9473be');}}
+ function actor463(p,id,t){const custom=character473(p.avatar,id),special=p.avatar?.mode==='adminShu'&&id===W473ADMIN,draw=(x,y,act,scale)=>custom?w4Person(ctx,x,y,p.avatar,p.dir,p.walking,t/1000,special&&act==='idle'?(id===owner&&dashing()?'dash':p.say?'talk':'idle'):act,scale):profileToken(ctx,x,y,id,p.dir,p.walking,t/1000,act,scale);if(p.action==='ridePark'){draw(p.x,p.y+5,'sit',.53);return}if(p.action==='sleep'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate((p.dir||0)*Math.PI/2);if(custom){w4Person(ctx,0,24,p.avatar,0,false,t/1000,special?'sleep':'idle',.84)}else if(id===CREAM415_ID)cream415Token(ctx,0,25,false,t/1000,'sleep',.72,0);else profileToken(ctx,0,0,id,0,false,t/1000,'sit',.75);w4Rect(ctx,isHotel465(scene.id)?-34:-22,-10,isHotel465(scene.id)?68:44,isHotel465(scene.id)?77:40,isHotel465(scene.id)?'#ffffff':'#86a9d3',5);w4Text(ctx,'z Z',25,-29,12,isHotel465(scene.id)?'#7c8294':'#586f99');ctx.restore();return}const animate458=!inBattle436()&&!pet411Room()&&(scene.id==='town'||scene.id.startsWith('res'));const lift458=animate458?world458ActorPose(ctx,p,t,gfx451Still()):0;draw(p.x,p.y-(p.vehicle?10:0)-lift458,p.action,p.vehicle?.85:1.18);if(p.action==='read'){w4Rect(ctx,p.x-15,p.y-28,30,17,'#f8e5b9',3);w4Line(ctx,p.x,p.y-27,p.x,p.y-12,'#b79a6e',1)}if(p.action==='music'){w4Text(ctx,'♫',p.x+26,p.y-50-Math.sin(t/250)*8,21,'#9473be');}}
 
  function park462(){return W4B.find(b=>b.id==='park')}
  function isParkAnnex472(id){return id==='hauntedhouse'||id==='mazegarden'}
@@ -5803,7 +6177,7 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
  function park462Near(){if(!park462Inside())return null;const r=park462Rides().sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y)).find(rideNear469);if(r)return {label:r.name+'に乗る',run:()=>parkBoard463(r.type)};return {label:'遊園地のサービス',run:()=>attractionMenu('park')}}
   function park462At(id){return scene.id===id||(id==='park'&&park462Inside())}
  function exterior484(c,b){const {x,y,w,h}=b,dome=b.id==='livestage',accent=dome?'#b48aff':'#5fe7ff',base=dome?'#20233b':'#164760',cx=x+w/2;w4Rect(c,x-35,y-48,w+70,h+112,'#b7c2c9',18);w4Rect(c,x-25,y-35,w+50,h+90,'#e3e8e4',14);w4Rect(c,cx-42,y+h,84,65,'#b0cbd5',8);w4Rect(c,x+9,y+12,w,h,'#34475c44',25);const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,dome?'#545273':'#6fb8ca');g.addColorStop(.5,base);g.addColorStop(1,'#172638');w4Rect(c,x,y,w,h,g,22);if(dome){w4Ellipse(c,cx,y+h*.27,w*.46,h*.28,'#252b49');for(let i=0;i<7;i++){c.beginPath();c.ellipse(cx,y+h*.27,w*.46-i*w*.042,h*.28-i*h*.026,0,Math.PI,Math.PI*2);c.strokeStyle=i%2?'#66dbef':'#c3a2ff';c.lineWidth=3;c.stroke();}}else{for(let j=0;j<7;j++){const xx=x+18+j*(w-36)/7;w4Rect(c,xx,y+24,(w-56)/7,h*.42,'#257b9d',10);w4Line(c,xx+8,y+32,xx+8,y+h*.43,'#c7f7ff66',3);}w4Ellipse(c,cx,y+h*.25,Math.min(64,w*.12),h*.09,'#b6edf3');w4Text(c,'≈',cx,y+h*.27,32,'#236886');}w4Rect(c,x+16,y+h*.49,w-32,Math.min(52,h*.16),'#101c31',9);w4Text(c,dome?'SHU LIVE DOME':'SHU AQUARIUM',cx,y+h*.49+Math.min(34,h*.11),Math.min(27,w/13),'#e8f9ff');for(let j=0;j<10;j++)w4Rect(c,x+18+j*(w-36)/10,y+h*.68,(w-62)/10,5,j%2?accent:'#edf5ff',2);w4Rect(c,cx-39,y+h-63,78,63,'#c1dbe8',7);w4Rect(c,cx-34,y+h-57,32,57,'#253d54',4);w4Rect(c,cx+2,y+h-57,32,57,'#253d54',4);w4Text(c,'入口',cx,y+h-69,12,'#f9ffff');}
- function outdoor(){let res=scene.id.startsWith('res');world451Land(ctx,0,0,3200,2400,'#a9cf94',gfx451Detail(),gfx451Bounds);if(!res)expandedGround();for(let x=0;x<3200;x+=80)for(let y=0;y<2400;y+=80){if(!world451Visible(gfx451Bounds,x,y,80,80,10))continue;if((x+y)%240===0)w4Rect(ctx,x+8,y+6,32,24,'#a1c88c',10);if((x*3+y)%440===0){w4Ellipse(ctx,x+40,y+36,3,3,'#f1d9a1');w4Ellipse(ctx,x+47,y+41,2,2,'#e9a6b7')}}if(res){for(let y of [470,1120,1770,2290])road(60,y,3080,100);for(let b of buildings()){if(!world451Visible(gfx451Bounds,b.x,b.y,b.w,b.h,110))continue;w4Rect(ctx,b.x-75,b.y-70,b.w+150,b.h+120,'#bcd9a6',15);ctx.strokeStyle='#83af79';ctx.lineWidth=3;ctx.strokeRect(b.x-75,b.y-70,b.w+150,b.h+120);w4Rect(ctx,b.x+b.w/2-28,b.y+b.h,56,90,'#e4d4b8',5);gfx451Building(ctx,b);w4Rect(ctx,b.x-25,b.y-52,124,29,'#2b5263',6);w4Text(ctx,'旧区画 '+(b.plot+1),b.x+37,b.y-32,17,'#fff');w4Text(ctx,b.lock==='open'?'解錠中':b.lock==='friends'?'フレンド限定':'施錠中',b.x+b.w/2,b.y+b.h+35,13);tree(b.x-38,b.y+b.h-55)}w4Text(ctx,'SHU RESIDENCE · '+(Number(scene.id.slice(3))+1),1600,100,34);w4Text(ctx,'南側の道路から街に戻る',1600,2250,22);return}road(60,860,3080,120);road(1520,80,140,2200);road(60,1450,3080,100);if(gfx451Detail()){world451Intersection(ctx,1520,860,140,120,gfx451Detail(),gfx451Bounds);world451Intersection(ctx,1520,1450,140,100,gfx451Detail(),gfx451Bounds)}w4Rect(ctx,1100,680,1950,55,'#e2d3b9',12);w4Rect(ctx,220,1000,1250,45,'#ddd3b7',10);for(let x=1190;x<3060;x+=180){tree(x,735);if(gfx451Detail()){if(world451Visible(gfx451Bounds,x+35,771,38,65))world451Lamp(ctx,x+53,791,gfx451Detail());}else{w4Rect(ctx,x+50,795,7,28,'#7a8a88',2);w4Ellipse(ctx,x+53,791,9,7,'#f1d69a')}}for(const b of W4B){if(newFacility452(b)||isParkAnnex472(b.id)||(!['park','hotel','aquarium','livestage'].includes(b.id)&&!world451Visible(gfx451Bounds,b.x,b.y,b.w,b.h,110)))continue;if(b.id==='park'){park462Draw(ctx,b);continue}if(b.id==='hotel'){hotelExterior465(ctx,b);continue}if(['aquarium','livestage'].includes(b.id)){exterior484(ctx,b);continue}w4Rect(ctx,b.x-35,b.y-65,b.w+70,b.h+130,'#c1d8a7',12);w4Rect(ctx,b.x+b.w/2-35,b.y+b.h,70,90,'#e4d4b8',5);gfx451Building(ctx,b);if(['library','aquarium','bakery'].includes(b.id)){const label={library:'BOOKS',aquarium:'AQUARIUM',bakery:'BAKERY'}[b.id];w4Rect(ctx,b.x+15,b.y+75,b.w-30,37,b.roof,7);w4Text(ctx,label,b.x+b.w/2,b.y+100,19,'#fff');for(let j=0;j<3;j++)w4Rect(ctx,b.x+23+j*68,b.y+125,47,22,'#a7d7e5',4)}if(b.id==='livestage'){w4Rect(ctx,b.x+10,b.y+76,b.w-20,43,'#40375d',6);w4Text(ctx,'MOONLIGHT LIVE',b.x+b.w/2,b.y+103,16,'#f9e5b4');for(let i=0;i<7;i++)w4Ellipse(ctx,b.x+24+i*32,b.y+132,5,5,i%2?'#f2b7df':'#8ee0e8');w4Rect(ctx,b.x+20,b.y+151,42,50,'#897bb2',5);w4Rect(ctx,b.x+b.w-62,b.y+151,42,50,'#897bb2',5);w4Text(ctx,'♪',b.x+41,b.y+183,22,'#fff');w4Text(ctx,'☾',b.x+b.w-41,b.y+183,22,'#fff')}else tree(b.x-25,b.y+b.h-35)}w4Rect(ctx,1700,1030,480,310,'#dbe0ba',18);w4Furniture(ctx,'fountain',1940,1180,0,2.4);for(let p of [[1760,1080],[2120,1080],[1760,1290],[2120,1290]])tree(...p);w4Text(ctx,'中央広場',1940,1320,24);for(let x of [1800,2080]){w4Furniture(ctx,'chair',x,1200,0,1.5);w4Rect(ctx,x-45,1240,90,30,'#90b57e',7);for(let i=0;i<6;i++)w4Ellipse(ctx,x-35+i*14,1255,5,5,i%2?'#f4d18b':'#dca0bd')}for(let x of [1250,1410,2200,2360]){if(gfx451Detail()){if(world451Visible(gfx451Bounds,x-15,980,38,65))world451Lamp(ctx,x+3,1000,gfx451Detail());}else{w4Rect(ctx,x,1005,7,32,'#738b83',2);w4Ellipse(ctx,x+3,1000,10,7,'#f2d8a0')}}for(let x=100;x<3100;x+=160){tree(x,105);tree(x,2200)}for(let y=300;y<2100;y+=160){tree(70,y);tree(3130,y)}w4Rect(ctx,1680,2070,580,115,'#87bb7e',20);for(let i=0;i<5;i++)tree(1740+i*110,2125);w4Text(ctx,'自然公園',1970,2170,20);w4Rect(ctx,120,1370,1170,35,'#e2d3b9',8);for(let i=0;i<5;i++)w4Ellipse(ctx,180+i*235,1415,8,5,'#80aa74');const homes=townBuildings();for(let i=0;i<W402LOTS.length;i++){const [x,y]=W402LOTS[i],b=homes.find(h=>h.plot===i);if(!visiblePlot(i)||cream4167Plot(i)||!world451Visible(gfx451Bounds,x-20,y-30,252,211,70))continue;w4Rect(ctx,x-20,y-30,252,211,'#bcd9a6',12);ctx.strokeStyle='#86af79';ctx.lineWidth=2;ctx.strokeRect(x-20,y-30,252,211);w4Rect(ctx,x-15,y-27,82,25,'#2b5263',6);w4Text(ctx,'区画 '+(i+1),x+26,y-9,15,'#fff');if(!b){w4Rect(ctx,x+68,y+62,90,29,'#e8efd8',7);w4Text(ctx,'空き区画',x+113,y+81,12,'#587a58');continue;}w4Rect(ctx,b.x+b.w/2-22,b.y+b.h,44,45,'#e4d4b8',5);ctx.save();ctx.translate(b.x,b.y);ctx.scale(.6,.6);gfx451Building(ctx,{...b,x:0,y:0,w:b.w/.6,h:b.h/.6});ctx.restore();w4Rect(ctx,b.x+b.w/2-65,b.y+b.h+10,130,22,'#fff9e9',6);ctx.save();ctx.beginPath();ctx.rect(b.x+b.w/2-63,b.y+b.h+11,126,20);ctx.clip();w4Text(ctx,b.name,b.x+b.w/2,b.y+b.h+25,12,'#38566a');ctx.restore();w4Text(ctx,b.lock==='open'?'解錠中':b.lock==='friends'?'フレンド限定':'施錠中',b.x+b.w/2,b.y+b.h+41,11,'#466452');}npc461DrawHomes();for(const b of W4B.filter(newFacility452)){const {x,y,w,h}=b;w4Rect(ctx,x-28,y-45,w+56,h+80,'#ded5c4',0);w4Rect(ctx,x-23,y-40,w+46,h+70,'#e9e3d8',7);for(let xx=x-15;xx<x+w+20;xx+=34)w4Line(ctx,xx,y-38,xx,y+h+35,'#d6cec0',1);for(let yy=y-35;yy<y+h+35;yy+=30)w4Line(ctx,x-22,yy,x+w+22,yy,'#d6cec0',1);w4Rect(ctx,x+w/2-36,y+h,72,50,'#d4c5ae',4);gfx451Building(ctx,b);w4Rect(ctx,x+8,y+53,w-16,28,b.roof,4);w4Text(ctx,b.id==='festival'?'SHU FESTIVAL PLAZA':'SHU PLAY PARK',x+w/2,y+73,15,'#fff');}}
+ function outdoor(){let res=scene.id.startsWith('res');const season458=WORLD458_SEASONS[world458Season(duelNow())];world451Land(ctx,0,0,3200,2400,season458.ground,gfx451Detail(),gfx451Bounds);if(!res)expandedGround();for(let x=0;x<3200;x+=80)for(let y=0;y<2400;y+=80){if(!world451Visible(gfx451Bounds,x,y,80,80,10))continue;if((x+y)%240===0)w4Rect(ctx,x+8,y+6,32,24,season458.shade,10);if((x*3+y)%440===0){w4Ellipse(ctx,x+40,y+36,3,3,'#f1d9a1');w4Ellipse(ctx,x+47,y+41,2,2,'#e9a6b7')}}if(res){for(let y of [470,1120,1770,2290])road(60,y,3080,100);for(let b of buildings()){if(!world451Visible(gfx451Bounds,b.x,b.y,b.w,b.h,110))continue;w4Rect(ctx,b.x-75,b.y-70,b.w+150,b.h+120,season458.ground,15);ctx.strokeStyle='#83af79';ctx.lineWidth=3;ctx.strokeRect(b.x-75,b.y-70,b.w+150,b.h+120);w4Rect(ctx,b.x+b.w/2-28,b.y+b.h,56,90,'#e4d4b8',5);gfx451Building(ctx,b);w4Rect(ctx,b.x-25,b.y-52,124,29,'#2b5263',6);w4Text(ctx,'旧区画 '+(b.plot+1),b.x+37,b.y-32,17,'#fff');w4Text(ctx,b.lock==='open'?'解錠中':b.lock==='friends'?'フレンド限定':'施錠中',b.x+b.w/2,b.y+b.h+35,13);tree(b.x-38,b.y+b.h-55)}w4Text(ctx,'SHU RESIDENCE · '+(Number(scene.id.slice(3))+1),1600,100,34);w4Text(ctx,'南側の道路から街に戻る',1600,2250,22);return}road(60,860,3080,120);road(1520,80,140,2200);road(60,1450,3080,100);if(gfx451Detail()){world451Intersection(ctx,1520,860,140,120,gfx451Detail(),gfx451Bounds);world451Intersection(ctx,1520,1450,140,100,gfx451Detail(),gfx451Bounds)}w4Rect(ctx,1100,680,1950,55,'#e2d3b9',12);w4Rect(ctx,220,1000,1250,45,'#ddd3b7',10);for(let x=1190;x<3060;x+=180){tree(x,735);if(gfx451Detail()){if(world451Visible(gfx451Bounds,x+35,771,38,65))world451Lamp(ctx,x+53,791,gfx451Detail());}else{w4Rect(ctx,x+50,795,7,28,'#7a8a88',2);w4Ellipse(ctx,x+53,791,9,7,'#f1d69a')}}for(const b of W4B){if(newFacility452(b)||isParkAnnex472(b.id)||(!['park','hotel','aquarium','livestage'].includes(b.id)&&!world451Visible(gfx451Bounds,b.x,b.y,b.w,b.h,110)))continue;if(b.id==='park'){park462Draw(ctx,b);continue}if(b.id==='hotel'){hotelExterior465(ctx,b);continue}if(['aquarium','livestage'].includes(b.id)){exterior484(ctx,b);continue}w4Rect(ctx,b.x-35,b.y-65,b.w+70,b.h+130,season458.ground,12);w4Rect(ctx,b.x+b.w/2-35,b.y+b.h,70,90,'#e4d4b8',5);gfx451Building(ctx,b);if(['library','aquarium','bakery'].includes(b.id)){const label={library:'BOOKS',aquarium:'AQUARIUM',bakery:'BAKERY'}[b.id];w4Rect(ctx,b.x+15,b.y+75,b.w-30,37,b.roof,7);w4Text(ctx,label,b.x+b.w/2,b.y+100,19,'#fff');for(let j=0;j<3;j++)w4Rect(ctx,b.x+23+j*68,b.y+125,47,22,'#a7d7e5',4)}if(b.id==='livestage'){w4Rect(ctx,b.x+10,b.y+76,b.w-20,43,'#40375d',6);w4Text(ctx,'MOONLIGHT LIVE',b.x+b.w/2,b.y+103,16,'#f9e5b4');for(let i=0;i<7;i++)w4Ellipse(ctx,b.x+24+i*32,b.y+132,5,5,i%2?'#f2b7df':'#8ee0e8');w4Rect(ctx,b.x+20,b.y+151,42,50,'#897bb2',5);w4Rect(ctx,b.x+b.w-62,b.y+151,42,50,'#897bb2',5);w4Text(ctx,'♪',b.x+41,b.y+183,22,'#fff');w4Text(ctx,'☾',b.x+b.w-41,b.y+183,22,'#fff')}else tree(b.x-25,b.y+b.h-35)}w4Rect(ctx,1700,1030,480,310,'#dbe0ba',18);w4Furniture(ctx,'fountain',1940,1180,0,2.4);for(let p of [[1760,1080],[2120,1080],[1760,1290],[2120,1290]])tree(...p);w4Text(ctx,'中央広場',1940,1320,24);for(let x of [1800,2080]){w4Furniture(ctx,'chair',x,1200,0,1.5);w4Rect(ctx,x-45,1240,90,30,season458.shade,7);for(let i=0;i<6;i++)w4Ellipse(ctx,x-35+i*14,1255,5,5,i%2?'#f4d18b':'#dca0bd')}for(let x of [1250,1410,2200,2360]){if(gfx451Detail()){if(world451Visible(gfx451Bounds,x-15,980,38,65))world451Lamp(ctx,x+3,1000,gfx451Detail());}else{w4Rect(ctx,x,1005,7,32,'#738b83',2);w4Ellipse(ctx,x+3,1000,10,7,'#f2d8a0')}}for(let x=100;x<3100;x+=160){tree(x,105);tree(x,2200)}for(let y=300;y<2100;y+=160){tree(70,y);tree(3130,y)}w4Rect(ctx,1680,2070,580,115,'#87bb7e',20);for(let i=0;i<5;i++)tree(1740+i*110,2125);w4Text(ctx,'自然公園',1970,2170,20);w4Rect(ctx,120,1370,1170,35,'#e2d3b9',8);for(let i=0;i<5;i++)w4Ellipse(ctx,180+i*235,1415,8,5,'#80aa74');const homes=townBuildings();for(let i=0;i<W402LOTS.length;i++){const [x,y]=W402LOTS[i],b=homes.find(h=>h.plot===i);if(!visiblePlot(i)||cream4167Plot(i)||!world451Visible(gfx451Bounds,x-20,y-30,252,211,70))continue;w4Rect(ctx,x-20,y-30,252,211,season458.ground,12);ctx.strokeStyle='#86af79';ctx.lineWidth=2;ctx.strokeRect(x-20,y-30,252,211);w4Rect(ctx,x-15,y-27,82,25,'#2b5263',6);w4Text(ctx,'区画 '+(i+1),x+26,y-9,15,'#fff');if(!b){w4Rect(ctx,x+68,y+62,90,29,'#e8efd8',7);w4Text(ctx,'空き区画',x+113,y+81,12,'#587a58');continue;}w4Rect(ctx,b.x+b.w/2-22,b.y+b.h,44,45,'#e4d4b8',5);ctx.save();ctx.translate(b.x,b.y);ctx.scale(.6,.6);gfx451Building(ctx,{...b,x:0,y:0,w:b.w/.6,h:b.h/.6});ctx.restore();w4Rect(ctx,b.x+b.w/2-65,b.y+b.h+10,130,22,'#fff9e9',6);ctx.save();ctx.beginPath();ctx.rect(b.x+b.w/2-63,b.y+b.h+11,126,20);ctx.clip();w4Text(ctx,b.name,b.x+b.w/2,b.y+b.h+25,12,'#38566a');ctx.restore();w4Text(ctx,b.lock==='open'?'解錠中':b.lock==='friends'?'フレンド限定':'施錠中',b.x+b.w/2,b.y+b.h+41,11,'#466452');}npc461DrawHomes();for(const b of W4B.filter(newFacility452)){const {x,y,w,h}=b;w4Rect(ctx,x-28,y-45,w+56,h+80,'#ded5c4',0);w4Rect(ctx,x-23,y-40,w+46,h+70,'#e9e3d8',7);for(let xx=x-15;xx<x+w+20;xx+=34)w4Line(ctx,xx,y-38,xx,y+h+35,'#d6cec0',1);for(let yy=y-35;yy<y+h+35;yy+=30)w4Line(ctx,x-22,yy,x+w+22,yy,'#d6cec0',1);w4Rect(ctx,x+w/2-36,y+h,72,50,'#d4c5ae',4);gfx451Building(ctx,b);w4Rect(ctx,x+8,y+53,w-16,28,b.roof,4);w4Text(ctx,b.id==='festival'?'SHU FESTIVAL PLAZA':'SHU PLAY PARK',x+w/2,y+73,15,'#fff');}}
   // Ver.4.7.9: illustrated, independently animated aquarium exhibits.
  const AQUA479FISH=[
  ['ジンベエザメ','shark','#638ca8','#d2e8e6',1.65],['シュモクザメ','hammer','#819eac','#d9e5e6',1.15],['マンタ','ray','#465d8a','#a8c6df',1.45],['マグロ','torpedo','#537d9b','#c5dbe8',.9],['ウミガメ','turtle','#779b76','#d4c68d',.92],['イワシ','school','#b4d9ed','#718db8',.43],
@@ -6054,7 +6428,7 @@ function draw(t){
  }
 }
 
-function drawFrame456(t){if(raid455Battle){fire456Layer.clear();last=t;raid455Render(t);return}if(pet411Room()&&ride){ride='';send(true);}if(shu4160Mobile()&&shu4159Running&&t-last<30){return;}if(live480Allowed()&&t-live486Last>=400){live486Last=t;live486Subscribe();}crowdTick483(t);if(scene.id==='livestage'&&audio487?.an&&audio487.key&&t-audio487Last>100){audio487Last=t;audio487SpatialUpdate(audio487);if(!audio487.a.paused){audio487.an.getByteFrequencyData(audio487.bins);audio487Beat=audio487Beat*.72+audio487.bins.slice(1,10).reduce((a,b)=>a+b,0)/2295*.28}}if(scene.id==='livestage'&&liveOn479&&t-lastSpace481>80){lastSpace481=t;spaceUpdate481();}if(play450){fire456Layer.clear();last=t;return}let dt=Math.min(.04,(t-last)/1000||0);last=t;let vx=joy.x,vy=joy.y;if(keys.has('a')||keys.has('arrowleft'))vx--;if(keys.has('d')||keys.has('arrowright'))vx++;if(keys.has('w')||keys.has('arrowup'))vy--;if(keys.has('s')||keys.has('arrowdown'))vy++;let m=Math.hypot(vx,vy);hotelTick463();const riding463=rideTick463();if(rest463&&m>.1&&!modalOpen&&menu.hidden&&!transition&&!editing)restOff463();else restTick463();walking=!pet411Train&&!riding463&&!rest463&&ready&&!modalOpen&&menu.hidden&&!transition&&!editing&&m>.1;if(walking){if(action==='sit'&&Date.now()>actionUntil)action='idle';vx/=Math.max(1,m);vy/=Math.max(1,m);dir=Math.abs(vx)>Math.abs(vy)?vx>0?1:3:vy>0?0:2;let boost=pet4177MovementBoost(pet411Room(),dashing(),ride);const speed=pet411Room()?pet411MoveSpeed(pet411Data().speed)*pet4176CarryFactor(pet411Carry):195;const step=inBattle436()?arena457Travel(vx,vy,dt,dashing()?dt:0):{x:vx*speed*dt*boost/roomScale484(),y:vy*speed*dt*boost/roomScale484()};let dx=step.x,dy=step.y;if(!collide(pos.x+dx,pos.y))pos.x+=dx;if(!collide(pos.x,pos.y+dy))pos.y+=dy}pet412Tick(t);pet411Tick(dt,t);pet412HudUpdate(t);pet424Update(t);practiceTick(dt);if(!rest463&&!parkRide463&&(action==='wave'||action==='sit'&&walking)&&Date.now()>actionUntil)action='idle';if(say&&Date.now()>sayUntil)say='';send();savePosition();let d=dims(),w=canvas.width,h=canvas.height,z=pixelRatio*Math.max(.85,Math.min(w/pixelRatio/(d.w===960?960:1050),h/pixelRatio/(d.w===960?570:650)))*(roomScale484()>1?1.12:1);const camAxis=(size,visible,at)=>size<=visible?(size-visible)/2:Math.max(0,Math.min(size-visible,at-visible/2));const screen485=live485Layout();if(pet411Room()){z=pixelRatio*Math.max(.85,Math.min(w/pixelRatio/850,h/pixelRatio/650));cam={z,x:camAxis(d.w,w/z,pos.x),y:camAxis(d.h,h/z,pos.y)};}else if(scene.id==='livestage'){cam=immersiveLive4100(w,h,pos,screen485);z=cam.z;}else cam={z,x:Math.round(camAxis(d.w,w/z,pos.x)*z)/z,y:Math.round(camAxis(d.h,h/z,pos.y)*z)/z};if(!parkRide463){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=scene.id==='livestage'?'#0f1322':isAqua479(scene.id)?'#101c28':'#b2cda1';ctx.fillRect(0,0,w,h);if(d.w===960&&scene.kind!=='garden'&&!inBattle436()&&scene.id!=='livestage'&&!isAqua479(scene.id)){const l=light467(duelNow());ctx.fillStyle=`rgba(17,30,72,${l.shade})`;ctx.fillRect(0,0,w,h);ctx.fillStyle=`rgba(255,140,66,${l.warm})`;ctx.fillRect(0,0,w,h)}ctx.setTransform(z,0,0,z,-cam.x*z,-cam.y*z);if(pet411Room()){pet411Draw(t);}else if(d.w>960){const k=scene.id;if(!terrainCache||terrainKey!==k||terrainHouseSource!==houses||terrainClaimSource!==claims||terrainFixedSource!==fixedLayout){terrainCache=terrainCache||document.createElement('canvas');const tw=Math.round(d.w/4),th=Math.round(d.h/4);if(terrainCache.width!==tw)terrainCache.width=tw;if(terrainCache.height!==th)terrainCache.height=th;let old=ctx;try{ctx=terrainCache.getContext('2d');if(!ctx)throw Error('地図の描画を再準備しています');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,tw,th);ctx.scale(.25,.25);outdoor()}finally{ctx=old}terrainRevision++;terrainKey=k;terrainHouseSource=houses;terrainClaimSource=claims;terrainFixedSource=fixedLayout}if(!safe456Paint('地形の高精細描画',()=>drawSharpTerrain(d,w,h,z))){if(terrainCache?.width&&terrainCache?.height)safe456Paint('地形の軽量描画',()=>ctx.drawImage(terrainCache,0,0,d.w,d.h));}if(scene.id==='town'){safe456Paint('採集の表示',()=>gatherDraw(t));safe456Paint('イベントの表示',()=>eventDraw440(t));safe456Paint('街の装飾',()=>townMotion440(t));safe456Paint('遊園地',()=>park462Motion(ctx,duelNow()))}}else indoor(t);if(scene.id==='town')w420Furniture(ctx,{id:'fountain',x:1940,y:1180,rot:0},t,false,2.4);}let actors=[];const drawNow476=duelNow(),predict476=!inBattle436();for(const [id,sample] of remote476){if(id===owner||blockedByMe[id])continue;const p=sample.p;if(drawNow476-p.at>22000||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const q=remoteDraw476(id,sample,t,dt,d,predict476);const rr=rideInfo463(p),rp=rr&&(scene.id==='town'?rr.type!=='haunted':scene.id==='hauntedhouse'&&rr.type==='haunted')?rr:null,ridePos=rp?rideAt463(rp):null;actors.push({p:{...p,x:ridePos?.x??q.x,y:ridePos?.y??q.y,action:p.action==='ridePark'&&!rp?'idle':p.action,walking:p.walking&&t-sample.arrival<600},id})}actors.push({id:owner,p:{...pos,dir,walking,action,name:profile.name,avatar:account?.avatar,say:cream415.userUntil>Date.now()&&cream415.userRoom===scene.kind+':'+scene.id&&cream415.target&&cream415Available()?cream415.userSay:say,vehicle:ride,vehicleColor:rideColor,shield:shieldUntil}});if(scene.id==='livestage')audio487Reactions(actors);let guide415=null;safe456Paint('案内NPC',()=>{guide415=cream415Actor(dt);if(guide415){cream4170GreetNPC(guide415,drawNow476);actors.push(guide415)}});if(!parkRide463){let entries=actors.map(a=>({y:a.p.y+(['sit','sleep'].includes(a.p.action)?100:0),type:'actor',...a}));safe456Paint('街のNPC',()=>{for(const npc of npc460List())entries.push({y:npc.y,type:'npc460',npc})});if(d.w===960)for(const f of interiorObjects().filter(f=>W410shape(f.id)!=='rug'))entries.push({y:f.y,type:'furniture',f});entries.sort((a,b)=>a.y-b.y);if(inBattle436())arena445Effects(actors);for(const a of entries){const point=a.type==='npc460'?a.npc:a.type==='furniture'?a.f:a.p;if(!inBattle436()&&point&&(point.x<cam.x-220||point.x>cam.x+w/z+220||point.y<cam.y-220||point.y>cam.y+h/z+220))continue;if(a.type==='npc460'){const v=a.npc;if(v.special478){(v.omori490?omori490Draw:yachiyo478Draw)(ctx,v.x,v.y,t/1000+(audio487Schedule()?audio487Beat*.4:0),v.perform,1.10/roomScale484(),v.band4105);w4Rect(ctx,v.x-65,v.y-110,130,29,'#ece6fff2',6);w4Text(ctx,v.n[1],v.x,v.y-98,12,'#66538f');w4Text(ctx,v.status,v.x,v.y-86,10,'#625c91');if(Math.hypot(v.x-pos.x,v.y-pos.y)<65)w4Text(ctx,'会話',v.x,v.y-118,11,'#725ca6');continue}w4Person(ctx,v.x,v.y,npcAvatar461(v),v.dir,v.walking,t/1000,'idle',1.1);w4Rect(ctx,v.x-62,v.y-92,124,29,'#fff4dcee',6);w4Text(ctx,v.n[1]+' · '+W477NPCGENDER[v.n[0]],v.x,v.y-80,12,'#715a34');w4Text(ctx,v.n[2],v.x,v.y-68,10,'#8a6e47');if(cream415.npcGreeting?.i===v.i&&cream415.npcGreeting.until>Date.now())cream4156Bubble(ctx,'こんにちは！',v.x,v.y-98,11,120,{left:cam.x+4,right:cam.x+w/z-4,top:cam.y+4});if(Math.hypot(v.x-pos.x,v.y-pos.y)<110)w4Text(ctx,'会話',v.x,v.y-100,12,'#735421');continue}if(a.type==='furniture'){drawFurniture(a.f,t);continue}let p=a.p;const custom=character473(p.avatar,a.id);if(p.vehicle&&d.w>960)w430Vehicle(ctx,p.x,p.y,p.vehicle,p.vehicleColor||'#529bd0',p.dir,p.walking,t);if(roomScale484()>1){ctx.save();ctx.translate(p.x,p.y);ctx.scale(.8,.8);ctx.translate(-p.x,-p.y);try{draw456Actor(p,a.id,t)}finally{ctx.restore()}}else draw456Actor(p,a.id,t);if(pet411Room()){const egg=a.id===owner?(pet411Collecting?null:pet411Carry):pet411RemoteEgg(a.id);if(egg)pet411CarryArt(ctx,egg,p.x,p.y,t,a.id===owner);else if(a.id===owner)pet424Art(ctx,p.x,p.y,t)}if(scene.id==='livestage')audio487Actor(ctx,p,a.id,t);arena457Shield(p.x,p.y,p.shield,duelNow());const labelY=p.y-(a.id===CREAM415_ID?(p.action==='sleep'?60:p.action==='ridePark'?47:p.action==='sit'?72:81):p.action==='ridePark'?43:p.action==='sleep'?51:custom?91:84)/roomScale484();w4Rect(ctx,p.x-52,labelY,104,17,'#ffffffec',5);w4Text(ctx,String(p.name||'').slice(0,14),p.x,labelY+12,11,a.id===owner?'#236b9e':'#38515b');if(p.avatar?.mode==='adminShu'&&a.id===W473ADMIN){w4Ellipse(ctx,p.x-48,labelY+8,7,7,'#eacb80');w4Text(ctx,'♛',p.x-48,labelY+12,12,'#5e4628');}if(a.id===owner&&account?.quest460?.title&&account.quest460.title!=='none'){const title=W460ACH.find(q=>q[0]===account.quest460.title)?.[4];if(title)w4Text(ctx,title,p.x,labelY-5,12,'#895b22')}duelActor(a);if(p.say)cream4156Bubble(ctx,p.say,p.x,labelY-6,11,164,{left:cam.x+4,right:cam.x+w/z-4,top:cam.y+4});}if(scene.id==='practice'){if(training440.difficulty===6){
+function drawFrame456(t){if(raid455Battle){fire456Layer.clear();last=t;raid455Render(t);return}if(pet411Room()&&ride){ride='';send(true);}if(shu4160Mobile()&&shu4159Running&&t-last<30){return;}if(live480Allowed()&&t-live486Last>=400){live486Last=t;live486Subscribe();}crowdTick483(t);if(scene.id==='livestage'&&audio487?.an&&audio487.key&&t-audio487Last>100){audio487Last=t;audio487SpatialUpdate(audio487);if(!audio487.a.paused){audio487.an.getByteFrequencyData(audio487.bins);audio487Beat=audio487Beat*.72+audio487.bins.slice(1,10).reduce((a,b)=>a+b,0)/2295*.28}}if(scene.id==='livestage'&&liveOn479&&t-lastSpace481>80){lastSpace481=t;spaceUpdate481();}if(play450){fire456Layer.clear();last=t;return}let dt=Math.min(.04,(t-last)/1000||0);last=t;let vx=joy.x,vy=joy.y;if(keys.has('a')||keys.has('arrowleft'))vx--;if(keys.has('d')||keys.has('arrowright'))vx++;if(keys.has('w')||keys.has('arrowup'))vy--;if(keys.has('s')||keys.has('arrowdown'))vy++;let m=Math.hypot(vx,vy);hotelTick463();const riding463=rideTick463();if(rest463&&m>.1&&!modalOpen&&menu.hidden&&!transition&&!editing)restOff463();else restTick463();walking=!pet411Train&&!riding463&&!rest463&&ready&&!modalOpen&&menu.hidden&&!transition&&!editing&&m>.1;if(walking){if(action==='sit'&&Date.now()>actionUntil)action='idle';vx/=Math.max(1,m);vy/=Math.max(1,m);dir=Math.abs(vx)>Math.abs(vy)?vx>0?1:3:vy>0?0:2;let boost=pet4177MovementBoost(pet411Room(),dashing(),ride);const speed=pet411Room()?pet411MoveSpeed(pet411Data().speed)*pet4176CarryFactor(pet411Carry):195;const step=inBattle436()?arena457Travel(vx,vy,dt,dashing()?dt:0):{x:vx*speed*dt*boost/roomScale484(),y:vy*speed*dt*boost/roomScale484()};let dx=step.x,dy=step.y;if(!collide(pos.x+dx,pos.y))pos.x+=dx;if(!collide(pos.x,pos.y+dy))pos.y+=dy}pet412Tick(t);pet411Tick(dt,t);pet412HudUpdate(t);pet424Update(t);practiceTick(dt);if(!rest463&&!parkRide463&&(action==='wave'||action==='sit'&&walking)&&Date.now()>actionUntil)action='idle';if(say&&Date.now()>sayUntil)say='';send();savePosition();let d=dims(),w=canvas.width,h=canvas.height,z=pixelRatio*Math.max(.85,Math.min(w/pixelRatio/(d.w===960?960:1050),h/pixelRatio/(d.w===960?570:650)))*(roomScale484()>1?1.12:1);const camAxis=(size,visible,at)=>size<=visible?(size-visible)/2:Math.max(0,Math.min(size-visible,at-visible/2));const screen485=live485Layout();if(pet411Room()){z=pixelRatio*Math.max(.85,Math.min(w/pixelRatio/850,h/pixelRatio/650));cam={z,x:camAxis(d.w,w/z,pos.x),y:camAxis(d.h,h/z,pos.y)};}else if(scene.id==='livestage'){cam=immersiveLive4100(w,h,pos,screen485);z=cam.z;}else cam={z,x:Math.round(camAxis(d.w,w/z,pos.x)*z)/z,y:Math.round(camAxis(d.h,h/z,pos.y)*z)/z};if(!parkRide463){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=scene.id==='livestage'?'#0f1322':isAqua479(scene.id)?'#101c28':'#b2cda1';ctx.fillRect(0,0,w,h);if(d.w===960&&scene.kind!=='garden'&&!inBattle436()&&scene.id!=='livestage'&&!isAqua479(scene.id)){const l=light467(duelNow());ctx.fillStyle=`rgba(17,30,72,${l.shade})`;ctx.fillRect(0,0,w,h);ctx.fillStyle=`rgba(255,140,66,${l.warm})`;ctx.fillRect(0,0,w,h)}ctx.setTransform(z,0,0,z,-cam.x*z,-cam.y*z);if(pet411Room()){pet411Draw(t);}else if(d.w>960){const k=scene.id+':'+world458Season(duelNow());if(!terrainCache||terrainKey!==k||terrainHouseSource!==houses||terrainClaimSource!==claims||terrainFixedSource!==fixedLayout){terrainCache=terrainCache||document.createElement('canvas');const tw=Math.round(d.w/4),th=Math.round(d.h/4);if(terrainCache.width!==tw)terrainCache.width=tw;if(terrainCache.height!==th)terrainCache.height=th;let old=ctx;try{ctx=terrainCache.getContext('2d');if(!ctx)throw Error('地図の描画を再準備しています');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,tw,th);ctx.scale(.25,.25);outdoor()}finally{ctx=old}terrainRevision++;terrainKey=k;terrainHouseSource=houses;terrainClaimSource=claims;terrainFixedSource=fixedLayout}if(!safe456Paint('地形の高精細描画',()=>drawSharpTerrain(d,w,h,z))){if(terrainCache?.width&&terrainCache?.height)safe456Paint('地形の軽量描画',()=>ctx.drawImage(terrainCache,0,0,d.w,d.h));}if(scene.id==='town'){safe456Paint('採集の表示',()=>gatherDraw(t));safe456Paint('イベントの表示',()=>eventDraw440(t));safe456Paint('天候・路面の演出',()=>world458Pavement(ctx,t,gfx451View(),gfx451Profile,worldWeather(),light467(duelNow()),world458Season(duelNow()),gfx451Still()));safe456Paint('街の装飾',()=>townMotion440(t));safe456Paint('水辺の反射',()=>world458Water(ctx,gfx451Still()?8000:t,gfx451Profile.detail,gfx451View(),light467(duelNow()),worldWeather()));safe456Paint('遊園地',()=>park462Motion(ctx,duelNow()))}}else indoor(t);if(scene.id==='town')w420Furniture(ctx,{id:'fountain',x:1940,y:1180,rot:0},t,false,2.4);}let actors=[];const drawNow476=duelNow(),predict476=!inBattle436();for(const [id,sample] of remote476){if(id===owner||blockedByMe[id])continue;const p=sample.p;if(drawNow476-p.at>22000||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const q=remoteDraw476(id,sample,t,dt,d,predict476);const rr=rideInfo463(p),rp=rr&&(scene.id==='town'?rr.type!=='haunted':scene.id==='hauntedhouse'&&rr.type==='haunted')?rr:null,ridePos=rp?rideAt463(rp):null;actors.push({p:{...p,x:ridePos?.x??q.x,y:ridePos?.y??q.y,action:p.action==='ridePark'&&!rp?'idle':p.action,walking:p.walking&&t-sample.arrival<600},id})}actors.push({id:owner,p:{...pos,dir,walking,action,name:profile.name,avatar:account?.avatar,say:cream415.userUntil>Date.now()&&cream415.userRoom===scene.kind+':'+scene.id&&cream415.target&&cream415Available()?cream415.userSay:say,vehicle:ride,vehicleColor:rideColor,shield:shieldUntil}});if(scene.id==='livestage')audio487Reactions(actors);let guide415=null;safe456Paint('案内NPC',()=>{guide415=cream415Actor(dt);if(guide415){cream4170GreetNPC(guide415,drawNow476);actors.push(guide415)}});if(!parkRide463){let entries=actors.map(a=>({y:a.p.y+(['sit','sleep'].includes(a.p.action)?100:0),type:'actor',...a}));safe456Paint('街のNPC',()=>{for(const npc of npc460List())entries.push({y:npc.y,type:'npc460',npc})});if(d.w===960)for(const f of interiorObjects().filter(f=>W410shape(f.id)!=='rug'))entries.push({y:f.y,type:'furniture',f});entries.sort((a,b)=>a.y-b.y);if(inBattle436())arena445Effects(actors);for(const a of entries){const point=a.type==='npc460'?a.npc:a.type==='furniture'?a.f:a.p;if(!inBattle436()&&point&&(point.x<cam.x-220||point.x>cam.x+w/z+220||point.y<cam.y-220||point.y>cam.y+h/z+220))continue;if(a.type==='npc460'){const v=a.npc;if(v.special478){(v.omori490?omori490Draw:yachiyo478Draw)(ctx,v.x,v.y,t/1000+(audio487Schedule()?audio487Beat*.4:0),v.perform,1.10/roomScale484(),v.band4105);w4Rect(ctx,v.x-65,v.y-110,130,29,'#ece6fff2',6);w4Text(ctx,v.n[1],v.x,v.y-98,12,'#66538f');w4Text(ctx,v.status,v.x,v.y-86,10,'#625c91');if(Math.hypot(v.x-pos.x,v.y-pos.y)<65)w4Text(ctx,'会話',v.x,v.y-118,11,'#725ca6');continue}w4Person(ctx,v.x,v.y,npcAvatar461(v),v.dir,v.walking,t/1000,'idle',1.1);w4Rect(ctx,v.x-62,v.y-92,124,29,'#fff4dcee',6);w4Text(ctx,v.n[1]+' · '+W477NPCGENDER[v.n[0]],v.x,v.y-80,12,'#715a34');w4Text(ctx,v.n[2],v.x,v.y-68,10,'#8a6e47');if(cream415.npcGreeting?.i===v.i&&cream415.npcGreeting.until>Date.now())cream4156Bubble(ctx,'こんにちは！',v.x,v.y-98,11,120,{left:cam.x+4,right:cam.x+w/z-4,top:cam.y+4});if(Math.hypot(v.x-pos.x,v.y-pos.y)<110)w4Text(ctx,'会話',v.x,v.y-100,12,'#735421');continue}if(a.type==='furniture'){drawFurniture(a.f,t);continue}let p=a.p;const custom=character473(p.avatar,a.id);if(p.vehicle&&d.w>960)w430Vehicle(ctx,p.x,p.y-(p.walking&&!gfx451Still()?Math.abs(Math.sin(t/120))*1.25:0),p.vehicle,p.vehicleColor||'#529bd0',p.dir,p.walking&&!gfx451Still(),t);if(roomScale484()>1){ctx.save();ctx.translate(p.x,p.y);ctx.scale(.8,.8);ctx.translate(-p.x,-p.y);try{draw456Actor(p,a.id,t)}finally{ctx.restore()}}else draw456Actor(p,a.id,t);if(pet411Room()){const egg=a.id===owner?(pet411Collecting?null:pet411Carry):pet411RemoteEgg(a.id);if(egg)pet411CarryArt(ctx,egg,p.x,p.y,t,a.id===owner);else if(a.id===owner)pet424Art(ctx,p.x,p.y,t)}if(scene.id==='livestage')audio487Actor(ctx,p,a.id,t);arena457Shield(p.x,p.y,p.shield,duelNow());const labelY=p.y-(a.id===CREAM415_ID?(p.action==='sleep'?60:p.action==='ridePark'?47:p.action==='sit'?72:81):p.action==='ridePark'?43:p.action==='sleep'?51:custom?91:84)/roomScale484();w4Rect(ctx,p.x-52,labelY,104,17,'#ffffffec',5);w4Text(ctx,String(p.name||'').slice(0,14),p.x,labelY+12,11,a.id===owner?'#236b9e':'#38515b');if(p.avatar?.mode==='adminShu'&&a.id===W473ADMIN){w4Ellipse(ctx,p.x-48,labelY+8,7,7,'#eacb80');w4Text(ctx,'♛',p.x-48,labelY+12,12,'#5e4628');}if(a.id===owner&&account?.quest460?.title&&account.quest460.title!=='none'){const title=W460ACH.find(q=>q[0]===account.quest460.title)?.[4];if(title)w4Text(ctx,title,p.x,labelY-5,12,'#895b22')}duelActor(a);if(p.say)cream4156Bubble(ctx,p.say,p.x,labelY-6,11,164,{left:cam.x+4,right:cam.x+w/z-4,top:cam.y+4});}if(scene.id==='practice'){if(training440.difficulty===6){
  const n=duelNow(),face=practiceBot<=0?'worry':bot.wind?'think':training440.botShield>n?'normal':'normal';
  if(bot.dashUntil>n&&bot.walking){w4Ellipse(ctx,bot.x,bot.y,29,9,'#c6b5ff60')}
  cream415Token(ctx,bot.x,bot.y,!!bot.walking,t/1000,'idle',1.18,bot.dir||0,face);
@@ -6315,7 +6689,7 @@ function home423Panel(){
 }
 
 // Ver.4.24.0 — portal navigation and latest update card.
-function home425Release(){return {version:'4.46.0',title:'ARENA UPDATE',summary:'遊園地の表示を修正。しゅうくりーむとボス戦を強化',detail:'遊園地で乗り物が消える不具合を修正しました。超高難易度のしゅうくりーむが相手の動きを読んで攻撃します。ボス戦は通常戦と同じドラッグ照準・ダッシュ・シールド・ダメージ表示に対応。3体のボスがそれぞれ異なる動きで戦い、攻撃範囲を事前に予告します。'};}
+function home425Release(){return {version:'4.49.0',title:'RAID EVOLUTION & SMOOTH PLAY',summary:'ボス全9形態の外見・進化演出とオンライン操作を刷新',detail:'SHU BOSS RAIDの3体それぞれに異なる3形態の外見、結晶・翼・装甲・雷輪の変化、進化演出、形態名を追加。オンライン対戦・AI練習の移動スティックを左下に統一し、画面の独立した操作スペースと滑らかな移動・カメラ補間を導入しました。ボスの強さ・対戦判定・既存のデータ形式は変えていません。Firebaseのルール変更は不要です。'};}
 
 function home425NewsCard(){
  const release=home425Release(),card=btn('',()=>home425Navigate('ニュース')),copy=el('div',''),arrow=el('span','›');
@@ -7947,6 +8321,12 @@ const SHU449_KNOW=Object.freeze([
  ['JSON',/json|ジェイソン/i,'JSONは値や配列、オブジェクトを文字列で表現するデータ形式だよ。','例えば {"score":100} は score という名前に100を対応させたJSONだよ。','データの保存や送受信に使いやすい共通形式なんだ。'],
  ['フレームレート',/fps|フレームレート/i,'フレームレートは1秒間に表示する画像の枚数だよ。60fpsなら目安は1秒に60枚。','30fpsと60fpsなら、同じ条件で60fpsの方が動きが滑らかに見えやすいよ。','処理が重いと更新が間に合わず、動きがカクつくことがあるよ。'],
  ['ピクセル',/ピクセル|画素/,'ピクセルはデジタル画像を構成する小さな点だよ。','幅1000・高さ500ピクセルの画像は50万個の画素を持つよ。','画像の解像度や画面での大きさを考えるときに使うよ。'],
+ ['相関係数',/相関係数|そうかんけいすう/,'相関係数は2つの量の直線的な関係を−1から1で表す数だよ。1に近いほど正の相関、−1に近いほど負の相関が強いよ。','気温が高い日に冷たい飲み物の売上が増えるなら、正の相関があるかもしれないね。相関だけでは因果関係までは分からないよ。','データ同士の関係を調べるときに使うよ。'],
+ ['標準偏差',/標準偏差|ひょうじゅんへんさ/,'標準偏差はデータが平均の周りにどれほど散らばっているかを表す数だよ。分散の平方根で求めるよ。','同じ平均点でも、点数がばらばらなクラスは標準偏差が大きくなることがあるよ。','データのばらつきを元の単位で比べられるよ。'],
+ ['比喩',/比喩|ひゆ/,'比喩は別のものにたとえて説明する表現だよ。','「雪のように白い」は白さを雪にたとえた表現だよ。','イメージや特徴を伝えやすくできるよ。'],
+ ['屈折',/屈折|くっせつ/,'屈折は光が異なる物質の境界を通るときに進む方向が変わる現象だよ。','水に入れたストローが曲がって見えることがあるね。','レンズや眼鏡の仕組みを理解するのに役立つよ。'],
+ ['ブラウザー',/ブラウザー|ブラウザ/,'ブラウザーはウェブページを表示して操作するためのアプリだよ。','HTMLやCSSを読み取って文字や画像を画面に表示するよ。','ウェブサイトを利用するために使うよ。'],
+ ['キャッシュ',/キャッシュ/,'キャッシュは何度も使うデータを一時保存し、次にアクセスするときの処理を短くする仕組みだよ。','同じ画像を何度も読み込む代わりに一時保存した画像を使うことがあるよ。','表示を速くしたり通信量を減らしたりするために使うよ。'],
  ['タイムゾーン',/タイムゾーン|時差/,'タイムゾーンは地域ごとの標準時の区分だよ。日本標準時はUTCより9時間進んでいるよ。','UTCの午後3時は日本では翌日の午前0時だよ。','地域によっては夏時間があるので、日付も含めて変換するのが確実だよ。']
 ]);
 const SHU449_QUIZ=Object.freeze([
@@ -7971,7 +8351,19 @@ const SHU449_QUIZ=Object.freeze([
  ['プログラミング','Webページの構造を担当するものは？',['CSS','HTML','JPEG'],1,'HTMLが構造を記述する言語だよ。'],
  ['プログラミング','デザインの色や余白を指定するものは？',['CSS','PNG','JSON'],0,'CSSは見た目を指定する言語だよ。'],
  ['プログラミング','JavaScriptの配列の最初の添字は？',['1','−1','0'],2,'JavaScriptでは通常0から数えるよ。'],
- ['プログラミング','JSONで複数の要素を並べる配列の括弧は？',['( )','[ ]','{ }'],1,'JSONの配列は角括弧で囲むよ。']
+ ['プログラミング','JSONで複数の要素を並べる配列の括弧は？',['( )','[ ]','{ }'],1,'JSONの配列は角括弧で囲むよ。'],
+ ['数学','2x+4=18 の x は？',['7','9','11'],0,'両辺から4を引き、2で割ると7だよ。','まず両辺から4を引こう。'],
+ ['数学','5、8、11、14の次の数は？',['15','16','17'],2,'3ずつ増えているから17だよ。','隣り合う数字の差を見てね。'],
+ ['英語','write の過去形は？',['written','wrote','writed'],1,'write・wrote・written だよ。'],
+ ['英語','「彼女は昨日ここにいた」は？',['She was here yesterday.','She is here tomorrow.','She were here yesterday.'],0,'過去のbe動詞はsheに対してwasを使うよ。'],
+ ['理科','電流の単位は？',['V','Ω','A'],2,'電流はアンペア（A）で表すよ。'],
+ ['理科','音が伝わるために必要なものは？',['光だけ','物質','磁石'],1,'音は空気や水などの物質の振動として伝わるよ。'],
+ ['雑学','時計の短針が1周するのは？',['12時間','24時間','60分'],0,'一般的なアナログ時計の短針は12時間で1周するよ。'],
+ ['プログラミング','JavaScriptで条件分岐に使う代表的なキーワードは？',['return','if','let'],1,'ifは条件に応じて実行する処理を切り替えるよ。'],
+ ['なぞなぞ','「いす」が隠れている冷たいおやつは？',['プリン','アイス','ゼリー'],1,'アイスの後ろの2文字が「イス」だね。','冬でも冷凍庫に入れておくおやつだよ。'],
+ ['なぞなぞ','朝は長く、昼は短く、夕方にまた長くなるものは？',['影','時計','靴'],0,'太陽の高さで地面にできる影の長さが変わるよ。','太陽の高さと関係があるよ。'],
+ ['なぞなぞ','水の中にあるのに濡れない、池に映るものは？',['石','魚','空の映り込み'],2,'映り込みは光によって見えているから濡れないよ。','水面が鏡のようになっているよ。'],
+ ['なぞなぞ','ページがたくさんあるのに、本棚に入らないものは？',['ウェブサイト','ノート','辞書'],0,'ウェブサイトのページは画面の中にあるね。','スマホやパソコンで見るものだよ。']
 ]);
 function shu449Norm(raw){
  return shu431Norm(raw).replace(/^(?:しゅうくりーむ(?:ちゃん)?|ねえねえ|ねぇねぇ|ねえ|ねぇ)(?!と|の|に|が|は)(?=.{2,})/,'').replace(/^(?:えっとね|あのね)/,'')
@@ -8021,24 +8413,25 @@ function shu449KnownAnchor(list,link){
 }
 function shu449QuizText(q){return 'クイズ（'+q[0]+'）\n'+q[1]+'\n① '+q[2][0]+'　② '+q[2][1]+'　③ '+q[2][2]+'\n番号か答えを送ってね。';}
 function shu449QuizResult(q,i){return (i===q[3]?'正解！':'惜しい。正解は「'+q[2][q[3]]+'」だよ。')+' '+q[4]+' 次の問題も出せるよ。';}
+function shu458QuizHint(q){const options=[q[3],(q[3]+1)%3].sort((a,b)=>a-b).map(i=>'「'+q[2][i]+'」');return 'ヒント：'+(q[5]||options.join('と')+'のどちらかだよ。')+'\nもう一度答えてみてね。';}
 function shu449QuizReveal(q){return '正解は「'+q[2][q[3]]+'」だよ。 '+q[4];}
 function shu449QuizAnchor(list,link){
  if(link?.replySide==='u')return null;
  for(const q of list){
   if(!shu449RowSafe(q))return null;
   // No interpreting arbitrary prior text as an answer key. Match only this engine's generated prompts/results.
-  const quiz=SHU449_QUIZ.find(k=>q.a===shu449QuizText(k)||q.a===shu449QuizReveal(k)||[0,1,2].some(i=>q.a===shu449QuizResult(k,i)));
-  if(quiz)return {quiz,asking:q.a===shu449QuizText(quiz)};
+  const quiz=SHU449_QUIZ.find(k=>q.a===shu449QuizText(k)||q.a===shu458QuizHint(k)||q.a===shu449QuizReveal(k)||[0,1,2].some(i=>q.a===shu449QuizResult(k,i)));
+  if(quiz)return {quiz,asking:q.a===shu449QuizText(quiz)||q.a===shu458QuizHint(quiz)};
   if(link||!shu431Ack(shu449Norm(q.u)))return null;
  }
  return null;
 }
 function shu449Quiz(raw,n,list,link,history){
  const focus=shu449QuizAnchor(list,link);
- const start=/^(?:(?:数学|算数|英語|理科|科学|雑学|プログラミング)(?:の|で))?(?:クイズ|問題)(?:を)?(?:出して|作って|やりたい|しよう|しよ|して|お願い|ください|ちょうだい)$/.test(n);
+ const start=/^(?:(?:数学|算数|英語|理科|科学|雑学|プログラミング)(?:の|で))?(?:クイズ|問題|なぞなぞ)(?:を)?(?:出して|作って|やりたい|しよう|しよ|しよー|やろ|やろう|して|お願い|ください|ちょうだい)?$/.test(n);
  const next=/^(?:次(?:の問題|のクイズ|いって|行って)?|もう(?:一問|1問)|別の問題|もう一個)(?:を|出して|お願い|ちょうだい|ください)?$/.test(n);
  if(start||next&&focus){
-  const category=n.match(/^(数学|算数|英語|理科|科学|雑学|プログラミング)/)?.[1];
+  const category=n.match(/^(数学|算数|英語|理科|科学|雑学|プログラミング|なぞなぞ)/)?.[1];
   const cat=category==='算数'?'数学':category==='科学'?'理科':category||focus?.quiz[0];
   const bank=cat?SHU449_QUIZ.filter(q=>q[0]===cat):SHU449_QUIZ;
   const recent=history.slice(-24).map(q=>q.a);
@@ -8046,6 +8439,7 @@ function shu449Quiz(raw,n,list,link,history){
   return shu449Result(shu449QuizText(quiz),'think');
  }
  if(!focus?.asking)return null;
+ if(/^(?:ヒント|ひんと)(?:を|ちょうだい|ください|教えて|出して|ほしい)*$/.test(n))return shu449Result(shu458QuizHint(focus.quiz),'think');
  if(/^(?:答え|正解)(?:は|を)?(?:教えて|なに|何|見せて)?$/.test(n))return shu449Result(shu449QuizReveal(focus.quiz),'think');
  const answer=n.replace(/^(?:答えは|答え|正解は|正解|たぶん|多分)/,'').replace(/(?:番目|番|だと思う|かな|です|だよ|だね|でしょ|か)$/,'');
  let i=/^[123]$/.test(answer)?Number(answer)-1:/^[abc]$/i.test(answer)?answer.toLowerCase().charCodeAt(0)-97:focus.quiz[2].findIndex(x=>shu449Norm(x)===answer);
@@ -8154,6 +8548,94 @@ function shu449Task(raw,n,list,link){
   const x=SHU449_TASKS.find(y=>y[1].test(shu449Norm(q.u))||[y[2],y[3]].includes(q.a));
   if(x)return shu449Result(x[3],'think');
   if(link||!shu431Ack(shu449Norm(q.u)))return null;
+ }
+ return null;
+}
+
+// Ver.4.47.0: local, bounded language expansion using only public help and valid conversation rows.
+const SHU458_GUIDES=Object.freeze([
+ ['park',/遊園地|観覧車|メリーゴーラウンド|バイキング|空中ブランコ|アトラクション/,'SHU WORLDの街に遊園地があるよ。ミニマップで場所を確認して、乗り物の近くで表示される乗車ボタンを押してね。','観覧車、メリーゴーラウンド、バイキング、空中ブランコなどを楽しめるよ。乗車中は降車ボタンで戻れるよ。'],
+ ['worldmap',/ミニマップ|マップの見方|地図/,'SHU WORLDの右上のミニマップで自分の位置を確認できるよ。街のメニューからマップも開けるよ。','目的地を探して、地図の位置と今いる場所を見比べよう。'],
+ ['worldchat',/簡易チャット|ワールドチャット|worldチャット/i,'SHU WORLDの上にある「チャット」を押すと、街にいながらメッセージを入力できるよ。','チャット欄を閉じれば移動操作に戻れるよ。'],
+ ['quality',/画質|描画設定|軽量モード|(?:画面|動き|ゲーム|shuworld).*(?:重い|カクカク)/i,'SHU WORLDのメニューで画質を調整できるよ。動きが重いなら軽量や標準を試してね。','軽量は画面の描画負荷を下げる設定だよ。ゲーム内の進行やセーブデータは変更しないよ。'],
+ ['raid',/ボスレイド|bossraid|レイドバトル/i,'SHU WORLDのSHU ARENA受付からボスレイドを選べるよ。通常の対戦と同じ感覚で攻撃・ダッシュ・シールドを使って戦おう。','ボスの攻撃予告を見て範囲を避け、攻撃後の隙に反撃しよう。'],
+ ['seasons',/季節|春夏秋冬|雪景色|紅葉/,'SHU WORLDの街は日本時間の月に合わせて春・夏・秋・冬の景色が変わるよ。','春は花、夏は緑、秋は紅葉、冬は淡い雪景色になるよ。天候の判定は今まで通りだよ。'],
+ ['training',/ai練習|cpu練習|練習対戦/i,'オンライン対戦の各ゲームにはAI練習があるよ。SHU WORLDのSHU ARENAでも受付からAI練習を選べるよ。','SHU ARENAでは難易度を選べるよ。超高難易度のしゅうくりーむ戦もあるよ。']
+]);
+function shu458Norm(t){
+ return shu449Norm(t).replace(/ペトパ|ペッパ|ぺとぱ/g,'ペットパーク').replace(/しゅうわーるど|シューワールド/g,'shuworld').replace(/シュウアリーナ|しゅうありーな/g,'shuarena').replace(/ぐるちゃ|グルチャ/g,'グループチャット').replace(/みにまっぷ/g,'ミニマップ').replace(/れいど/g,'レイド').replace(/わかんね|わかんない/g,'分からない').replace(/むずすぎ/g,'難しすぎ').replace(/どーやって/g,'どうやって').replace(/なぞなぞやろ|なぞなぞしよ$/g,'なぞなぞ出して');
+}
+function shu458Guide(n,list=[],link=null){
+ const found=SHU458_GUIDES.filter(g=>g[1].test(n));
+ const ask=/どう|どこ|何|なに|使い方|遊び方|やり方|教えて|説明|行きたい|乗りたい|開きたい|攻略|コツ|詳しく|もっと|知りたい|ある|重い|カクカク/.test(n);
+ if(!ask||found.length>1||/今日|昨日|明日|今開催|最新|何人|何時|いつまで|料金|価格|バグ|不具合|入れない|できない|乗れない|ないのに/.test(n))return null;
+ let guide=found[0],follow=false;
+ if(!guide&&shu449Follow(n)){
+  for(const row of list){if(!shu449RowSafe(row))break;const g=SHU458_GUIDES.filter(k=>k[1].test(shu458Norm(row.u))&&(row.a===k[2]||row.a===k[3]));if(g.length===1){guide=g[0];follow=true;break}if(link||!shu431Ack(shu449Norm(row.u)))break}
+ }
+ if(!guide)return null;
+ const detail=follow||/コツ|攻略|もっと|詳し/.test(n);
+ return shu449Result(guide[detail?3:2],detail?'think':'smile',guide[0]==='park'?'assist:park':['worldmap','worldchat','quality','seasons'].includes(guide[0])?'assist:world':guide[0]==='raid'?'assist:arena':'chat:contextplus');
+}
+function shu458Daily(n,rows=[],link=null){
+ if(/^(?:まじか|マジか|まじで|マジで|ほんまか|えぐ|えぐい)$/.test(n))return shu449Result('びっくりするね。','surprise');
+ if(/^(?:おけ|おk|おっけ|りょ|りょかい|了解|おっけー)$/.test(n))return shu449Result('うん、了解！','smile');
+ if(/^(?:草|w{1,8}|笑笑|わろた)$/.test(n))return shu449Result('面白かったね！','smile');
+ if(/^(?:今日|きょう)?(?:の)?(?:授業|学校|部活|練習|課題)(?:が)?(?:終わった|おわった|終わったよ|終わったー|おわったよ|終わったね)$/.test(n))return shu449Result('おつかれさま！ 今日はどんなことをしたの？','smile');
+ if(/^(?:あとちょっと|もう少し|もうちょい)(?:で)?(?:終わる|おわる|できる|解ける)(?:よ|ね|んだ)?$/.test(n))return shu449Result('あと少しなんだね。焦らず進めていこう。','smile');
+ if(/^(?:難しすぎ|むずい|むずかった|難しかった|わけわかめ)(?:だよ|よ|な|ね|わ|んだ)?$/.test(n)){
+  const row=rows[0];if(!shu449RowSafe(row)||link?.replySide==='u')return null;
+  if(/数学|問題|勉強|課題/.test(row.u))return shu449Result('難しいところに引っかかったんだね。どの式や問題で止まったか、一つずつ整理しよう。','think');
+  if(/ゲーム|arena|アリーナ|ボス|対戦/i.test(row.u))return shu449Result('難しい場面だったんだね。攻撃の避け方と立ち回り、どちらで苦戦した？','think');
+ }
+ return null;
+}
+function shu458Understand(raw,rows,extra,link,base,normal){
+ if(!shu427Safe(raw)||shu4163FaceRequest(raw)||shu449AccessBoundary(raw)||/検索|調べて|歌詞|全文|最新|恋人|付き合|抱き|結婚|性的|体重|体型|ダイエット|カロリー|賭|ギャンブル|酒|薬物|制限|フィルタ|ブロック|個人情報/.test(raw))return null;
+ const frame=shu422Frame(shu422Normalize(raw));if(frame.forget||frame.intent==='recall'||frame.switchTopic||frame.returnTopic)return null;
+ const n=shu458Norm(raw),list=shu449Rows(rows,extra,link);
+ if(!n||n.length>300||link&&(!list.length||!shu449RowSafe(list[0])))return null;
+ let item458=null;
+ const ordinal=n.match(/^(?:さっきの|その)?([1-6一二三四五六])(?:つ目|番目|番)(?:の|を|について)?(?:もう少し)?(?:もっと|詳しく|具体的に|簡単に|教えて|説明して|説明|なに|何|って|は|お願い)*$/);
+ if(ordinal&&(!link||link.replySide!=='u')){
+  const q=list[0],index='一二三四五六'.includes(ordinal[1])?'一二三四五六'.indexOf(ordinal[1]):Number(ordinal[1])-1;
+  if(shu449RowSafe(q)&&/^1）/.test(q.a)&&q.a.includes('\n\n'+Math.max(2,index+1)+'）')){
+   const part=shu422Split(q.u)[index],def=part&&shu449Definition(part),gd=part&&shu458Guide(shu458Norm(part));
+   if(def)item458=shu449Result(def[2]+' '+def[3],'think');
+   else if(gd){const g=SHU458_GUIDES.find(x=>x[2]===gd.text||x[3]===gd.text);if(g)item458=shu449Result(g[3],'think',gd.topic)}
+  }
+ }
+ const confirmedGuide=item458||shu458Guide(n,list,link),search=shu4147Direct(raw);
+ if(search?.explicit)return null;
+ const gate=r=>r?.topic==='chat:search'&&confirmedGuide?{...r,topic:'unknown'}:r;
+ if(!shu422Allowed(raw,gate(base),gate(normal)))return null;
+ // Multiple independent questions; only return when every clause has verified local content.
+ const parts=shu422Split(raw);
+ if(parts.length>=2&&parts.length<=6&&!link&&!/https?:|www\./i.test(raw)){
+  const replies=parts.map(p=>{
+   if(!shu427Safe(p)||shu449AccessBoundary(p))return null;
+   const k=shu449Definition(p),pn=shu458Norm(p);
+   const local=k?shu449Result(k[2],'think'):shu458Guide(pn)||shu449GameGuide(pn,[],null)||shu449Math(p)||shu458Daily(pn)||shu449Daily(p,pn,[],null);
+   if(local)return local;
+   const plan=shu427Plan(pn,[],null),key=plan.length===1?plan[0].key:null;
+   if(key&&!SHU427_LIVE[key]&&Object.hasOwn(SHU427_GUIDES,key))return shu427Answer(key,pn,{});
+   return null;
+  });
+  if(replies.every(Boolean)&&replies.every(r=>!r.private)){
+   const answer=replies.map((r,i)=>(i+1)+'）'+r.text).join('\n\n');
+   const routes=[...new Set(replies.filter(r=>r.topic.startsWith('assist:')).map(r=>r.topic.slice(7)))].slice(0,3);
+   if(answer.length<=1350)return shu449Result(answer,replies.some(r=>r.face==='think')?'think':'smile',routes.length?'assist:'+routes.join('+'):'chat:contextplus');
+  }
+ }
+ if(parts.length>1)return null;
+ const guide=confirmedGuide;if(guide)return guide;
+ const daily=shu458Daily(n,list,link);if(daily)return daily;
+ // Only normalize known harmless variants and ask the established local engine to interpret them.
+ if(n!==shu449Norm(raw)){
+  if(!shu427Safe(n))return null;
+  const plan=shu427Plan(n,rows,link);
+  if(plan.length===1&&plan[0].key&&!SHU427_LIVE[plan[0].key])return shu427Assistant(n,rows,extra,link,base,normal,{})||shu449Understand(n,rows,extra,link,base,normal);
+  return shu449Understand(n,rows,extra,link,base,normal);
  }
  return null;
 }
