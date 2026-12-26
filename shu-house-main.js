@@ -544,7 +544,7 @@ async function crossSendMessage(base,text,u,image=null){
  try{await cw(base+'/messages/'+id,{text,at:serverTimestamp(),edited:false,...(image?{image}:{})})}catch(e){throw Error('本文の登録失敗（messages）：'+e.message+'。送信間隔を空けて再試行してください');}
 }
 
-function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.48.0','RAID OVERDRIVE'],['4.47.0','WORLD & AI ENHANCEMENT'],['4.46.0','ARENA UPDATE'],['4.45.1','FIREWORKS STABILITY FIX'],['4.45.0','ARENA RAID INTEGRATION'],['4.44.0','FESTIVAL LIGHTS'],['4.43.0','SHU BOSS RAID'],['4.42.0','FIREWORKS & LIVE CROWD'],['4.41.0','WORLD VISUAL RENEWAL'],['4.40.1','ARENA TOUCH FIX'],['4.40.0','CREAM AI 2.0'],['4.39.0','CREAM CHALLENGE'],['4.38.1','VISIBILITY & CHAT FIX'],['4.38.0','SURVIVAL & HIDE PLUS'],['4.36.1','PRESENCE & CONTEXT UPDATE'],['4.36.0','ONLINE ARENA EVOLUTION'],['4.35.0','ONLINE BATTLE RENEWAL'],['4.34.1','ONLINE GAME RULES'],['4.34.0','AI PRACTICE & ONLINE CREAM'],['4.33.4','LIVE VIDEO & VENUE'],['4.33.3','ONLINE MEMBERS & ALL MENTION'],['4.33.2','MOFU FRONTIER & CREAM CONTEXT'],['4.33.1','GROUP & BROADCAST ACCESS'],['4.33.0','LIVE EVENT EXPANSION'],['4.32.2','GAME CONNECT WINDOW FIX'],['4.32.1','GAME CONNECT FIX'],['4.32.0','GAME CONNECT & CREAM PLUS'],['4.31.0','CREAM NATURAL TALK'],['4.30.0','CREAM CONVERSATION PLUS'],['4.29.0','SHU GAME CONNECT'],['4.28.0','GAME CENTER 2.0'],['4.27.0','CREAM ASSISTANT'],['4.26.2','LIVE STATUS'],['4.26.1','ADMIN BROADCAST'],['4.26.0','LIVE BINGO'],['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','PET PARK · GUARDIAN DASH'],['4.17.6','GRAND PET PARK & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','PET PARK REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND PET PARK'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
+function newsPanel(){const s=panel('📰 ニュース');const latest=el('article','');latest.className='newsitem latestnews';const release=home425Release();latest.append(el('small','LATEST UPDATE · Ver.'+release.version),el('h3',release.title),el('p',release.detail));s.append(latest);const history=el('details','');history.append(el('summary','過去のアップデート'));for(const [v,t] of [['4.50.0','BOSS MASTERY'],['4.48.0','RAID OVERDRIVE'],['4.47.0','WORLD & AI ENHANCEMENT'],['4.46.0','ARENA UPDATE'],['4.45.1','FIREWORKS STABILITY FIX'],['4.45.0','ARENA RAID INTEGRATION'],['4.44.0','FESTIVAL LIGHTS'],['4.43.0','SHU BOSS RAID'],['4.42.0','FIREWORKS & LIVE CROWD'],['4.41.0','WORLD VISUAL RENEWAL'],['4.40.1','ARENA TOUCH FIX'],['4.40.0','CREAM AI 2.0'],['4.39.0','CREAM CHALLENGE'],['4.38.1','VISIBILITY & CHAT FIX'],['4.38.0','SURVIVAL & HIDE PLUS'],['4.36.1','PRESENCE & CONTEXT UPDATE'],['4.36.0','ONLINE ARENA EVOLUTION'],['4.35.0','ONLINE BATTLE RENEWAL'],['4.34.1','ONLINE GAME RULES'],['4.34.0','AI PRACTICE & ONLINE CREAM'],['4.33.4','LIVE VIDEO & VENUE'],['4.33.3','ONLINE MEMBERS & ALL MENTION'],['4.33.2','MOFU FRONTIER & CREAM CONTEXT'],['4.33.1','GROUP & BROADCAST ACCESS'],['4.33.0','LIVE EVENT EXPANSION'],['4.32.2','GAME CONNECT WINDOW FIX'],['4.32.1','GAME CONNECT FIX'],['4.32.0','GAME CONNECT & CREAM PLUS'],['4.31.0','CREAM NATURAL TALK'],['4.30.0','CREAM CONVERSATION PLUS'],['4.29.0','SHU GAME CONNECT'],['4.28.0','GAME CENTER 2.0'],['4.27.0','CREAM ASSISTANT'],['4.26.2','LIVE STATUS'],['4.26.1','ADMIN BROADCAST'],['4.26.0','LIVE BINGO'],['4.25.0','GIVEAWAY PLUS'],['4.24.0','PORTAL NAVIGATION'],['4.23.1','TOUCH & NAVIGATION FIX'],['4.23.0','HOME & CHAT CLARITY'],['4.22.1','GROUP SETTINGS POLISH'],['4.22.0','DIALOGUE EVOLUTION'],['4.21.0','TALK INTELLIGENCE PLUS'],['4.20.0','UNIFIED TALK'],['4.19.0','GROUP CONNECT'],['4.18.0','DIALOGUE INTELLIGENCE'],['4.17.9','CONTEXT INTELLIGENCE'],['4.17.8','GUARDIAN RAGE & NATURAL TALK'],['4.17.7','STEAL EGG LAND · GUARDIAN DASH'],['4.17.6','GRAND STEAL EGG LAND & DAILY RHYTHM'],['4.17.5','REPLY & GUARDIAN RETURN'],['4.17.4','ASSET OPTIMIZATION & AI RECONNECT'],['4.17.3','しゅうくりーむ · CONTEXT FOLLOW-UP'],['4.17.2','しゅうくりーむ · CONTEXT TALK'],['4.17.1','しゅうくりーむ · STICKER PACK'],['4.17.0','しゅうくりーむ · WORLD LIFE'],['4.16.8','しゅうくりーむ · HOME DIRECTORY'],['4.16.7','しゅうくりーむ · HOME & PROFILE'],['4.16.6','しゅうくりーむ · PROFILE'],['4.16.4','しゅうくりーむ · CONTEXT & CUSTOM REPLIES'],['4.16.3','しゅうくりーむ · KNOWLEDGE & EXPRESSIONS'],['4.16.2','しゅうくりーむ · NATURAL WORLD TALK'],['4.16.0','しゅうくりーむ · ADAPTIVE AI'],['4.15.9','しゅうくりーむ · LOCAL GENERATIVE CHAT'],['4.15.8','しゅうくりーむ · CONVERSATION EXPANSION'],['4.15.7','しゅうくりーむ · WORLD POLISH'],['4.15.6','しゅうくりーむ · WORLD CONTEXT'],['4.15.5','しゅうくりーむ · SOFT DETAIL'],['4.15.4','しゅうくりーむ · CHARACTER POLISH'],['4.15.3','しゅうくりーむ · CHARACTER DETAIL'],['4.15.2','しゅうくりーむ · HOTEL LIFE'],['4.15.1','しゅうくりーむ · WORLD LIFE'],['4.15.0','しゅうくりーむ · WORLD GUIDE BETA'],['4.14.14','しゅうくりーむ · PROFILE SYNC'],['4.14.13','しゅうくりーむ · PUBLIC INTRODUCTION'],['4.14.12','しゅうくりーむ · FAMILY STYLE'],['4.14.11','しゅうくりーむ · FAMILY PROFILE'],['4.14.10','しゅうくりーむ · NAME & RESPONSE'],['4.14.9','しゅうくりーむ · EXPRESSION & MEMORY'],['4.14.8','しゅうくりーむ · GENERATIVE TALK'],['4.14.7','しゅうくりーむ · RESEARCH INTELLIGENCE'],['4.14.6','しゅうくりーむ · QUESTION FIX'],['4.14.5','しゅうくりーむ · NATURAL EXPRESSION'],['4.14.4','しゅうくりーむ · DAILY REACTION'],['4.14.3','HD GRAPHICS'],['4.14.2','しゅうくりーむ · LOCAL MODEL BETA'],['4.14.1','しゅうくりーむ · CONNECTED INTELLIGENCE'],['4.14.0','しゅうくりーむ · EXPRESSION INTELLIGENCE'],['4.13.9','しゅうくりーむ · CONTEXT PLUS'],['4.13.8','しゅうくりーむ · CONTEXT TALK'],['4.13.7','しゅうくりーむ · NATURAL TALK'],['4.13.6','しゅうくりーむ · DAILY KNOWLEDGE'],['4.13.5','PORTRAIT VIEW'],['4.13.4','しゅうくりーむ · MEMORY RESET'],['4.13.3','しゅうくりーむ · LIVE PORTRAIT'],['4.13.2','しゅうくりーむ · CHAT SYNC'],['4.13.1','しゅうくりーむ · ORIGINAL ICON'],['4.13.0','しゅうくりーむ · EXPRESSION & MEMORY'],['4.12.9','SHU AI · CASUAL CHAT'],['4.12.8','SHU AI · CONVERSATION'],['4.12.7','SHU AI'],['4.12.6','LUNAR VISUAL POLISH'],['4.12.5','TSUKUYOMI CELESTIAL LIVE'],['4.12.4','QUICK INVENTORY'],['4.12.3','STEAL EGG LAND REFRESH'],['4.12.2','BOSS RETURN'],['4.12.1','CHASE & DROP'],['4.12.0','PET COMMUNITY'],['4.11.8','STEAL LOOP'],['4.11.7','AURA EGGS & GRAND STEAL EGG LAND'],['4.11.6','COMFORT STICK'],['4.11.5','ALTERNATE NEST SAFEZONE'],['4.11.4','GUARDIAN & FREE GARDEN'],['4.11.3','GIANT EGG HUNT'],['4.11.2','EGG COLLECTION'],['4.11.1','SHARED EGG RACE'],['4.11.0','EGG PARADISE'],['4.10.6','BAND & PRIVACY FIX'],['4.10.5','STARFALL SEA & BAND LIVE'],['4.10.4','LUNAR & COSMIC LIVE'],['4.10.3','DUAL THEME LIVE AUTO SPATIAL'],['4.10.2','WELTRAUM GRAND DOME'],['4.10.1','LUXE LIVE TUNING'],['4.10.0','IMMERSIVE VIEW'],['4.9.9','AUTO LIVE & DOME EXTENSION'],['4.9.8','LIVE DOME ENHANCED'],['4.9.7','LOCAL MEDIA COMPRESS'],['4.9.6','HYBRID LIVE SYSTEM'],['4.9.4','WELTRAUM ARTIST DETAIL'],['4.9.3','LIVE PERMISSION CHECK'],['4.9.2','WELTRAUM LIVE'],['4.9.1','LARGE MEDIA LIVE'],['4.9.0','DUAL ARTIST LIVE'],['4.8.9','LIVE CONTROL FIX'],['4.8.8','SHARED MEDIA LIVE'],['4.8.7','REAL TIME CONCERT'],['4.8.6','SYNCHRONIZED LIVE'],['4.8.5','LIVE SCREEN'],['4.8.4','MOONLIGHT RESORT'],['4.8.3','AURORA DOME & OCEAN TUNNEL'],['4.8.2','NEON DOME LIVE'],['4.8.1','SPATIAL LIVE'],['4.8.0','MOONLIGHT MUSIC LIVE'],['4.7.9','OCEAN & PLAY TIME — 水族館・プレイ時間'],['4.7.8','MOONLIGHT LIVE — 月見ヤチヨ・ライブステージ'],['4.7.7','NPC & BUTTON FIX — NPC・ボタン修正'],['4.7.6','SMOOTH WORLD — リアルタイム通信の高速化'],['4.7.5','RIDE & NPC — 乗車演出・NPC・髪型調整'],['4.7.4','SHU AVATAR REFINED — 管理者アバター改善'],['4.7.3','ADMIN AVATAR — 管理者専用アバター'],['4.7.2','FANTASY PARK EXPERIENCE — 迷路・ホラーハウス・同乗演出'],['4.7.1','PARK ANNEX — NPCと遊園地の別館'],['4.6.9','SHU FANTASY RESORT — 遊園地の拡張'],['4.6.8','PARK TALK & AVATAR TUNING — アバター・室内調整'],['4.6.7','REAL TIME SKY & COASTER — 時間連動の空・夜景・コースター'],['4.6.6','POSITION SAVE FIX — 現在地保存修正'],['4.6.5','GRAND RESORT — ホテル・遊園地の大型進化'],['4.6.4','GRAND PARK — 施設大型化・乗車ビュー'],['4.6.3','WORLD RESORT & REAL LIFE — 宿泊・家具アクション'],['4.6.2','LIVING FACILITIES & OUTDOOR PARK — 施設内装・屋外遊園地'],['4.6.1','NPC LIVING HOMES — NPC住宅・自律移動'],['4.6.0','LIVING TOWN & QUESTS — NPC・クエスト・実績'],['4.5.4','MULTI GIVEAWAY — 複数配布の同時開催'],['4.5.3','TOUCH & EVENT GUIDE — タッチ操作・受付・イベント説明'],['4.5.2','CLEAR TOWN & EVENT DESK — 施設移設・イベント管理整理'],['4.5.1','ADMIN CONTROL CENTER — 管理者画面・ワールド内管理'],['4.5.0','WORLD GAME FESTIVAL — 鬼ごっこ・かくれんぼ・同時操作'],['4.4.0','WORLD FESTIVAL — 共通イベント・街・採集・練習'],['4.3.7','BATTLE BALANCE — 90秒・攻撃力調整'],['4.3.6','ARENA CONTROL & NATURE — 採集・エイム・同時操作'],['4.3.5','TOWN RENEWAL — 施設・住宅・自然地区'],['4.3.4','WORLD MENU & TOWN TUNING — ワールドメニュー整理・街拡張'],['4.3.3','CONNECTION DIAGNOSTICS — 通信診断'],['4.3.2','SOCIAL SYNC FIX — 連携修正'],['4.3.1','CLEAR VIEW & SYNC FIX — 画質・通信改善'],['4.3.0','LIFE & ADVENTURE — 街拡張・採集・乗り物・ミニマップ'],['4.2.1','STABLE TOWN — 住宅位置固定・座標保存'],['4.2.0','ARENA & LIVING FURNITURE — 対戦・家具演出'],['4.1.0','LIVING WORLD — 博物館・住宅・天候・アバター'],['4.0.2','OPEN TOWN — 街中の住宅'],['4.0.1','FULL SCREEN & AVATAR — 全画面・アイコン型アバター'],['4.0.0','ANOTHER LIFE — SHU WORLD・街・住宅・家具・アバター'],['3.0.8','タイムラインのいいね・返信・管理者削除'],['3.0.7','自己紹介設定・アドミンキング購入スタンプ対応'],['3.0.6','自己紹介の非公開チェック方式'],['3.0.5','性別・年齢・身長・体重の任意公開'],['3.0.4','しゅうへの好感度の公開設定'],['3.0.3','しゅうへの好感度を追加'],['3.0.2','自己紹介カード16項目・公開設定'],['3.0.1','スタンプ欄の表示改善'],['3.0.0','オンライン対戦ゲーム5種類追加'],['2.4.5','スタンプボタン拡大'],['2.4.4','オンライン状況の初期設定変更'],['2.4.3','配布倍率・参加者管理'],['2.4.2','オンライン状況表示'],['2.4.1','連携・配布画面改善'],['2.4.0','ライブ配布追加'],['2.3.2','family nameからフレンド申請'],['2.3.1','連携名同期・ログアウト後の連携保持'],['2.3.0','紹介ホームページ追加'],['2.2.5','チャット送信・連携名同期の改善'],['1.9.3','メッセージ操作・リンク表示・下書き保持'],['1.9.2','デモ機能廃止'],['1.9.1','表示整理'],['1.9.0','LINE風チャット']]){const a=el('article','');a.className='newsitem';a.append(el('strong','Ver.'+v),el('p',t));history.append(a);}s.append(history);const list=el('div','');s.append(el('h3','管理者からのお知らせ'),list);watch('announcements',r=>{list.replaceChildren();const rows=Object.values(r||{}).sort((a,b)=>(b.time||0)-(a.time||0));if(!rows.length)list.append(el('p','現在お知らせはありません。'));for(const n of rows){const a=el('article','');a.className='newsitem';a.append(el('small',n.time?new Date(n.time).toLocaleString('ja-JP'):''),el('p',String(n.text||'')));list.append(a);}});}
 
 let crossFeedKey='',crossFeedOff=[],crossFeedPeers=[],crossFeedDraw=null;
 function stopCrossFeed(){crossFeedOff.forEach(f=>f());crossFeedPeers.forEach(f=>f());crossFeedOff=[];crossFeedPeers=[];crossFeedKey='';crossFeedDraw=null;}
@@ -663,7 +663,7 @@ function shu4179ModelRows(rows){return shu4175LiveRows(rows).map(q=>({...q,a:shu
 // 4.18.0: bounded, grounded dialogue improvements. No new remote paths or permissions.
 function shu4180Encode(rows){let list=rows.slice(-SHU413_MAX),encoded=JSON.stringify(list);while(encoded.length>390000&&list.length>1){list=list.slice(1);encoded=JSON.stringify(list);}return encoded;}
 function shu4180Safe(t){return typeof t==='string'&&shu4173Safe(t)&&!shu4148Blocked(t)&&!shu413Private(t)&&!SHU4163_RISK.test(t)&&!SHU4164_RISK.test(t);}
-function shu4180Normalize(raw){return String(raw||'').normalize('NFKC').trim().replace(/きょ[ー〜]?(?=は|も|、|\s|めっちゃ|テスト)/g,'今日').replace(/べんきょ[ーう]/g,'勉強').replace(/つかれた/g,'疲れた').replace(/ねむい/g,'眠い').replace(/おもろかった/g,'面白かった').replace(/なんやっけ|なんやったっけ/g,'何だっけ').replace(/何やっけ/g,'何だっけ').replace(/なんでやねん[？?]?$/,'なんで？').replace(/どゆこと/g,'どういうこと').replace(/たとえば/g,'例えば');}
+function shu4180Normalize(raw){return String(raw||'').normalize('NFKC').trim().replace(/(?:シューペットパーク|ペット[・･\s]?パーク|ぺっと[・･\s]?ぱーく|ペットパクー|SHU\s*PET\s*PARK|STEAL\s*EGG\s*LAND|スティール[・\s]?エッグ[・\s]?ランド|スチールエッグランド)/gi,'スティールエッグランド').replace(/きょ[ー〜]?(?=は|も|、|\s|めっちゃ|テスト)/g,'今日').replace(/べんきょ[ーう]/g,'勉強').replace(/つかれた/g,'疲れた').replace(/ねむい/g,'眠い').replace(/おもろかった/g,'面白かった').replace(/なんやっけ|なんやったっけ/g,'何だっけ').replace(/何やっけ/g,'何だっけ').replace(/なんでやねん[？?]?$/,'なんで？').replace(/どゆこと/g,'どういうこと').replace(/たとえば/g,'例えば');}
 function shu4180Parts(t){return t.split(/[？?！!。\n]+|[、,]\s*(?=(?:あと|それと|それから|ちなみに))|\s*(?:あと|それと|それから)(?=\s*(?:好きな|お気に入り|何|どんな|どの|今日|昨日|明日|ゲーム|曲|色|食べ物))|(?<=[たるい])(?:けど|けれど)(?=\s*(?:好きな|何|どんな|どう))/).map(s=>s.trim().replace(/^(?:あと|それと|それから|ちなみに)[、,\s]*/,'' )).filter(Boolean);}
 function shu4180RowSafe(q){return !!q&&!q.canceled&&!q.private&&!SHU4179_PROTECTED.has(q.topic)&&!SHU4164_PROTECTED.has(q.topic)&&shu4180Safe(q.u)&&(!q.a||shu4179SafeReply(q.a));}
 function shu4180Anchor(rows,link){if(link){const q=shu4175Target(rows,link);return shu4180RowSafe(q)?q:null;}for(const q of rows.slice(-8).reverse()){if(!shu4180RowSafe(q)||SHU4164_BREAK.test(shu4140Norm(q.u)))return null;if(/^(?:ね|ねえ|うん|はい|そう|なるほど|ありがとう|そっか|へえ|了解|わかった)[。！!？?]*$/.test(q.u.trim()))continue;return q;}return null;}
@@ -675,7 +675,7 @@ function shu4180FactMap(rows){
  return shu4179Facts(expanded);
 }
 const SHU4180_GUIDE=[
- ['ペットパーク',/ペットパーク|SHU\s*PET\s*PARK/i,'卵をボスエリアから安全地帯へ持ち帰り、自分の庭で孵化させる施設だよ。ランニングマシンでSPEEDを上げられるよ。'],
+ ['スティールエッグランド',/スティールエッグランド|SHU\s*PET\s*PARK|STEAL\s*EGG\s*LAND/i,'卵をボスエリアから安全地帯へ持ち帰り、自分の庭で孵化させる施設だよ。ランニングマシンでSPEEDを上げられるよ。'],
  ['水族館',/水族館|大水槽/,'水槽で魚を観察したり、6つの展示エリアを巡ったりできるよ。'],
  ['図書館',/図書館/,'本や自然図鑑、クイズを楽しめるよ。'],
  ['遊園地',/遊園地/,'観覧車やジェットコースターなどの乗り物を楽しめるよ。'],
@@ -738,7 +738,7 @@ const SHU4133_KNOWLEDGE=[
  ['music',/bpm.*(とは|意味)|テンポ.*(とは|意味)/i,'BPMは1分間あたりの拍数だよ。120BPMなら1拍は0.5秒。曲の速さを表す目安になるよ。','拍子は拍のまとまり方で、BPMとは違う概念だよ。'],
  ['network',/通信.*(ラグ|遅延).*(なぜ|原因)|ラグ.*(なぜ|原因|とは)|ping.*(意味|とは)/i,'オンラインゲームのラグには通信の往復時間、データの更新間隔、処理の重さなどが関係するよ。Pingは通信先への往復時間の目安だね。','通信遅延と画面のカクつきは別の原因でも起こるから、分けて調べるといいよ。'],
  ['shu',/shu house.*(とは|何|できる)|shu world.*(とは|何|できる)/i,'SHU HOUSEはチャットやゲーム、SHU WORLDを楽しめるサイトだよ。SHU WORLDでは街や施設を探索できるね。','機能の詳しい内容はサイト内のニュースや各施設の案内で確認できるよ。'],
- ['egg',/ペットパーク.*(卵|孵化|収益|speed|スピード|仕組み)|卵.*(孵化|持ち帰|出現確率)/i,'ペットパークでは卵を安全地帯に持ち帰り、自分の庭に置くと孵化が始まるよ。SPEEDはランニングマシンで強化できるね。','卵は5分ごとに全体の在庫が更新されるよ。出現は確率によるので、高レア卵が毎回必ず出るわけじゃないよ。']
+ ['egg',/スティールエッグランド.*(卵|孵化|収益|speed|スピード|仕組み)|卵.*(孵化|持ち帰|出現確率)/i,'スティールエッグランドでは卵を安全地帯に持ち帰り、自分の庭に置くと孵化が始まるよ。SPEEDはランニングマシンで強化できるね。','卵は5分ごとに全体の在庫が更新されるよ。出現は確率によるので、高レア卵が毎回必ず出るわけじゃないよ。']
 ];
 // Small bounded recursive-descent arithmetic parser. Only numeric operators are accepted.
 function shu4133Calc(raw){let t=raw.normalize('NFKC').trim().replace(/^(?:計算して[：:]?\s*|計算[：:]\s*)/,'').replace(/(?:を計算して|の答えは|はいくら|はいくつ|は何|ですか|は|[?？=。])+\s*$/g,'').replace(/×|✕/g,'*').replace(/÷/g,'/').replace(/\s/g,'');if(t.length>80||!/[+*/^\-]/.test(t)||!/^[-+*/^().\d]+$/.test(t))return null;let i=0,steps=0;function check(v){if(!Number.isFinite(v)||Math.abs(v)>1e14||++steps>120)throw Error();return v}function atom(){if(t[i]==='('){i++;const v=sum();if(t[i++]!==')')throw Error();return v}const m=t.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);if(!m)throw Error();i+=m[0].length;return check(Number(m[0]))}function power(){let v=atom();if(t[i]==='^'){i++;let e=unary();if(Math.abs(e)>20)throw Error();v=check(v**e)}return v}function unary(){if(t[i]==='+'||t[i]==='-'){const sign=t[i++];return check((sign==='-'?-1:1)*unary())}return power()}function prod(){let v=unary();while(t[i]==='*'||t[i]==='/'){let op=t[i++],r=unary();v=check(op==='*'?v*r:v/r)}return v}function sum(){let v=prod();while(t[i]==='+'||t[i]==='-'){let op=t[i++],r=prod();v=check(op==='+'?v+r:v-r)}return v}try{const v=sum();if(i!==t.length)return null;return {topic:'math',text:'計算すると、'+Number(v.toPrecision(12)).toLocaleString('ja-JP',{maximumFractionDigits:12})+' になるよ。'+(/[*/]/.test(t)?'掛け算・割り算は足し算・引き算より先に計算するね。':'')}}catch{return {topic:'math',text:'その式はうまく計算できなかったよ。0で割っていないか、式や括弧を確認してみてね。'}}}
@@ -794,7 +794,7 @@ const SHU4136_DAILY=[
  ['gameidea',/ゲーム.*(?:アイデア|作りたい|何作|企画)/,'探索して素材を集め、拠点を発展させるゲームはどうかな。最初は移動・収集・保存の3つに絞ると作りやすいよ。','その後に図鑑、クエスト、協力プレイなどを追加すると発展させやすいね。'],
  ['moviechoice',/(?:映画|アニメ|漫画).*(?:おすすめ|何見|何観)|おすすめ.*(?:映画|アニメ|漫画)/,'冒険なら「千と千尋の神隠し」、スポーツなら「ハイキュー!!」など、雰囲気で選ぶのもいいね。好みのジャンルが分かると絞りやすいよ。','ファンタジー、コメディ、スポーツなど、今の気分で選んでみて。'],
  ['musicchoice',/(?:曲|音楽|歌).*(?:おすすめ|何聴|何聞)|おすすめ.*(?:曲|音楽|歌)/,'明るめなら Mrs. GREEN APPLE の「青と夏」、落ち着いた雰囲気なら久石譲の「Summer」なども候補だよ。','歌詞のある曲とインスト曲で気分に合わせて選ぶのもいいね。'],
- ['petpark',/ペットパーク.*(?:遊び方|何する|どうや|何が|入手)|(?:卵|ペット).*(?:どうやって|方法).*(?:設置|孵化|入手|置)/,'ペットパークでは卵をボスエリアから安全地帯へ持ち帰り、持ち物バーから選んで自分の庭に設置すると孵化が始まるよ。ペットを庭に置くとSC収益が発生するね。','ランニングマシンでSPEEDを強化できるよ。卵は5分ごとに更新されるよ。']
+ ['petpark',/スティールエッグランド.*(?:遊び方|何する|どうや|何が|入手)|(?:卵|ペット).*(?:どうやって|方法).*(?:設置|孵化|入手|置)/,'スティールエッグランドでは卵をボスエリアから安全地帯へ持ち帰り、持ち物バーから選んで自分の庭に設置すると孵化が始まるよ。ペットを庭に置くとSC収益が発生するね。','ランニングマシンでSPEEDを強化できるよ。卵は5分ごとに更新されるよ。']
 ];
 function shu4136Daily(raw,prev,rows){const t=String(raw).normalize('NFKC').trim();const ask=/[?？]|何|なに|どう|なぜ|なんで|教えて|とは|方法|おすすめ|コツ|理由|仕組み|知って|考えて|アイデア|できない|したい|眠れない|寝れない|遅い|重い|渇|うるう年|閏年/.test(t);
  if(/^(?:今|いま|現在)(?:の)?(?:時刻|時間|何時|なんじ)(?:ですか|なの|だっけ|かな|教えて)?[？?。！!]*$/.test(t))return {topic:'daily:clock',text:'端末の時計では、'+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+'だよ。'};
@@ -1847,7 +1847,7 @@ function shuAiReply(raw,topic='',turn=0,history=[]){
  if(hit(/学校|部活|授業|クラス|先生/))return result('school','学校の話だね。今日はどんなことがあった？','部活や授業で一日が長く感じることもあるよね。');
  if(hit(/友達|フレンド|親友|友人/))return result('friends','友達の話だね。どんなことがあったの？','一緒に過ごす時間って、人によっていろんな楽しみ方があるよね。');
  if(hit(/親|家族|お母さん|お父さん|兄弟|姉妹/))return result('family','家族の話なんだね。どんな出来事だった？','身近な人だからこそ、言いにくいこともあるよね。');
- if(hit(/ゲーム|roblox|ロブロックス|star arena|スターアリーナ|shu house|ペットパーク|ボスハント|ブロスタ|マイクラ/))return result('game','ゲームの話いいね！最近は何を遊んでる？','対戦と探索ならどっちが好き？','ゲームのどんなところが面白いと思う？');
+ if(hit(/ゲーム|roblox|ロブロックス|star arena|スターアリーナ|shu house|スティールエッグランド|ボスハント|ブロスタ|マイクラ/))return result('game','ゲームの話いいね！最近は何を遊んでる？','対戦と探索ならどっちが好き？','ゲームのどんなところが面白いと思う？');
  if(hit(/ご飯|ごはん|食べ|お菓子|ラーメン|カレー|寿司|料理/))return result('food','いいね！何を食べたの？','食べ物の話なら、最近おいしかったものは何？');
  if(hit(/映画|アニメ|漫画|マンガ|ドラマ|動画|youtube/))return result('media','面白そう！どんな作品？','登場人物とストーリーなら、どっちが印象に残った？');
  if(hit(/暇|ひま|退屈|話そ|雑談|なんか話/))return result('greet','じゃあ雑談しよう。最近ハマってるものある？','ゲーム、音楽、映画あたりならどの話題がいい？','今日あったちょっと面白いこととかある？');
@@ -1949,7 +1949,7 @@ function shuAiPanel(){shuAiResetOwner();shu4141Offset=null;stop.push(onValue(ref
  const consent=el('label','');const check=el('input','');check.type='checkbox';check.checked=shuAiConsent;consent.className='shuaiconsent';consent.append(check,el('span','13歳以上で、18歳未満の場合は保護者の許可を得ています。AIであること、会話がFirebaseに保存されることに同意します。'));room.append(consent);const consentBtn=btn('保存の同意を解除',()=>{check.checked=false;check.onchange()});settings.append(consentBtn);
  const log=el('div','');log.className='chatlog shu4133portrait chat420log';log.setAttribute('role','log');log.setAttribute('aria-live','polite');const form=el('form','');form.className='linecompose';const input=field('メッセージ（300文字まで）');input.maxLength=300;input.setAttribute('aria-label','メッセージ');const send=el('button','送信');send.type='submit';form.append(input,send);
  const assistantExamples=el('details','');assistantExamples.className='shu427examples';assistantExamples.append(el('summary','アシスタントの質問例'));
- for(const question of ['最新アップデートは？','今開催中のイベントある？','ゲームセンターのゲーム一覧を教えて','ペットパークに行きたい','新しいお知らせある？']){const example=el('button',question);example.type='button';example.onclick=()=>{if(!shuAiConsent||!shuAiLoaded||shuAiBusy)return;input.value=question;chat421DraftWrite('ai:cream',question,shuAiOwner);assistantExamples.open=false;settings.open=false;input.focus();};assistantExamples.append(example);}
+ for(const question of ['最新アップデートは？','今開催中のイベントある？','ゲームセンターのゲーム一覧を教えて','スティールエッグランドに行きたい','新しいお知らせある？']){const example=el('button',question);example.type='button';example.onclick=()=>{if(!shuAiConsent||!shuAiLoaded||shuAiBusy)return;input.value=question;chat421DraftWrite('ai:cream',question,shuAiOwner);assistantExamples.open=false;settings.open=false;input.focus();};assistantExamples.append(example);}
  settings.append(assistantExamples,el('small','機能案内では公開の登録ゲーム・イベント・お知らせを必要に応じて参照します。返信ボタンは本体の画面を開くだけで、勝手に操作・外部検索・データ変更をしません。'));
  const notice=el('p','');notice.className='shu4132notice';notice.setAttribute('role','status');const portraitStage=el('div','');portraitStage.className='shu4135stage';const portraitArt=el('img','');portraitArt.className='shu4135art';portraitArt.alt='';portraitArt.setAttribute('aria-hidden','true');portraitStage.append(portraitArt,log);
  const viewer=el('div','');viewer.className='shu4135viewer';viewer.hidden=true;viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','背景画像の全画面表示');const viewerArt=el('img','');viewerArt.className='shu4135art';viewerArt.alt='しゅうくりーむの全身イラスト';
@@ -2558,7 +2558,7 @@ function online440Practice(root,mode,onExit){
 }
 
 // Ver.4.43.0 — SHU BOSS RAID. Separate, code-only rooms; no currency or ranked rewards.
-const RAID453_BASE='raid453Rooms',RAID453_EVENT='raid453Event',RAID453_KEYS=['a','b','c','d'],RAID453_COLORS=['#5be7ff','#ffca65','#b6a0ff','#6cf3ae'];
+const RAID453_BASE='raid461Rooms',RAID453_EVENT='raid453Event',RAID453_KEYS=['a','b','c','d'],RAID453_COLORS=['#5be7ff','#ffca65','#b6a0ff','#6cf3ae'];
 // One combat model for practice, one-on-one battles and raids. Coordinates are at the feet.
 const ARENA457={speed:195,boost:2.6,dashMs:450,dashCd:4000,shieldMs:1600,shieldCd:7000,attackCd:800,reload:1500,special:250};
 const ENERGY457=[{name:'パルス',range:145,color:'#76e8ff',damage:10},{name:'ビーム',range:285,color:'#91c7ff',damage:7},{name:'リング',range:190,color:'#e6a6ff',damage:8},{name:'必殺',range:250,color:'#ffe28c',damage:15}];
@@ -2613,20 +2613,21 @@ function raid457BossMove(b,id,live,dt){
 }
 
 const RAID453_BOSSES={
- guardian:{name:'クリスタルガーディアン',en:'CRYSTAL GUARDIAN',difficulty:'NORMAL+',color:'#54e0ff',hp:425,time:150,desc:'接近型。衝撃波から追撃へつながる連撃と結晶バリア。回避後のBREAKが攻略の鍵。',title:'結晶の守護者'},
- storm:{name:'テンペスト・コア',en:'TEMPEST CORE',difficulty:'HARD+',color:'#bc85ff',hp:495,time:165,desc:'高速旋回型。十字レーザー・追跡隕石・リング攻撃を組み合わせる。第3形態は3連撃。',title:'嵐を制した者'},
- celestial:{name:'セレスティアル・オーバーロード',en:'CELESTIAL OVERLORD',difficulty:'EVENT · MASTER',color:'#ffcb75',hp:545,time:180,desc:'イベント限定の最高難度。星界落下・十字破砕を連続で放ち、結晶バリアと最終形態の3連撃が待つ。',title:'星界の討伐者'}
+ guardian:{name:'クリスタルガーディアン',en:'CRYSTAL GUARDIAN',difficulty:'NORMAL',color:'#54e0ff',hp:530,time:150,desc:'重装甲の近接型。結晶ハンマー・装甲突進・扇状斬撃・地割れ・重震環。最終形態は3連撃、装甲34%。',title:'結晶の守護者'},
+ storm:{name:'テンペスト・コア',en:'TEMPEST CORE',difficulty:'EXPERT',color:'#bc85ff',hp:710,time:180,desc:'高速雷撃型。雷走レール・連鎖落雷・放射雷刃・電磁帯・旋雷の檻。最終形態は高速4連撃。',title:'嵐を制した者'},
+ celestial:{name:'セレスティアル・オーバーロード',en:'CELESTIAL OVERLORD',difficulty:'EVENT · MASTER',color:'#ffcb75',hp:900,time:210,desc:'イベント限定の最強ボス。星辰軌道・彗星・星門・星座崩落・日蝕審判。最終形態は最大5連撃と狭い安全地帯。',title:'星界の討伐者'}
 };
 const raid453Clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const raid453Dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const raid453Active=(e,n)=>!!(e&&e.start<=n&&n<e.end);
 function raid453Code(){return Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}
 function raid453Initial(boss,slots,now){
- const d=RAID453_BOSSES[boss],keys=RAID453_KEYS.filter(k=>slots[k]),hp=raid459HP(boss,keys.length),p={};
+ const d=RAID453_BOSSES[boss],keys=RAID453_KEYS.filter(k=>slots[k]),hp=raid461HP(boss,keys.length),p={};
  keys.forEach((k,i)=>{const a=Math.PI/2+(i-(keys.length-1)/2)*.51;p[k]={uid:slots[k].uid,x:Math.round(480+260*Math.cos(a)),y:Math.round(290+225*Math.sin(a)),hp:100,ammo:3,charge:0,attackAt:0,regenAt:now+3000,shieldAt:0,shieldUntil:0,dashAt:0,reviveAt:0,seq:0,damage:0,fxAt:0,fxType:0,fxX:480,fxY:290}});
- return {phase:'play',tick:0,start:now+3000,at:now,until:now+3000+d.time*1000,boss:{x:480,y:255,hp,maxHp:hp,stage:1,next:now+5200,cycle:0,shield:0,nodeA:0,nodeB:0,nodeC:0,kind:'none',hitAt:0,fxUntil:0,ax:480,ay:255,angle:0},p};
+ return {phase:'play',tick:0,start:now+3000,at:now,until:now+3000+d.time*1000,boss:{v:461,x:480,y:255,hp,maxHp:hp,stage:1,next:now+5200,cycle:0,shield:0,nodeA:0,nodeB:0,nodeC:0,kind:'none',hitAt:0,fxUntil:0,ax:480,ay:255,angle:0},p};
 }
 function raid453Hazard(b,q){
+ if(raid461New(b))return raid461Hazard(b,q);
  const x=q.x-b.ax,y=q.y-b.ay,dist=Math.hypot(x,y),co=Math.cos(b.angle),si=Math.sin(b.angle),f=x*co+y*si,s=Math.abs(-x*si+y*co);
  if(b.kind==='beam')return f>=-30&&f<=820&&s<=45;
  if(b.kind==='cross')return Math.abs(x)<=43||Math.abs(y)<=43;
@@ -2718,7 +2719,7 @@ const RAID459_ATTACKS=Object.freeze({
  meteor:{name:'追跡隕石',tip:'赤い円から離れる'},stars:{name:'星界落下',tip:'3つの円を避ける'}
 });
 const RAID459_NUM=Object.freeze({guardian:0,storm:1,celestial:2});
-function raid459HP(id,count){return Math.round(RAID453_BOSSES[id].hp*(1+RAID459_SCALE*(count-1)))}
+function raid459HP(id,count){return Math.round(({guardian:425,storm:495,celestial:545})[id]*(1+RAID459_SCALE*(count-1)))}
 function raid459Enhanced(b,id){return !!b&&Object.hasOwn(RAID459_COMBOS,id)&&[1,2,3,4].some(n=>b.maxHp===raid459HP(id,n))}
 function raid459Combo(id,stage,index){
  const groups=RAID459_COMBOS[id][raid453Clamp(stage-1,0,2)],total=groups.reduce((s,g)=>s+g.length,0);
@@ -2849,7 +2850,302 @@ function raid459Step(prev,inputs,id,now){
  }
  return s;
 }
+// v4.50.0 — BOSS MASTERY. Every skill uses immutable world-space geometry for
+// warning, damage and minimap. The new room version cannot mix with older hosts.
+const RAID461_BALANCE={
+ guardian:{hp:530,time:150,armor:[.10,.22,.34],speed:[85,119,155],damage:[18,29,40],gap:[870,720,590],rest:[2920,2700,2450],heal:[18,16],node:[17,23]},
+ storm:{hp:710,time:180,armor:[0,.07,.13],speed:[132,177,224],damage:[24,36,49],gap:[780,625,510],rest:[2700,2410,2110],heal:[16,14],node:[22,27]},
+ celestial:{hp:900,time:210,armor:[0,.09,.18],speed:[150,202,264],damage:[30,45,60],gap:[730,590,490],rest:[2640,2300,2020],heal:[16,14],node:[24,30]}
+};
+const RAID461_COMBOS={
+ guardian:[
+  [['gHammer'],['gCharge'],['gCleave']],
+  [['gCharge','gHammer'],['gFracture','gCleave'],['gQuake','gCharge']],
+  [['gCharge','gFracture','gHammer'],['gQuake','gCleave','gCharge'],['gFracture','gQuake','gHammer']]
+ ],
+ storm:[
+  [['sRail','sChain'],['sFork','sField'],['sChain','sRail']],
+  [['sFork','sRail','sChain'],['sField','sVortex','sRail'],['sChain','sFork','sField']],
+  [['sVortex','sFork','sRail','sChain'],['sField','sChain','sRail','sFork'],['sRail','sVortex','sField','sChain']]
+ ],
+ celestial:[
+  [['cOrbit','cComet'],['cGate','cStars'],['cStars','cOrbit']],
+  [['cComet','cGate','cOrbit'],['cStars','cEclipse','cComet'],['cOrbit','cGate','cStars']],
+  [['cEclipse','cComet','cGate','cStars'],['cOrbit','cEclipse','cGate','cComet','cStars'],['cStars','cOrbit','cEclipse','cComet']]
+ ]
+};
+const RAID461_SKILLS={
+ gHammer:{name:'クリスタル・ハンマー',tip:'落下地点の外へ！',warn:1510,min:1030,power:1.12},
+ gCharge:{name:'装甲突進',tip:'突進レーンの横に逃げる',warn:1520,min:1060,power:1.05},
+ gCleave:{name:'結晶大断撃',tip:'背後か扇の外へ',warn:1560,min:1080,power:1},
+ gFracture:{name:'三裂地砕',tip:'亀裂と亀裂の間へ',warn:1610,min:1150,power:1.04},
+ gQuake:{name:'重震環',tip:'光輪の内側か外側へ',warn:1650,min:1210,power:1.15},
+ sRail:{name:'雷走レール',tip:'雷の直線から離れる',warn:1420,min:1000,power:1},
+ sChain:{name:'連鎖落雷',tip:'並ぶ雷球から離れる',warn:1510,min:1070,power:.93},
+ sFork:{name:'放射雷刃',tip:'雷刃の間に逃げる',warn:1520,min:1120,power:1.02},
+ sField:{name:'電磁ストライプ',tip:'赤い帯の間が安全',warn:1670,min:1250,power:.99},
+ sVortex:{name:'旋雷の檻',tip:'輪の切れ目・中心に避難',warn:1690,min:1260,power:1.10},
+ cOrbit:{name:'星辰軌道',tip:'周回する星の落下円を回避',warn:1700,min:1230,power:.93},
+ cComet:{name:'彗星降臨',tip:'斜めの彗星軌道から離れる',warn:1800,min:1370,power:1.03},
+ cGate:{name:'双極星門',tip:'星門から伸びる射線を回避',warn:1760,min:1310,power:1},
+ cStars:{name:'星座崩落',tip:'星座の印をよく見て回避',warn:1800,min:1370,power:.97},
+ cEclipse:{name:'日蝕審判',tip:'緑の聖域に入る！',warn:2300,min:1860,power:1.12}
+};
+const raid461New=b=>b?.v===461;
+function raid461HP(id,count){return Math.round(RAID461_BALANCE[id].hp*(1+.72*(count-1)))}
+function raid461Combo(id,stage,index){
+ const groups=RAID461_COMBOS[id][raid453Clamp(stage-1,0,2)],total=groups.reduce((a,g)=>a+g.length,0);let i=((index%total)+total)%total;
+ for(let g=0;g<groups.length;g++){const a=groups[g];if(i<a.length)return {kind:a[i],step:i+1,length:a.length,finish:i===a.length-1,group:g+1};i-=a.length}
+}
+const raid461Current=(b,id)=>raid461Combo(id,b.stage,Math.max(0,b.cycle-1));
+function raid461Warning(id,b,group){
+ const a=RAID461_SKILLS[group.kind],stage=b.stage-1;
+ return Math.max(a.min,Math.round(a.warn*[1,.9,.79][stage]+(group.step===1?100:0)));
+}
+function raid461Recovery(id,b,group){const q=RAID461_BALANCE[id];return (group.finish?q.rest:q.gap)[b.stage-1]}
+function raid461Exposed(b,id,now){return raid461New(b)&&!b.shield&&b.kind==='none'&&b.cycle>0&&raid461Current(b,id).finish&&now<b.next}
+function raid461FinishCycle(b,id){if(b.cycle===0)b.cycle=1;for(let i=0;i<5&&!raid461Current(b,id).finish;i++)b.cycle++}
+function raid461Power(id,b,g,count){return Math.round(RAID461_BALANCE[id].damage[b.stage-1]*RAID461_SKILLS[g.kind].power+(g.finish&&g.length>1?3:0)+(count>2?2:0))}
+function raid461Damage(b,id,now,style){
+ const raw=ENERGY457[style].damage;
+ if(b.shield)return raw;
+ if(raid461Exposed(b,id,now))return Math.round(raw*1.75);
+ return Math.max(1,Math.round(raw*(1-RAID461_BALANCE[id].armor[b.stage-1])));
+}
+function raid461NodesFor(id,stage,count){
+ const n=id==='guardian'?(stage===2?1:2):id==='storm'?(stage===2?2:3):(stage===2?2:3);
+ const hp=RAID461_BALANCE[id].node[stage-2]+(count-1)*5;
+ return {shield:1,nodeA:hp,nodeB:n>=2?hp:0,nodeC:n>=3?hp:0};
+}
+function raid461BossMove(b,id,live,dt,now){
+ if(!live.length||dt<=0||b.kind!=='none'||raid461Exposed(b,id,now))return;
+ const s=b.stage-1,target=live[b.cycle%live.length],side=b.cycle%2?-1:1,q=RAID461_BALANCE[id];let x,y,speed=q.speed[s];
+ if(id==='guardian'){
+  const a=Math.atan2(target.y-b.y,target.x-b.x),range=[113,89,67][s];
+  x=target.x-Math.cos(a)*range-side*Math.sin(a)*24;y=target.y-Math.sin(a)*range+side*Math.cos(a)*24;
+ }else if(id==='storm'){
+  const a=b.cycle*2.09+.42+s*.54;
+  x=480+Math.cos(a)*(238+s*30)+(target.x-480)*.25;y=290+Math.sin(a)*(145+s*16)+(target.y-290)*.27;
+ }else{
+  // Predictable flank changes; star sovereign controls the whole arena.
+  const a=b.cycle*2.399+s*.44;
+  x=480+Math.cos(a)*(212+s*36)+(target.x-480)*.23;y=290+Math.sin(a)*(140+s*18)+(target.y-290)*.23;
+ }
+ if(b.shield){x=480+(x-480)*.72;y=255+(y-255)*.70;speed*=.79}
+ x=raid453Clamp(x,132,828);y=raid453Clamp(y,118,466);
+ const m=Math.hypot(x-b.x,y-b.y),k=Math.min(1,speed*dt/Math.max(1,m));
+ b.x=raid453Clamp(b.x+(x-b.x)*k,132,828);b.y=raid453Clamp(b.y+(y-b.y)*k,118,466);
+}
+const RAID461_TAU=2*Math.PI;
+function raid461Circle(x,y,r){return {type:'circle',x,y,r}}
+function raid461Ring(x,y,inner,r){return {type:'ring',x,y,inner,r}}
+function raid461Poly(pts){return {type:'poly',pts}}
+function raid461Rect(x,y,w,h){return {type:'rect',x,y,w,h}}
+function raid461Lane(x,y,angle,length,width){
+ const c=Math.cos(angle),s=Math.sin(angle),r=width/2,nx=-s*r,ny=c*r,dx=c*length,dy=s*length;
+ return raid461Poly([[x+nx,y+ny],[x+dx+nx,y+dy+ny],[x+dx-nx,y+dy-ny],[x-nx,y-ny]]);
+}
+function raid461Sector(x,y,start,end,r,inner=0){
+ const n=Math.max(6,Math.ceil((end-start)*14)),p=[];
+ for(let i=0;i<=n;i++){const a=start+(end-start)*i/n;p.push([x+r*Math.cos(a),y+r*Math.sin(a)])}
+ if(inner){for(let i=n;i>=0;i--){const a=start+(end-start)*i/n;p.push([x+inner*Math.cos(a),y+inner*Math.sin(a)])}}else p.push([x,y]);
+ return raid461Poly(p);
+}
+function raid461End(b,len){return {x:raid453Clamp(b.ax+Math.cos(b.angle)*len,132,828),y:raid453Clamp(b.ay+Math.sin(b.angle)*len,118,466)}}
+function raid461ChargeLength(b){return [230,300,370][b.stage-1]}
+function raid461ChargeEnd(b){return raid461End(b,raid461ChargeLength(b))}
+function raid461RailEnd(b){return raid461End(b,[260,345,430][b.stage-1])}
+function raid461Shapes(b){
+ const s=raid453Clamp(b.stage-1,0,2),x=b.ax,y=b.ay,a=b.angle,c=Math.cos(a),d=Math.sin(a),k=b.kind,sh=[],tau=RAID461_TAU;
+ if(k==='gHammer'){
+  const dist=80+s*13,r=105+s*19;sh.push(raid461Circle(x+c*dist,y+d*dist,r));
+  if(s===2)sh.push(raid461Circle(x-c*40,y-d*40,74));
+ }else if(k==='gCharge'){
+  const e=raid461ChargeEnd(b),dx=e.x-x,dy=e.y-y,angle=Math.atan2(dy,dx),w=90+s*17;sh.push(raid461Lane(x,y,angle,Math.hypot(dx,dy),w),raid461Circle(e.x,e.y,62+s*9));
+ }else if(k==='gCleave'){
+  const span=.77+s*.24;sh.push(raid461Sector(x,y,a-span,a+span,195+s*32));
+ }else if(k==='gFracture'){
+  for(const off of [-.67,0,.67])sh.push(raid461Lane(x,y,a+off,265+s*35,48+s*13));
+  if(s===2)sh.push(raid461Circle(x,y,74));
+ }else if(k==='gQuake'){
+  sh.push(raid461Ring(x,y,86-s*4,210+s*25));if(s===2)sh.push(raid461Ring(x,y,278,337));
+ }else if(k==='sRail'){
+  const e=raid461RailEnd(b),an=Math.atan2(e.y-y,e.x-x);
+  // Long narrow laser and a short parallel echo in the last form.
+  sh.push(raid461Lane(x-Math.cos(an)*70,y-Math.sin(an)*70,an,1100,62+s*12));
+  if(s===2)sh.push(raid461Lane(x-Math.cos(an)*70-Math.sin(an)*127,y-Math.sin(an)*70+Math.cos(an)*127,an,1100,52));
+ }else if(k==='sChain'){
+  const count=3+s,spacing=88+s*10;for(let i=0;i<count;i++){const n=i-(count-1)/2;sh.push(raid461Circle(raid453Clamp(x-Math.sin(a)*n*spacing,46,914),raid453Clamp(y+Math.cos(a)*n*spacing,46,554),55+s*8))}
+ }else if(k==='sFork'){
+  const count=3+s;for(let i=0;i<count;i++)sh.push(raid461Lane(x,y,a+i*tau/count,650,45+s*10));
+ }else if(k==='sField'){
+  const vertical=Math.abs(c)>=Math.abs(d),spacing=vertical?Math.ceil(960/5):Math.ceil(600/4),offset=(b.cycle%2)*spacing/2,w=spacing*[.44,.52,.60][s];
+  for(let i=-1;i<7;i++){const pos=i*spacing+offset;sh.push(vertical?raid461Rect(pos,0,w,600):raid461Rect(0,pos,960,w))}
+ }else if(k==='sVortex'){
+  const count=s===2?4:3,span=tau/count*.69;
+  for(let i=0;i<count;i++){const a0=a+i*tau/count-span/2;sh.push(raid461Sector(x,y,a0,a0+span,245+s*24,82-s*5))}
+ }else if(k==='cOrbit'){
+  const count=4+s*2,r=156+s*30;
+  for(let i=0;i<count;i++){const an=a+i*tau/count;sh.push(raid461Circle(480+Math.cos(an)*r*1.43,300+Math.sin(an)*r,66+s*9))}
+  if(s===2)sh.push(raid461Circle(480,300,87));
+ }else if(k==='cComet'){
+  const an=(b.cycle%2===0?.55:-.55),nX=-Math.sin(an),nY=Math.cos(an),sp=130-s*8;
+  for(let i=-2;i<=2;i+=1){if(i%2===0)sh.push(raid461Lane(480-Math.cos(an)*700+nX*i*sp,300-Math.sin(an)*700+nY*i*sp,an,1400,89+s*13))}
+ }else if(k==='cGate'){
+  const portals=b.cycle%2?[[64,105],[896,380]]:[[64,490],[896,220]];
+  for(const [px,py] of portals){const an=Math.atan2(y-py,x-px);sh.push(raid461Lane(px,py,an,1120,77+s*14));if(s===2)sh.push(raid461Circle(px,py,125))}
+ }else if(k==='cStars'){
+  const pattern=b.cycle%3,anchors=pattern===0?[[190,150],[480,150],[770,150],[335,420],[625,420]]:pattern===1?[[180,300],[340,110],[620,110],[780,300],[480,470]]:[[200,130],[760,130],[480,300],[200,470],[760,470]];
+  for(let i=0;i<anchors.length;i++){const [px,py]=anchors[i];sh.push(raid461Circle(px,py,65+s*13))}
+  if(s>=1)sh.push(raid461Circle(x,y,66+s*8));
+  if(s===2)sh.push(raid461Circle(960-x,600-y,80));
+ }else if(k==='cEclipse'){
+  // Three actual safe sanctuaries; layout alternates so the next refuge is not predictable.
+  const top=b.cycle%2===0,r=[129,118,105][s];
+  sh.push({type:'outside',holes:[[180,top?180:420,r],[480,top?410:190,r],[780,top?180:420,r]]});
+ }
+ return sh;
+}
+function raid461InPoly(pts,x,y){
+ let hit=false;
+ for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+  const [xi,yi]=pts[i],[xj,yj]=pts[j],dx=xj-xi,dy=yj-yi;
+  if(Math.abs((x-xi)*dy-(y-yi)*dx)<.001&&x>=Math.min(xi,xj)-.001&&x<=Math.max(xi,xj)+.001&&y>=Math.min(yi,yj)-.001&&y<=Math.max(yi,yj)+.001)return true;
+  if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit;
+ }
+ return hit;
+}
+function raid461Contains(s,p){
+ if(s.type==='circle'||s.type==='ring'){const d=Math.hypot(p.x-s.x,p.y-s.y);return d<=s.r&&(s.type!=='ring'||d>=s.inner)}
+ if(s.type==='rect')return p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h;
+ if(s.type==='outside')return !s.holes.some(([x,y,r])=>Math.hypot(p.x-x,p.y-y)<r);
+ return raid461InPoly(s.pts,p.x,p.y);
+}
+function raid461Hazard(b,p){return raid461Shapes(b).some(s=>raid461Contains(s,p))}
+function raid461Lock(b,id,live,now){
+ const g=raid461Combo(id,b.stage,b.cycle),q=live[b.cycle%live.length];b.kind=g.kind;b.cycle++;
+ const target=['sChain','cGate','cStars'].includes(b.kind);b.ax=target?Math.round(q.x):b.x;b.ay=target?Math.round(q.y):b.y;
+ b.angle=Math.atan2(q.y-b.y,q.x-b.x);b.hitAt=now+raid461Warning(id,b,g);b.fxUntil=0;b.next=b.hitAt+raid461Recovery(id,b,g);
+}
+function raid461Step(prev,inputs,id,now){
+ if(!prev||prev.phase!=='play'||now<=prev.at)return prev;
+ const s={...prev,boss:{...prev.boss},p:{}},b=s.boss,keys=RAID453_KEYS.filter(k=>prev.p[k]);
+ for(const k of keys)s.p[k]={...prev.p[k]};s.tick++;s.at=now;
+ if(now<s.start)return s;
+ const from=Math.max(prev.at,s.start),dt=raid453Clamp((now-from)/1000,0,.32);
+ if(now>=s.until){s.phase='lost';return s}
+ const living=()=>keys.map(k=>s.p[k]).filter(p=>p.hp>0);
+ function damage(p,amount){
+  if(p.hp<=0)return;
+  if(now<p.shieldUntil)p.charge=Math.min(3,p.charge+1);
+  else p.hp=Math.max(0,p.hp-amount);
+ }
+ function action(p,inp){
+  if(!inp||!Number.isSafeInteger(inp.seq)||inp.seq<=p.seq)return;
+  const prior=p.seq;p.seq=inp.seq;if(!p.hp)return;
+  const fresh=k=>Number.isSafeInteger(inp[k])&&inp[k]>prior&&inp[k]<=inp.seq;
+  if((inp.action==='shield'||fresh('shieldSeq'))&&now>=p.shieldAt){p.shieldAt=now+ARENA457.shieldCd;p.shieldUntil=Math.max(p.shieldUntil,now+ARENA457.shieldMs)}
+  if((inp.action==='dash'||fresh('dashSeq'))&&now>=p.dashAt)p.dashAt=now+ARENA457.dashCd;
+  if(inp.primarySeq!=null&&!fresh('primarySeq'))return;
+  const a=inp.action;
+  if(a==='revive'&&now>=p.reviveAt){const ally=keys.map(k=>s.p[k]).filter(q=>q!==p&&q.hp===0&&raid453Dist(p,q)<=100).sort((x,y)=>raid453Dist(p,x)-raid453Dist(p,y))[0];if(ally){ally.hp=30;ally.shieldUntil=now+1800;p.reviveAt=now+22000}return}
+  const style=RAID457_ACTIONS.indexOf(a);if(style<0||now<p.attackAt)return;
+  const special=style===3;if(special?p.charge<3:p.ammo<=0)return;
+  if(special)p.charge=0;else{if(p.ammo===3)p.regenAt=now+ARENA457.reload;p.ammo--}
+  p.attackAt=now+ARENA457.attackCd;p.fxAt=now;p.fxType=style+1;
+  const angle=Number.isFinite(inp.aim)&&Math.abs(inp.aim)<=Math.PI?inp.aim:raid457Angle(b,p);
+  const shot={x:p.x,y:p.y,a:angle,style};p.fxX=p.x;p.fxY=p.y;p.fxA=angle;
+  const target=raid457Targets(b,p).find(q=>arena457Hit(shot,q));if(!target)return;
+  const hit=Math.min(b[target.key],raid461Damage(b,id,now,style));b[target.key]-=hit;p.damage+=hit;
+  if(!special)p.charge=Math.min(3,p.charge+1);
+  if(b.shield&&!b.nodeA&&!b.nodeB&&!b.nodeC){b.shield=0;raid461FinishCycle(b,id);b.kind='none';b.hitAt=0;b.fxUntil=0;b.next=now+2700}
+ }
+ raid461BossMove(b,id,living(),dt,now);
+ for(const k of keys){
+  const p=s.p[k],inp=inputs[k];while(p.ammo<3&&now>=p.regenAt){p.ammo++;p.regenAt+=ARENA457.reload}
+  if(!inp||!Number.isFinite(inp.at)||now-inp.at>1800||inp.at>now+3000)continue;
+  if(p.hp>0)raid457Move(p,inp,from,now);action(p,inp);
+ }
+ if(b.hp<=0){s.phase='won';return s}
+ const stage=b.hp<=b.maxHp*.35?3:b.hp<=b.maxHp*.70?2:1;
+ if(stage>b.stage){b.stage=stage;b.cycle=0;if(keys.length===1&&s.p.a.hp>0)s.p.a.hp=Math.min(100,s.p.a.hp+RAID461_BALANCE[id].heal[stage-2]);Object.assign(b,raid461NodesFor(id,stage,keys.length));b.kind='none';b.hitAt=0;b.fxUntil=0;b.next=now+2300}
+ if(b.kind!=='none'&&b.hitAt>0&&now>=b.hitAt&&prev.at<b.hitAt){
+  const power=raid461Power(id,b,raid461Current(b,id),keys.length),sh=raid461Shapes(b);
+  for(const p of living())if(sh.some(q=>raid461Contains(q,p)))damage(p,power);
+  if(b.kind==='gCharge'||b.kind==='sRail'){const e=b.kind==='gCharge'?raid461ChargeEnd(b):raid461RailEnd(b);b.x=e.x;b.y=e.y}
+  b.fxUntil=now+430;
+ }
+ if(b.kind!=='none'&&b.fxUntil>0&&now>=b.fxUntil){b.kind='none';b.hitAt=0;b.fxUntil=0}
+ if(!living().length){s.phase='lost';return s}
+ if(b.kind==='none'&&now>=b.next)raid461Lock(b,id,living(),now);
+ return s;
+}
+function raid461Status(b,id,now,start){
+ if(!raid461New(b))return raid459Status(b,id,now,start);
+ if(now<start)return {text:'戦闘開始まで '+Math.ceil((start-now)/1000)+'秒',mode:''};
+ const count=raid453Nodes().filter(q=>b[q.key]>0).length,shield=b.shield?'結晶'+count+'個 · ':'';
+ if(b.kind!=='none'){
+  const group=raid461Current(b,id),a=RAID461_SKILLS[b.kind],time=Math.max(0,b.hitAt-now);
+  return {text:shield+'連撃 '+group.step+'/'+group.length+' · '+a.name+(time>0?' '+(time/1000).toFixed(1)+'秒｜'+a.tip:' 発動中'),mode:'danger'};
+ }
+ if(raid461Exposed(b,id,now))return {text:'BREAK · 反撃！ ダメージ1.75倍 '+Math.max(0,(b.next-now)/1000).toFixed(1)+'秒',mode:'break'};
+ if(b.shield)return {text:shield+'バリアを破壊！',mode:'danger'};
+ return {text:id==='guardian'?'重装甲：BREAKを狙おう':id==='storm'?'雷の射線に注意':'次の星界攻撃に備えよう',mode:''};
+}
+// Ground telegraphs, miniboard and impact art share the exact geometry above.
+function raid461Path(c,s){
+ const arc=(x,y,r)=>{c.moveTo(x+r,y);c.arc(x,y,r,0,RAID461_TAU);c.closePath()};
+ c.beginPath();
+ if(s.type==='circle'||s.type==='ring'){arc(s.x,s.y,s.r);if(s.type==='ring')arc(s.x,s.y,s.inner)}
+ else if(s.type==='rect')c.rect(s.x,s.y,s.w,s.h);
+ else if(s.type==='outside'){c.rect(0,0,960,600);for(const [x,y,r] of s.holes)arc(x,y,r)}
+ else{for(let i=0;i<s.pts.length;i++){const [x,y]=s.pts[i];i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}
+}
+function raid461Paint(c,b,now,id=null,mini=false){
+ if(!b||b.kind==='none'||!b.hitAt)return;
+ const skill=RAID461_SKILLS[b.kind];if(!skill)return;
+ id=id||(b.kind[0]==='g'?'guardian':b.kind[0]==='s'?'storm':'celestial');
+ const shapes=raid461Shapes(b),live=!mini&&now>=b.hitAt,reduced=raid460Reduced(),t=reduced?0:Math.max(0,(now-b.hitAt)/430),color=id==='guardian'?'#ffa85d':id==='storm'?'#b0aaff':'#ffca73',lit=id==='guardian'?'#fff2c6':id==='storm'?'#a4f6ff':'#fff2b4';
+ const f=mini?.6:raid453Clamp(1-(b.hitAt-now)/raid461Warning(id,b,raid461Current(b,id)),0,1);
+ c.save();try{
+ c.beginPath();c.rect(24,24,912,552);c.clip();c.lineJoin='round';c.lineCap='round';
+ for(const s of shapes){
+  raid461Path(c,s);c.fillStyle=mini?'#ff73899c':live?color+'a3':f>.8?'#ff5d6068':'#ef566a40';c.fill('evenodd');
+  c.strokeStyle=live?lit:'#ff9f83';c.lineWidth=mini?6:live?5:3.2;c.setLineDash(!mini&&!live?[10,6]:[]);c.stroke();c.setLineDash([]);
+  if(!mini){
+   c.save();c.clip('evenodd');c.globalAlpha=live?Math.max(.25,1-t*.7):.23+f*.25;c.strokeStyle=live?lit:color;c.lineWidth=live?3:1.7;
+   if(id==='guardian'){
+    for(let i=-3;i<13;i++){const x=i*94+(live?t*18:0);c.beginPath();c.moveTo(x,0);for(let y=50;y<=650;y+=50)c.lineTo(x+Math.sin(i*2.4+y*.12)*21+y*.23,y);c.stroke()}
+   }else if(id==='storm'){
+    for(let i=-2;i<12;i++){const x=i*104+(live?t*25:0);c.beginPath();c.moveTo(x,0);for(let y=45;y<=650;y+=45)c.lineTo(x+Math.sin(i*9+y*.09)*36+y*.19,y);c.stroke()}
+   }else{
+    for(let y=46;y<600;y+=100)for(let x=48+(Math.round(y/100)%2)*38;x<960;x+=110){const r=live?10+7*t:4+f*4;c.beginPath();c.moveTo(x-r,y);c.lineTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.closePath();c.stroke()}
+   }
+   // Distinct secondary impact shapes, always clipped to the actual hazard.
+   if(live&&s.type==='circle'){
+    c.globalAlpha=Math.max(.25,1-t*.8);
+    for(let i=0;i<8;i++){const a=i*RAID461_TAU/8+t*.45,x=s.x+Math.cos(a)*s.r*(.24+.56*t),y=s.y+Math.sin(a)*s.r*(.24+.56*t),sz=10+5*(1-t);c.save();c.translate(x,y);c.rotate(a);c.fillStyle=lit;
+     c.beginPath();if(id==='guardian'){c.moveTo(-sz,0);c.lineTo(sz,-sz*.45);c.lineTo(sz*1.4,0);c.lineTo(sz,sz*.45)}
+     else if(id==='storm'){c.moveTo(-sz,-sz*.4);c.lineTo(1,-sz);c.lineTo(-3,1);c.lineTo(sz,1);c.lineTo(-sz*.3,sz);c.lineTo(0,0)}
+     else{c.moveTo(0,-sz);c.lineTo(sz*.24,-sz*.24);c.lineTo(sz,0);c.lineTo(sz*.24,sz*.24);c.lineTo(0,sz);c.lineTo(-sz*.24,sz*.24);c.lineTo(-sz,0);c.lineTo(-sz*.24,-sz*.24)}
+     c.closePath();c.fill();c.restore()
+    }
+   }
+   c.restore();
+   if(s.type==='circle'||s.type==='ring'){c.beginPath();c.arc(s.x,s.y,Math.max(1,s.r*(live?Math.max(.2,t):1-Math.max(.03,f*.87))),0,RAID461_TAU);c.strokeStyle=live?lit:color;c.lineWidth=2.4;c.stroke()}
+  }
+  if(s.type==='outside')for(const [x,y,r] of s.holes){c.beginPath();c.arc(x,y,r-3,0,RAID461_TAU);c.strokeStyle='#67f2af';c.lineWidth=mini?9:5;c.stroke();c.fillStyle='#4ce6a21f';c.fill();if(!mini){c.font='bold 18px sans-serif';c.textAlign='center';c.fillStyle='#e6fff0';c.fillText('SAFE',x,y+6)}}
+ }
+ // The boss itself traverses the exact locked charge lane at impact.
+ if(!mini&&live&&(b.kind==='gCharge'||b.kind==='sRail')){
+  const e=b.kind==='gCharge'?raid461ChargeEnd(b):raid461RailEnd(b);
+  c.globalAlpha=Math.max(.12,1-t);c.beginPath();c.moveTo(b.ax,b.ay);c.lineTo(e.x,e.y);c.strokeStyle=lit;c.lineWidth=12;c.stroke();
+ }
+ }finally{c.restore()}
+}
+
 function raid453Step(prev,inputs,boss,now){
+ if(raid461New(prev?.boss))return raid461Step(prev,inputs,boss,now);
  return raid459Enhanced(prev?.boss,boss)?raid459Step(prev,inputs,boss,now):raid459ClassicStep(prev,inputs,boss,now);
 }
 function raid459Status(b,id,now,start){
@@ -2869,6 +3165,7 @@ function raid459Status(b,id,now,start){
 // Raid telegraphs use the very same ground coordinates tested by raid453Hazard.
 function raid457Stars(b){return [[b.ax,b.ay],[960-b.ax,b.ay],[480,600-b.ay]]}
 function raid459MiniWarning(c,b){
+ if(raid461New(b)){raid461Paint(c,b,0,null,true);return}
  c.save();try{
   c.beginPath();c.rect(24,24,912,552);c.clip();c.translate(b.ax,b.ay);c.fillStyle='#ff718b75';c.strokeStyle='#ff9bb0';c.lineWidth=6;
   const tau=Math.PI*2;
@@ -2879,6 +3176,7 @@ function raid459MiniWarning(c,b){
  }finally{c.restore()}
 }
 function raid457Warn(c,b,now,id=null){
+ if(raid461New(b)){raid461Paint(c,b,now,id);return}
  if(b.kind==='none'||!b.hitAt)return;
  const live=now>=b.hitAt,tau=2*Math.PI,t=raid453Clamp((now-b.hitAt)/500,0,1);
  const warning=id&&raid459Enhanced(b,id)?raid459WarningMs(id,b,raid459Current(b,id)):1100;
@@ -2970,14 +3268,14 @@ const RAID460_FORMS={
 function raid460Form(id,stage){return RAID460_FORMS[id][Math.max(0,Math.min(2,(Number(stage)||1)-1))]}
 function raid460Reduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
 function raid460Transition(b,id,now){
- if(!raid459Enhanced(b,id)||b.stage<2||b.cycle!==0||b.kind!=='none'||!b.shield)return null;
+ if(!(raid461New(b)||raid459Enhanced(b,id))||b.stage<2||b.cycle!==0||b.kind!=='none'||!b.shield)return null;
  // next is assigned once by the authoritative phase change (2300 ms). No new fields or timers.
  const remain=b.next-now;
  return remain>0&&remain<=2300?Math.max(0,Math.min(1,1-remain/2300)):null;
 }
 function raid457BossArt(c,b,id,now,hit=false){
  const p=Math.max(1,Math.min(3,b.stage)),form=raid460Form(id,p),[dark,mid,lit,white,accent]=form.colors,tau=Math.PI*2,reduced=raid460Reduced(),t=reduced?0:(now%120000)*.001,ink='#0b1327';
- const charging=b.kind!=='none'&&b.hitAt>now,blink=charging?raid453Clamp(1-(b.hitAt-now)/(raid459Enhanced(b,id)?raid459WarningMs(id,b,raid459Current(b,id)):1100),0,1):0,exposed=raid459Exposed(b,id,now),evolve=raid460Transition(b,id,now);
+ const charging=b.kind!=='none'&&b.hitAt>now,blink=charging?raid453Clamp(1-(b.hitAt-now)/(raid461New(b)?raid461Warning(id,b,raid461Current(b,id)):raid459Enhanced(b,id)?raid459WarningMs(id,b,raid459Current(b,id)):1100),0,1):0,exposed=raid461New(b)?raid461Exposed(b,id,now):raid459Exposed(b,id,now),evolve=raid460Transition(b,id,now);
  const poly=(pts,fill,line=ink,w=2)=>{c.beginPath();for(let i=0;i<pts.length;i++)i?c.lineTo(...pts[i]):c.moveTo(...pts[i]);c.closePath();c.fillStyle=fill;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}};
  const circle=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()};
  const ellipse=(x,y,rx,ry,rot,col)=>{c.beginPath();c.ellipse(x,y,rx,ry,rot,0,tau);c.fillStyle=col;c.fill()};
@@ -3085,20 +3383,20 @@ function raid455Controller(host){
  const owner=uid,root=el('div',''),body=el('div',''),msg=el('p','');root.className='raid453root raid455lobby';msg.className='raid453msg';msg.setAttribute('role','status');root.append(msg,body);const offs=[];
  let room='',wire=null,slot='',boss='guardian',event=null,eventLoaded=local,delta=0,connected=local,alive=true,busy=false,roomOff=null,screen='',loop=0,lastPublish=0,sending=false,stepping=false,match=null,commands={},seq=0,positions={},lastMovement='',syncError='',eventLabel=null,recorded='',lastKey='',inputDirty=false;const appearance=online443Appearance(false,owner,k=>read('profiles/'+k));
  const now=()=>Math.round(Date.now()+delta),valid=()=>alive&&host.root.isConnected&&uid===owner,refRoom=()=>ref(db,RAID453_BASE+'/'+room),note=t=>{if(valid())msg.textContent=t||''};
- const savedKey='shuRaid453Last:'+owner,recordKey='shuRaid453Records:'+owner,newRecordKey='shuRaid459Records:'+owner;
+ const savedKey='shuRaid461Last:'+owner,recordKey='shuRaid453Records:'+owner,previousRecordKey='shuRaid459Records:'+owner,newRecordKey='shuRaid461Records:'+owner;
  function saved(){try{return localStorage.getItem(savedKey)||''}catch{return ''}}
  function remember(id){try{id?localStorage.setItem(savedKey,id):localStorage.removeItem(savedKey)}catch{}}
- function records(legacy=false){try{const v=JSON.parse(localStorage.getItem(legacy?recordKey:newRecordKey)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
- function record(s){if(s.phase!=='won'||!s.p[slot]||s.p[slot].hp<=0&&s.p[slot].damage<=0)return;const id=room||'solo-'+s.start;if(recorded===id)return;recorded=id;try{const legacy=!raid459Enhanced(s.boss,boss),r=records(legacy),entry=r[boss]||{wins:0,best:0,last:''};const seen=Array.isArray(entry.seen)?entry.seen:entry.last?[entry.last]:[];if(seen.includes(id))return;const sec=Math.max(1,Math.ceil((s.at-s.start)/1000));r[boss]={wins:Math.max(0,Number(entry.wins)||0)+1,best:entry.best?Math.min(entry.best,sec):sec,last:id,seen:[...seen,id].slice(-100)};localStorage.setItem(legacy?recordKey:newRecordKey,JSON.stringify(r))}catch{}}
- const act=(label,f)=>{const b=btn(label,async()=>{if(!valid()||busy)return;busy=true;b.disabled=true;try{await f()}catch(e){note(/permission.denied/i.test(String(e?.code||e.message))?'権限エラー：4.46.0のFirebaseルール・ログイン・開催状況を確認してください。':e.message)}finally{busy=false;b.disabled=false;updateEvent()}});return b};
+ function records(legacy=false){try{const v=JSON.parse(localStorage.getItem(legacy==='overdrive'?previousRecordKey:legacy?recordKey:newRecordKey)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
+ function record(s){if(s.phase!=='won'||!s.p[slot]||s.p[slot].hp<=0&&s.p[slot].damage<=0)return;const id=room||'solo-'+s.start;if(recorded===id)return;recorded=id;try{const legacy=!raid461New(s.boss),r=records(legacy),entry=r[boss]||{wins:0,best:0,last:''};const seen=Array.isArray(entry.seen)?entry.seen:entry.last?[entry.last]:[];if(seen.includes(id))return;const sec=Math.max(1,Math.ceil((s.at-s.start)/1000));r[boss]={wins:Math.max(0,Number(entry.wins)||0)+1,best:entry.best?Math.min(entry.best,sec):sec,last:id,seen:[...seen,id].slice(-100)};localStorage.setItem(legacy?recordKey:newRecordKey,JSON.stringify(r))}catch{}}
+ const act=(label,f)=>{const b=btn(label,async()=>{if(!valid()||busy)return;busy=true;b.disabled=true;try{await f()}catch(e){note(/permission.denied/i.test(String(e?.code||e.message))?'権限エラー：4.50.0のFirebaseルール・ログイン・開催状況を確認してください。':e.message)}finally{busy=false;b.disabled=false;updateEvent()}});return b};
  const state=()=>room?wire?.state:match;
  function mount(){if(!root.isConnected)host.mount(root)}
  function stopScene(){if(screen==='fight')host.end();positions={};commands={};lastMovement='';syncError='';inputDirty=false;screen=''}
  function leave(forget=false){roomOff?.();roomOff=null;room='';wire=null;slot='';match=null;lastPublish=0;lastKey='';recorded='';stopScene();if(forget)remember('');lobby()}
  function eventText(){return !eventLoaded?'開催状況を確認中…':raid453Active(event,now())?event.title+' 開催中 · '+online442Clock((event.end-now())/1000)+' 残り':event&&event.start>now()?event.title+' · '+new Date(event.start).toLocaleString('ja-JP')+' 開始':'限定ボス開催予定なし'}
  function lobby(){
-  if(!valid())return;screen='lobby';mount();body.replaceChildren();const cards=el('div','');cards.className='raid453cards';eventLabel=el('p',eventText());eventLabel.className='raid453event';body.append(eventLabel,el('p','連撃を回避してBREAKを狙おう（ダメージ1.6倍）。シールドで攻撃を防ぐと必殺ゲージ+1。結晶をすべて壊すと反撃チャンス。協力時は倒れた味方に近づいて救助。'),cards);
-  for(const [id,d] of Object.entries(RAID453_BOSSES)){const card=el('article','');card.className='raid453card';card.style.setProperty('--raidaccent',d.color);const title=el('h3',d.name),en=el('small',d.en+' · '+d.difficulty),tag=el('span',id==='celestial'?'期間限定':'常設ボス'),art=el('canvas','');art.width=320;art.height=130;art.className='raid453art';const preview=raid453Initial(id,{a:{uid:owner}},now());preview.p={};preview.boss.stage=id==='celestial'?3:id==='storm'?2:1;art.getContext('2d').save();const c=art.getContext('2d');c.translate(160,65);c.scale(.55,.55);c.translate(-480,-255);raid453Draw(c,preview,id,owner,null,null,0);c.restore();const buttons=el('div','');buttons.className='raid453actions';const solo=act('ソロ挑戦',()=>startSolo(id)),create=act('協力ルーム作成',()=>createRoom(id));solo.dataset.raidEvent=id==='celestial'?'1':'0';create.dataset.raidEvent=id==='celestial'?'1':'0';create.disabled=local;buttons.append(solo,create);const r=records()[id],legacy=records(true)[id],rec=el('small',r?.wins?'新レイド討伐 '+r.wins+'回 · 最速 '+r.best+'秒 · '+d.title:'新レイド討伐記録なし');card.append(art,en,title,tag,el('p',d.desc),el('small','ソロHP '+d.hp+' · '+d.time+'秒 · 3形態'),rec);if(legacy?.wins)card.append(el('small','旧記録：討伐 '+legacy.wins+'回 · 最速 '+legacy.best+'秒'));const gallery=el('details','');gallery.className='raid460phasegallery';gallery.append(el('summary','3形態の外見を見る'));gallery.ontoggle=()=>{if(!gallery.open||gallery.childNodes.length>1)return;const grid=el('div','');grid.className='raid460forms';for(let st=1;st<=3;st++){const form=raid460Form(id,st),tile=el('div',''),pic=el('canvas','');tile.className='raid460formcard';pic.width=274;pic.height=250;const pc=pic.getContext('2d');if(pc){pc.fillStyle='#0c172d';pc.fillRect(0,0,274,250);pc.save();pc.translate(137,123);pc.scale(.91,.91);raid457BossArt(pc,{...preview.boss,x:0,y:0,stage:st,shield:0,kind:'none',cycle:0},id,0);pc.restore()}tile.append(pic,el('strong','PHASE '+st),el('small',form.name));grid.append(tile)}gallery.append(grid)};card.append(gallery,buttons);cards.append(card)}
+  if(!valid())return;screen='lobby';mount();body.replaceChildren();const cards=el('div','');cards.className='raid453cards';eventLabel=el('p',eventText());eventLabel.className='raid453event';body.append(eventLabel,el('p','ボス専用の攻撃を回避してBREAKを狙おう（ダメージ1.75倍）。シールドで攻撃を防ぐと必殺ゲージ+1。結晶をすべて壊すと反撃チャンス。協力時は倒れた味方に近づいて救助。'),cards);
+  for(const [id,d] of Object.entries(RAID453_BOSSES)){const card=el('article','');card.className='raid453card';card.style.setProperty('--raidaccent',d.color);const title=el('h3',d.name),en=el('small',d.en+' · '+d.difficulty),tag=el('span',id==='celestial'?'期間限定':'常設ボス'),art=el('canvas','');art.width=320;art.height=130;art.className='raid453art';const preview=raid453Initial(id,{a:{uid:owner}},now());preview.p={};preview.boss.stage=id==='celestial'?3:id==='storm'?2:1;art.getContext('2d').save();const c=art.getContext('2d');c.translate(160,65);c.scale(.55,.55);c.translate(-480,-255);raid453Draw(c,preview,id,owner,null,null,0);c.restore();const buttons=el('div','');buttons.className='raid453actions';const solo=act('ソロ挑戦',()=>startSolo(id)),create=act('協力ルーム作成',()=>createRoom(id));solo.dataset.raidEvent=id==='celestial'?'1':'0';create.dataset.raidEvent=id==='celestial'?'1':'0';create.disabled=local;buttons.append(solo,create);const r=records()[id],legacy=records(true)[id],previous=records('overdrive')[id],rec=el('small',r?.wins?'新レイド討伐 '+r.wins+'回 · 最速 '+r.best+'秒 · '+d.title:'新レイド討伐記録なし');card.append(art,en,title,tag,el('p',d.desc),el('small','ソロHP '+d.hp+' · '+d.time+'秒 · 3形態'),rec);if(previous?.wins)card.append(el('small','4.48〜4.49記録：討伐 '+previous.wins+'回 · 最速 '+previous.best+'秒'));if(legacy?.wins)card.append(el('small','旧記録：討伐 '+legacy.wins+'回 · 最速 '+legacy.best+'秒'));const gallery=el('details','');gallery.className='raid460phasegallery';gallery.append(el('summary','3形態の外見・能力を見る'));gallery.ontoggle=()=>{if(!gallery.open||gallery.childNodes.length>1)return;const grid=el('div','');grid.className='raid460forms';for(let st=1;st<=3;st++){const form=raid460Form(id,st),tile=el('div',''),pic=el('canvas','');tile.className='raid460formcard';pic.width=274;pic.height=250;const pc=pic.getContext('2d');if(pc){pc.fillStyle='#0c172d';pc.fillRect(0,0,274,250);pc.save();pc.translate(137,123);pc.scale(.91,.91);raid457BossArt(pc,{...preview.boss,x:0,y:0,stage:st,shield:0,kind:'none',cycle:0},id,0);pc.restore()}tile.append(pic,el('strong','PHASE '+st),el('small',form.name),el('small','基本威力 '+RAID461_BALANCE[id].damage[st-1]+' · 装甲 '+Math.round(RAID461_BALANCE[id].armor[st-1]*100)+'%'),el('small','移動 '+RAID461_BALANCE[id].speed[st-1]+' · 最大'+Math.max(...RAID461_COMBOS[id][st-1].map(g=>g.length))+'連撃'));grid.append(tile)}gallery.append(grid)};card.append(gallery,buttons);cards.append(card)}
   const join=el('div','');join.className='raid453join';const code=field('10文字のルームコード',saved());code.autocomplete='off';code.maxLength=10;code.autocapitalize='characters';join.append(el('h3','フレンドのルームに参加'),code,act('参加・再接続',()=>joinRoom(code.value.trim().toUpperCase())),el('small','コードを知っている人だけが参加できます。途中で画面を閉じても、同じコードで再接続できます。'));if(!local)body.append(join);else body.append(el('p','協力プレイ・期間限定イベントはオンラインログインが必要です。'));updateEvent()
  }
  function updateEvent(){if(eventLabel?.isConnected)eventLabel.textContent=eventText();if(screen==='lobby')for(const b of body.querySelectorAll('[data-raid-event="1"]'))b.disabled=local||!eventLoaded||!raid453Active(event,now());}
@@ -3171,7 +3469,7 @@ function raid455Controller(host){
   });
  }
  function result(s){
-  record(s);stopScene();screen='result';mount();body.replaceChildren();const r=el('div','');r.className='raid453result';r.append(el('h2',s.phase==='won'?'RAID CLEAR':s.phase==='aborted'?'中断':'RAID FAILED'),el('h3',RAID453_BOSSES[boss].name),el('p','討伐時間 '+Math.max(0,Math.ceil((s.at-s.start)/1000))+'秒'));for(const [k,p] of Object.entries(s.p).sort((a,b)=>b[1].damage-a[1].damage))r.append(el('p',(wire?.slots?.[k]?.name||(p.uid===owner?profile.name:k))+' · ダメージ '+p.damage+' · HP '+p.hp));if(raid459Enhanced(s.boss,boss)){r.append(el('p','到達形態 '+s.boss.stage+'/3 · ボス残りHP '+s.boss.hp+'/'+s.boss.maxHp));if(s.phase==='lost')r.append(el('p',s.at>=s.until?'時間切れ：結晶を早めに破壊し、BREAK中に必殺を使おう。':'戦闘不能：連撃の順番を覚え、危険な範囲はダッシュかシールドで回避しよう。'));}if(s.phase==='won')r.append(el('p','討伐称号：'+RAID453_BOSSES[boss].title+'（端末内記録）'));r.append(act('ロビーへ戻る',()=>leave(true)));body.append(r)
+  record(s);stopScene();screen='result';mount();body.replaceChildren();const r=el('div','');r.className='raid453result';r.append(el('h2',s.phase==='won'?'RAID CLEAR':s.phase==='aborted'?'中断':'RAID FAILED'),el('h3',RAID453_BOSSES[boss].name),el('p','討伐時間 '+Math.max(0,Math.ceil((s.at-s.start)/1000))+'秒'));for(const [k,p] of Object.entries(s.p).sort((a,b)=>b[1].damage-a[1].damage))r.append(el('p',(wire?.slots?.[k]?.name||(p.uid===owner?profile.name:k))+' · ダメージ '+p.damage+' · HP '+p.hp));if(raid461New(s.boss)){r.append(el('p','到達形態 '+s.boss.stage+'/3 · ボス残りHP '+s.boss.hp+'/'+s.boss.maxHp));if(s.phase==='lost')r.append(el('p',s.at>=s.until?'時間切れ：結晶を早めに破壊し、BREAK中に必殺を使おう。':'戦闘不能：連撃の順番を覚え、危険な範囲はダッシュかシールドで回避しよう。'));}if(s.phase==='won')r.append(el('p','討伐称号：'+RAID453_BOSSES[boss].title+'（端末内記録）'));r.append(act('ロビーへ戻る',()=>leave(true)));body.append(r)
  }
  async function tick(){
   if(!valid())return;updateEvent();if(screen!=='fight')return;const n=now(),s=state();if(!s)return;if(!room){stepSolo();return}
@@ -3746,7 +4044,7 @@ W4B.push(...[
 ].map(([id,name,x,y,w,h,c,roof])=>({id,name,x,y,w,h,c,roof})));
 const W435LIMIT=30;
 W4B.push(...[['library','SHU 図書館',6080,1370,245,240,'#e6d7b8','#557f83'],['aquarium','SHU 水族館',6080,2220,245,240,'#b6dfe9','#397eac'],['bakery','ベーカリー',6080,3060,245,240,'#f3d3af','#ad7450']].map(([id,name,x,y,w,h,c,roof])=>({id,name,x,y,w,h,c,roof})));
-W4B.push({id:'petpark',name:'SHU PET PARK',x:6020,y:3480,w:360,h:320,c:'#e7dec8',roof:'#6aa091'});
+W4B.push({id:'petpark',name:'スティールエッグランド',x:5945,y:3400,w:415,h:420,c:'#e2e2c6',roof:'#457a82'});
 W4B.push({id:'livestage',name:'SHU LIVE STAGE',x:6080,y:1790,w:245,h:240,c:'#c9c9e6',roof:'#65548d'});
 const W430VEH=[['bike','自転車',1000,1.5],['scooter','スクーター',5000,1.8],['car','小型車',20000,2.3],['sportcar','スポーツカー',100000,3]];
 const W430NEWF=[['sofa','コーナーソファ','#bb8c72'],['sofa','雲のソファ','#c5dbe9'],['sofa','ベルベットソファ','#814d82'],['chair','カフェチェア','#b08a6b'],['chair','ラウンジチェア','#537c98'],['chair','透明チェア','#aad6df'],['bed','森のベッド','#80a67e'],['bed','ホテルベッド','#d6bf9c'],['bed','月光ベッド','#6d77b5'],['tv','シアタースクリーン','#53617c'],['tv','レトロテレビ','#b78761'],['pc','配信デスク','#586c99'],['pc','白いワークPC','#b8c8cf'],['plant','南国の鉢植え','#438b69'],['plant','盆栽','#6a8a52'],['shelf','展示棚','#8b735d'],['shelf','ガラス棚','#8eafc2'],['clock','アンティーク時計','#b49a61'],['clock','星の時計','#7c7dbb'],['lamp','星空ランプ','#9b91d8'],['lamp','ミルクランプ','#e7cda5'],['lamp','ガーデンライト','#88b5bc'],['picture','海の絵画','#568fbb'],['picture','夜景の絵画','#53638f'],['toy','うさぎ人形','#d4b0c6'],['toy','ペンギン人形','#67899c'],['console','ネオンゲーム機','#6b69ba'],['piano','コンサートピアノ','#324553'],['guitar','アコースティックギター','#d39a60'],['mirror','星形ミラー','#b2b7db'],['window','カーテン付き窓','#ac91bc'],['box','宝箱','#c9a05f'],['fridge','大型冷蔵庫','#dbe6e9'],['table','丸いカフェテーブル','#c1a17b'],['table','パーティーテーブル','#d3b593'],['rug','オーシャンラグ','#689ab3'],['flower','ラベンダー花壇','#a28cc9'],['tree','桜の庭木','#c989a7'],['fountain','クリスタル噴水','#91c7e8'],['gem','虹色クリスタル','#b28bd4']];
@@ -4422,7 +4720,70 @@ function world452AudienceMotion(c,sec,playing,beat,colors,detail=1,still=false){
  c.restore();
 }
 
-function w4Building(c,b,detail=0){let {x,y,w,h}=b;if(detail)world451HouseShell(c,b,detail);else{w4Rect(c,x+12,y+18,w,h,'#314d4630',12);w4Rect(c,x,y+32,w,h-32,b.c,8);w4Rect(c,x+8,y+40,w-16,h-49,'#ffffff16',6);w4Poly(c,[[x-14,y+52],[x+w/2,y-35],[x+w+14,y+52]],b.roof);w4Poly(c,[[x-14,y+52],[x+w/2,y-35],[x+w/2,y+52]],'#ffffff19');for(let i=0;i<6;i++)w4Line(c,x+12+i*11,y+46-i*4,x+w-12-i*11,y+46-i*4,'#00000014',2);for(let j=0;j<5;j++){const yy=y-25+j*15,half=(yy-y+35)/87*(w/2+14);w4Line(c,x+w/2-half,yy,x+w/2+half,yy,'#ffffff25',2)}}w4Rect(c,x+w/2-29,y+h-60,58,60,'#fff1d6',4);w4Rect(c,x+w/2-25,y+h-57,50,57,'#795f4c',3);w4Rect(c,x+w/2-19,y+h-50,38,28,'#a9d7e6',3);w4Ellipse(c,x+w/2+16,y+h-13,3,3,'#ead18e');for(let dx of [36,w-86]){w4Rect(c,x+dx,y+82,50,45,'#fff6e4',3);w4Rect(c,x+dx+4,y+86,42,37,'#a4d5e5',2);w4Line(c,x+dx+25,y+86,x+dx+25,y+123,'#fff6e4',3);w4Line(c,x+dx+4,y+105,x+dx+46,y+105,'#fff6e4',3)}w4Rect(c,x+w/2-75,y+54,150,23,'#fff9eb',5);w4Text(c,b.name,x+w/2,y+70,13,'#38566a');w4Rect(c,x+w/2-30,y+h+2,60,13,'#b8a690',3);if(detail)world451HouseFinish(c,b,detail);if(b.id==='arena'){w4Rect(c,x+15,y+76,w-30,12,'#63d7f3',5);w4Rect(c,x+15,y+91,w-30,10,'#a092ff',4);for(const q of [x+36,x+w-64]){w4Rect(c,q,y+108,28,h-124,'#2b405e',5);w4Rect(c,q+8,y+118,12,h-144,'#71d7ea',4)}w4Rect(c,x+w/2-88,y+105,176,39,'#273b59',8);w4Text(c,'1 VS 1',x+w/2,y+132,24,'#a9f0ff');w4Rect(c,x+w/2-43,y+h-57,86,57,'#27354b',5);w4Rect(c,x+w/2-40,y+h-54,38,51,'#91c6dd',4);w4Rect(c,x+w/2+2,y+h-54,38,51,'#91c6dd',4)}else if(b.id==='hall'||b.id==='museum'){for(let dx of [18,w-32]){w4Rect(c,x+dx,y+64,14,h-69,'#e9e6da',3);w4Rect(c,x+dx-4,y+65,22,7,'#fff6e8',2)}w4Rect(c,x+4,y+h-11,w-8,8,'#bdc5c1',2)}else if(['furniture','fashion','general','cafe'].includes(b.id)){for(let i=0;i<8;i++){w4Rect(c,x+10+i*(w-20)/8,y+125,(w-20)/8,16,i%2?'#fff2db':b.roof,2)}w4Rect(c,x+10,y+141,w-20,5,'#00000022',2);for(let dx of [32,w-72]){w4Rect(c,x+dx,y+161,40,27,'#b6dbe4',2);w4Line(c,x+dx+20,y+162,x+dx+20,y+186,'#fff',2)}}else if(b.id==='arcade'){w4Rect(c,x+12,y+80,w-24,7,'#b4e4ee',3);for(let dx of [21,w-30])w4Rect(c,x+dx,y+82,9,h-95,'#b599e0',4);for(let i=0;i<4;i++)w4Ellipse(c,x+w/2-36+i*24,y+102,5,5,['#ebc65b','#8bcbdc','#de9eb7','#acb6eb'][i])}else if(['park','market','sports','cinema','hotel','vehicles'].includes(b.id)){if(b.id==='park'){c.strokeStyle='#f5e2e7';c.lineWidth=5;c.beginPath();c.arc(x+w-65,y+65,43,0,Math.PI*2);c.stroke();for(let k=0;k<8;k++){let a=k*Math.PI/4,xx=x+w-65+Math.cos(a)*43,yy=y+65+Math.sin(a)*43;w4Line(c,x+w-65,y+65,xx,yy,'#fff2de',2);w4Rect(c,xx-9,yy-5,18,12,['#f0d68a','#92c9d9','#f2b5c8'][k%3],3)}}else if(b.id==='market'){for(let k=0;k<10;k++)w4Rect(c,x+15+k*(w-30)/10,y+126,(w-30)/10,17,k%2?'#f8efda':'#7aa97f',2)}else if(b.id==='sports'){w4Rect(c,x+w/2-54,y+95,108,28,'#4d7fa2',6);w4Text(c,'SPORTS',x+w/2,y+115,18,'#e1f6fc')}else if(b.id==='cinema'){w4Rect(c,x+w/2-85,y+86,170,44,'#3b3658',7);for(let k=0;k<8;k++)w4Ellipse(c,x+w/2-72+k*20,y+91,3,3,'#eacb76');w4Text(c,'SHU CINEMA',x+w/2,y+116,16,'#f8df9e')}else if(b.id==='hotel'){for(let k=0;k<5;k++){w4Rect(c,x+32+k*(w-64)/5,y+92,34,30,'#f2ecda',3);w4Rect(c,x+37+k*(w-64)/5,y+97,24,20,'#92bed0',2)}}else{w4Rect(c,x+22,y+91,w-44,58,'#83aabd',5);w4Line(c,x+w/2,y+94,x+w/2,y+146,'#e4f0f1',3);w4Text(c,'SHU MOTORS',x+w/2,y+126,17,'#e8f7fb')}}else if(b.id==='station'){w4Ellipse(c,x+w/2,y+103,19,19,'#fff4df');w4Ellipse(c,x+w/2,y+103,15,15,'#e4edf0');w4Line(c,x+w/2,y+103,x+w/2,y+93,'#44677c',2);w4Line(c,x+w/2,y+103,x+w/2+8,y+108,'#44677c',2)}else{if(b.style===1){w4Rect(c,x-10,y+12,w+20,38,b.roof,3);w4Rect(c,x+18,y+77,w-36,45,'#a8dbe7',3);for(let i=1;i<4;i++)w4Line(c,x+18+i*(w-36)/4,y+77,x+18+i*(w-36)/4,y+122,'#f4f5f1',3)}else if(b.style===2){for(let yy=y+80;yy<y+h-10;yy+=13)w4Line(c,x+7,yy,x+w-7,yy,'#79543c44',2)}else if(b.style===3){for(let yy=y+80;yy<y+h-10;yy+=20)for(let xx=x+8+(yy%40);xx<x+w-15;xx+=38){w4Line(c,xx,yy,xx+26,yy,'#7b858855',2);w4Line(c,xx,yy,xx,yy+14,'#7b858855',2)}}w4Rect(c,x+10,y+h-11,w-20,6,'#bd9d7a',2);w4Rect(c,x+13,y+h-36,38,25,'#c7dca8',3);for(let i=0;i<4;i++)w4Ellipse(c,x+18+i*9,y+h-29,4,4,i%2?'#df9fb4':'#e5c76f')}}
+// Permanent facility ID remains petpark. Only the visible exterior and name change.
+function world462EggLandExterior(c,b,detail=0){
+ const {x,y,w,h}=b; c.save();c.translate(x,y);
+ const grad=(a,b,x1=0,y1=0,x2=0,y2=h)=>world451Gradient(c,x1,y1,x2,y2,[[0,a],[1,b]]);
+ // Stone plinth, shadow and tiered facade.
+ w4Rect(c,8,13,w+9,h+8,'#203d5033',18);w4Rect(c,-5,44,w+10,h-31,'#c5cbbb',15);
+ w4Rect(c,0,48,w,h-48,grad('#fff4cd','#d2d6bd'),12);
+ w4Rect(c,10,69,w-20,h-83,grad('#487e82','#274d63'),8);
+ // Large central glass atrium and flanking exhibit wings.
+ const aw=w*.37,ax=(w-aw)/2,wingW=ax-24;
+ for(const side of [0,1]){
+  const wx=side?w-12-wingW:12;
+  w4Rect(c,wx,91,wingW, h-130,grad('#6ca5a3','#25495b'),11);
+  for(let row=0;row<2;row++){
+   const wy=113+row*98;
+   w4Rect(c,wx+9,wy,wingW-18,79,'#e8d7a1',7);
+   w4Rect(c,wx+14,wy+5,wingW-28,69,grad('#b5eff0','#427e9a',wx+14,wy,wx+wingW,wy+79),4);
+   w4Line(c,wx+wingW/2,wy+5,wx+wingW/2,wy+74,'#eaf8d9',3);
+   w4Line(c,wx+14,wy+39,wx+wingW-14,wy+39,'#eaf8d9a8',2);
+   if(detail)w4Poly(c,[[wx+19,wy+10],[wx+39,wy+10],[wx+19,wy+36]],'#efffff55');
+  }
+  w4Rect(c,wx+12,h-104,wingW-24,42,'#315a68',8);
+  w4Ellipse(c,wx+wingW/2,h-83,12,16,'#eaddb0');
+  w4Ellipse(c,wx+wingW/2-3,h-88,3,5,'#fff9df');
+ }
+ // Broad roof, gold trim, egg-shaped observatory.
+ w4Rect(c,-12,40,w+24,52,'#1d4a5b',13);
+ w4Poly(c,[[-10,52],[18,22],[w-18,22],[w+10,52]],grad('#89c9ba','#31677a',0,22,0,52));
+ w4Rect(c,-10,49,w+20,8,'#f2d68f',4);
+ w4Ellipse(c,w/2,37,63,76,grad('#e8e4b8','#82b6a9',w/2-61,-25,w/2+61,80));
+ w4Ellipse(c,w/2,29,50,60,grad('#fbf4d0','#8cbfc4',w/2-32,-30,w/2+48,85));
+ w4Ellipse(c,w/2-15,2,13,28,'#ffffff65');
+ c.strokeStyle='#f6e2a4';c.lineWidth=3;c.beginPath();c.ellipse(w/2,29,25,57,0,0,Math.PI*2);c.stroke();
+ w4Line(c,w/2-47,34,w/2+47,34,'#f8f0cb',3);
+ w4Rect(c,ax-6,90,aw+12,h-104,grad('#e7dca9','#a6c3b4'),8);
+ w4Rect(c,ax+4,96,aw-8,h-115,grad('#2b7182','#18384c'),5);
+ const signW=w-42;w4Rect(c,(w-signW)/2,64,signW,45,'#183b50',10);w4Rect(c,(w-signW)/2+4,68,signW-8,37,'#285b70',8);
+ w4Text(c,'STEAL EGG LAND',w/2,94,23,'#fff3c8');
+ // Vertical atrium frame, entrance and gold ticket desk windows.
+ for(let i=0;i<3;i++){const gx=ax+14+i*(aw-28)/2;w4Line(c,gx,120,gx,h-60,'#a4d6cc',3)}
+ w4Rect(c,ax+10,121,aw-20,102,grad('#9dd9d7','#4b8fa7',0,121,0,223),8);
+ w4Line(c,w/2,123,w/2,222,'#e8efd1',3);w4Line(c,ax+13,174,ax+aw-13,174,'#e8efd1',3);
+ w4Rect(c,ax-9,h-156,aw+18,24,'#e8d49c',6);w4Rect(c,ax-9,h-132,aw+18,8,'#1c4257',3);
+ w4Text(c,'ENTRANCE',w/2,h-140,15,'#264c5d');
+ w4Rect(c,ax+13,h-118,aw-26,118,'#d4e3c5',8);
+ w4Rect(c,ax+19,h-111,(aw-40)/2,108,grad('#9cdbde','#427a91',0,h-111,0,h),4);
+ w4Rect(c,w/2+2,h-111,(aw-40)/2,108,grad('#9cdbde','#427a91',0,h-111,0,h),4);
+ w4Line(c,w/2-7,h-66,w/2-7,h-48,'#f4e3a1',4);w4Line(c,w/2+7,h-66,w/2+7,h-48,'#f4e3a1',4);
+ w4Rect(c,ax-15,h+1,aw+30,12,'#a3aaa0',5);w4Rect(c,ax-22,h+13,aw+44,10,'#c5c6af',5);
+ for(const px of [25,w-25]){w4Rect(c,px-9,h-31,18,25,'#bca579',4);w4Ellipse(c,px,h-37,16,20,'#699b73');w4Ellipse(c,px-4,h-42,9,10,'#a8c18c')}
+ if(detail){for(let i=0;i<9;i++){const a=18+i*(w-36)/8;w4Ellipse(c,a,55,2.6,2.6,'#fff2b0')}w4Line(c,10,h-7,w-10,h-7,'#f3e6c1',3)}
+ c.restore();
+}
+function world462EggLandNight(c,b,light){
+ if(light.lights<.02)return;const {x,y,w,h}=b,aw=w*.37,ax=(w-aw)/2,wingW=ax-24;
+ c.save();c.translate(x,y);c.globalAlpha=light.lights*.6;
+ for(const wx of [12,w-12-wingW])for(let row=0;row<2;row++)w4Rect(c,wx+16,120+row*98,wingW-32,65,'#ffe1a1',5);
+ w4Rect(c,ax+14,125,aw-28,94,'#b8fff0',7);
+ c.globalAlpha=light.lights*.9;for(let i=0;i<9;i++)w4Ellipse(c,18+i*(w-36)/8,55,3,3,'#fff2b1');
+ for(const px of [ax-4,ax+aw+4]){w4Ellipse(c,px,h-100,10,10,'#ffe5a94d');w4Ellipse(c,px,h-100,4,4,'#fff1c2')}
+ c.restore();
+}
+
+function w4Building(c,b,detail=0){if(b.id==='petpark'){world462EggLandExterior(c,b,detail);return}let {x,y,w,h}=b;if(detail)world451HouseShell(c,b,detail);else{w4Rect(c,x+12,y+18,w,h,'#314d4630',12);w4Rect(c,x,y+32,w,h-32,b.c,8);w4Rect(c,x+8,y+40,w-16,h-49,'#ffffff16',6);w4Poly(c,[[x-14,y+52],[x+w/2,y-35],[x+w+14,y+52]],b.roof);w4Poly(c,[[x-14,y+52],[x+w/2,y-35],[x+w/2,y+52]],'#ffffff19');for(let i=0;i<6;i++)w4Line(c,x+12+i*11,y+46-i*4,x+w-12-i*11,y+46-i*4,'#00000014',2);for(let j=0;j<5;j++){const yy=y-25+j*15,half=(yy-y+35)/87*(w/2+14);w4Line(c,x+w/2-half,yy,x+w/2+half,yy,'#ffffff25',2)}}w4Rect(c,x+w/2-29,y+h-60,58,60,'#fff1d6',4);w4Rect(c,x+w/2-25,y+h-57,50,57,'#795f4c',3);w4Rect(c,x+w/2-19,y+h-50,38,28,'#a9d7e6',3);w4Ellipse(c,x+w/2+16,y+h-13,3,3,'#ead18e');for(let dx of [36,w-86]){w4Rect(c,x+dx,y+82,50,45,'#fff6e4',3);w4Rect(c,x+dx+4,y+86,42,37,'#a4d5e5',2);w4Line(c,x+dx+25,y+86,x+dx+25,y+123,'#fff6e4',3);w4Line(c,x+dx+4,y+105,x+dx+46,y+105,'#fff6e4',3)}w4Rect(c,x+w/2-75,y+54,150,23,'#fff9eb',5);w4Text(c,b.name,x+w/2,y+70,13,'#38566a');w4Rect(c,x+w/2-30,y+h+2,60,13,'#b8a690',3);if(detail)world451HouseFinish(c,b,detail);if(b.id==='arena'){w4Rect(c,x+15,y+76,w-30,12,'#63d7f3',5);w4Rect(c,x+15,y+91,w-30,10,'#a092ff',4);for(const q of [x+36,x+w-64]){w4Rect(c,q,y+108,28,h-124,'#2b405e',5);w4Rect(c,q+8,y+118,12,h-144,'#71d7ea',4)}w4Rect(c,x+w/2-88,y+105,176,39,'#273b59',8);w4Text(c,'1 VS 1',x+w/2,y+132,24,'#a9f0ff');w4Rect(c,x+w/2-43,y+h-57,86,57,'#27354b',5);w4Rect(c,x+w/2-40,y+h-54,38,51,'#91c6dd',4);w4Rect(c,x+w/2+2,y+h-54,38,51,'#91c6dd',4)}else if(b.id==='hall'||b.id==='museum'){for(let dx of [18,w-32]){w4Rect(c,x+dx,y+64,14,h-69,'#e9e6da',3);w4Rect(c,x+dx-4,y+65,22,7,'#fff6e8',2)}w4Rect(c,x+4,y+h-11,w-8,8,'#bdc5c1',2)}else if(['furniture','fashion','general','cafe'].includes(b.id)){for(let i=0;i<8;i++){w4Rect(c,x+10+i*(w-20)/8,y+125,(w-20)/8,16,i%2?'#fff2db':b.roof,2)}w4Rect(c,x+10,y+141,w-20,5,'#00000022',2);for(let dx of [32,w-72]){w4Rect(c,x+dx,y+161,40,27,'#b6dbe4',2);w4Line(c,x+dx+20,y+162,x+dx+20,y+186,'#fff',2)}}else if(b.id==='arcade'){w4Rect(c,x+12,y+80,w-24,7,'#b4e4ee',3);for(let dx of [21,w-30])w4Rect(c,x+dx,y+82,9,h-95,'#b599e0',4);for(let i=0;i<4;i++)w4Ellipse(c,x+w/2-36+i*24,y+102,5,5,['#ebc65b','#8bcbdc','#de9eb7','#acb6eb'][i])}else if(['park','market','sports','cinema','hotel','vehicles'].includes(b.id)){if(b.id==='park'){c.strokeStyle='#f5e2e7';c.lineWidth=5;c.beginPath();c.arc(x+w-65,y+65,43,0,Math.PI*2);c.stroke();for(let k=0;k<8;k++){let a=k*Math.PI/4,xx=x+w-65+Math.cos(a)*43,yy=y+65+Math.sin(a)*43;w4Line(c,x+w-65,y+65,xx,yy,'#fff2de',2);w4Rect(c,xx-9,yy-5,18,12,['#f0d68a','#92c9d9','#f2b5c8'][k%3],3)}}else if(b.id==='market'){for(let k=0;k<10;k++)w4Rect(c,x+15+k*(w-30)/10,y+126,(w-30)/10,17,k%2?'#f8efda':'#7aa97f',2)}else if(b.id==='sports'){w4Rect(c,x+w/2-54,y+95,108,28,'#4d7fa2',6);w4Text(c,'SPORTS',x+w/2,y+115,18,'#e1f6fc')}else if(b.id==='cinema'){w4Rect(c,x+w/2-85,y+86,170,44,'#3b3658',7);for(let k=0;k<8;k++)w4Ellipse(c,x+w/2-72+k*20,y+91,3,3,'#eacb76');w4Text(c,'SHU CINEMA',x+w/2,y+116,16,'#f8df9e')}else if(b.id==='hotel'){for(let k=0;k<5;k++){w4Rect(c,x+32+k*(w-64)/5,y+92,34,30,'#f2ecda',3);w4Rect(c,x+37+k*(w-64)/5,y+97,24,20,'#92bed0',2)}}else{w4Rect(c,x+22,y+91,w-44,58,'#83aabd',5);w4Line(c,x+w/2,y+94,x+w/2,y+146,'#e4f0f1',3);w4Text(c,'SHU MOTORS',x+w/2,y+126,17,'#e8f7fb')}}else if(b.id==='station'){w4Ellipse(c,x+w/2,y+103,19,19,'#fff4df');w4Ellipse(c,x+w/2,y+103,15,15,'#e4edf0');w4Line(c,x+w/2,y+103,x+w/2,y+93,'#44677c',2);w4Line(c,x+w/2,y+103,x+w/2+8,y+108,'#44677c',2)}else{if(b.style===1){w4Rect(c,x-10,y+12,w+20,38,b.roof,3);w4Rect(c,x+18,y+77,w-36,45,'#a8dbe7',3);for(let i=1;i<4;i++)w4Line(c,x+18+i*(w-36)/4,y+77,x+18+i*(w-36)/4,y+122,'#f4f5f1',3)}else if(b.style===2){for(let yy=y+80;yy<y+h-10;yy+=13)w4Line(c,x+7,yy,x+w-7,yy,'#79543c44',2)}else if(b.style===3){for(let yy=y+80;yy<y+h-10;yy+=20)for(let xx=x+8+(yy%40);xx<x+w-15;xx+=38){w4Line(c,xx,yy,xx+26,yy,'#7b858855',2);w4Line(c,xx,yy,xx,yy+14,'#7b858855',2)}}w4Rect(c,x+10,y+h-11,w-20,6,'#bd9d7a',2);w4Rect(c,x+13,y+h-36,38,25,'#c7dca8',3);for(let i=0;i<4;i++)w4Ellipse(c,x+18+i*9,y+h-29,4,4,i%2?'#df9fb4':'#e5c76f')}}
 function world401Confirm(){
  if(document.getElementById('w401confirm'))return;
  const d=el('dialog','');d.id='w401confirm';d.className='w401confirm';d.setAttribute('aria-labelledby','w401confirmtitle');
@@ -4597,7 +4958,7 @@ function w460State(a,now){const {day,week}=w460Periods(now);a.quest460??={day:w4
 function w460Bump(a,now,key,npc=-1){const q=w460State(a,now);if(key==='talk'){const bit=2**npc;if(q.day.mask&bit)return false;q.day.mask|=bit}const keys=key==='fish'||key==='plant'?[key,'gather']:[key];for(const row of [q.day,q.week,q.life])for(const k of keys)row[k]=Math.min(1000000,(row[k]||0)+1);return true}
 function w460Claim(a,now,group,id){const q=w460State(a,now),defs=group==='day'?W460DAILY:group==='week'?W460WEEKLY:W460ACH,def=defs.find(v=>v[0]===id);if(!def||q[group][id]||q[group][def[1]]<def[2])return;const item=def[5];q[group][id]=true;a.coins=Math.min(1000000000,a.coins+def[3]);if(item){a.owned??={};a.owned[item]=Math.min(99,(a.owned[item]||0)+1)}return a}
 function playMerge479(old,start,end){const last=Number(old?.lastAt||0),total=Number(old?.totalMs||0);if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||end<=start||end-start>35000)return;const add=Math.max(0,end-Math.max(start,last));if(!add)return;return {totalMs:Math.min(1000000000000,total+add),lastAt:end};}
-// Ver.4.11.1 — PET PARK. Shared deterministic roster, individual collection.
+// Ver.4.11.1 — STEAL EGG LAND. Shared deterministic roster, individual collection.
 const PET411_R=['コモン','レア','スーパーレア','エピック','レジェンド','ミシック','コズミック','シークレット','エターナル','ディバイン'];
 const PET411_C=['#a8b0b5','#67c886','#65b6f0','#b797ed','#e6c365','#ef758a','#8298ef','#f2e5f4','#ff91cc','#ffdb71'];
 const PET411_RATE=[8,16,35,50,85,130,180,260,350,500]; // milli-SC/sec
@@ -4801,7 +5162,7 @@ function world400Panel(){
  function cream415SetTarget(value){if(cream415.target&&!value){chat.value='';cream415.userSay='';cream415.userUntil=0;}cream415.target=!!value;cream415Target.textContent=cream415.target?'宛先：AI':'宛先：近くの人';chat.placeholder=cream415.target?'しゅうくりーむへ（60文字）':'近くのメンバーにひとこと（60文字）';}
  // 4.15.6: local game context, independent of the normal AI chat and external search.
  const CREAM4156_INFO={hall:'住宅や街の案内を確認できる市役所だよ。',furniture:'家具を購入したり相談したりできるよ。',fashion:'アバターの衣装や見た目を設定できるよ。',general:'生活用品や装飾品を扱っているよ。',arcade:'ゲーム一覧やオンライン対戦を楽しめるよ。',cafe:'椅子で休憩したり、カフェの仕事をしたりできるよ。',museum:'自然史の展示や、採集物の寄贈ができるよ。',station:'中央広場や商業地区、南地区、自然地区へ移動できるよ。',arena:'対戦受付や練習ができるよ。',playpark:'鬼ごっこやかくれんぼの受付があるよ。',park:'観覧車やジェットコースターなどの乗り物があるよ。',hauntedhouse:'暗い回廊を進んでダークライドに乗れるよ。',mazegarden:'分岐や行き止まりのある迷路を探索できるよ。',festival:'イベント案内やランキングを確認できるよ。',market:'採集物の売却や生活用品の購入ができるよ。',sports:'ターゲットや反応速度のチャレンジができるよ。',cinema:'星空や海のシアターを楽しめるよ。',hotel:'フロントで宿泊受付、ラウンジで休憩ができるよ。',vehicles:'乗り物の購入や試乗ができるよ。',library:'本や自然図鑑、クイズを楽しめるよ。',aquarium:'大水槽で魚を観察できるよ。',bakery:'パンやカフェスペースがあるよ。',livestage:'ライブを楽しむ会場だよ。'};
- const CREAM4156_ALIASES={hall:['市役所'],cafe:['カフェ','喫茶店'],arcade:['ゲーセン','ゲームセンター'],aquarium:['水族館','大水槽'],livestage:['ライブ会場','ライブドーム'],park:['遊園地'],hotel:['ホテル'],library:['図書館'],vehicles:['車屋','乗り物ショップ'],fashion:['服屋'],hauntedhouse:['お化け屋敷','ホラーハウス'],mazegarden:['迷路'],arena:['アリーナ'],bakery:['パン屋'],cinema:['映画館'],market:['市場'],station:['駅'],museum:['博物館']};
+ const CREAM4156_ALIASES={petpark:['STEAL EGG LAND','ペットパーク','SHU PET PARK'],hall:['市役所'],cafe:['カフェ','喫茶店'],arcade:['ゲーセン','ゲームセンター'],aquarium:['水族館','大水槽'],livestage:['ライブ会場','ライブドーム'],park:['遊園地'],hotel:['ホテル'],library:['図書館'],vehicles:['車屋','乗り物ショップ'],fashion:['服屋'],hauntedhouse:['お化け屋敷','ホラーハウス'],mazegarden:['迷路'],arena:['アリーナ'],bakery:['パン屋'],cinema:['映画館'],market:['市場'],station:['駅'],museum:['博物館']};
  function cream4156Here(){if(parkRide463)return {id:parkRide463.type,name:W463RIDES[parkRide463.type]?.name||'アトラクション',ride:true};if(privateScene(scene.kind))return {id:'house',name:scene.kind==='garden'?'住宅の庭':scene.kind==='upper'?'住宅の2階':'住宅'};if(isHotel465(scene.id))return {id:'hotelroom',name:sharedHotel465(scene.id)?'ホテルの共用客室':'ホテルの客室'};if(scene.id==='town'&&park462Inside())return {id:'park',name:'遊園地'};if(scene.id==='town')return {id:'town',name:'SHU TOWN'};return {id:scene.id,name:scene.id==='aquarium'?'水族館・大水槽ホール':npc461Name(scene.id)||AQUA479[scene.id]?.name||W410MUSE[scene.id]?.[0]||W4B.find(b=>b.id===scene.id)?.name||cream415Scene()};}
  function cream4156Nearby(){if(scene.kind!=='public'||scene.id!=='town')return [];const out=buildings().filter(b=>!b.owner&&b.npc===undefined&&Number.isFinite(b.x)&&Number.isFinite(b.y)).map(b=>{const dx=Math.max(b.x-pos.x,0,pos.x-b.x-b.w),dy=Math.max(b.y-pos.y,0,pos.y-b.y-b.h),fx=b.x+b.w/2,fy=b.y+b.h+25;return {id:b.id,name:b.name,d:Math.hypot(dx,dy),x:fx,y:fy};});if(park462Inside())for(const r of park462Rides())out.push({id:r.type,name:r.name,ride:true,d:Math.max(0,Math.hypot(pos.x-r.x,pos.y-r.y)-r.r),x:r.x,y:r.y});return out.sort((a,b)=>a.d-b.d||String(a.id).localeCompare(String(b.id)));}
  function cream4156Direction(q){const dx=q.x-pos.x,dy=q.y-pos.y;if(Math.hypot(dx,dy)<65)return 'すぐ近く';return Math.abs(dx)>Math.abs(dy)?dx>0?'マップの右':'マップの左':dy>0?'マップの下':'マップの上';}
@@ -5016,7 +5377,7 @@ function cream4156Context(raw){const n=shu4140Norm(raw),here=cream4156Here(),nea
  }
  function layoutNotices(){const sr=stage.getBoundingClientRect(),br=bar.getBoundingClientRect(),mr=mini.getBoundingClientRect(),top=Math.max(8,br.bottom-sr.top+8),avail=Math.max(100,mr.left-sr.left-20);mini.style.setProperty('top',top+'px','important');for(const e of [syncBadge,msg]){e.style.maxWidth=Math.min(440,avail)+'px';const noticeTop=live485Rect&&!live485Screen.hidden?Math.max(top,live485Rect.y+live485Rect.h+8):top;e.style.top=(noticeTop+(e===msg&&!syncBadge.hidden?syncBadge.offsetHeight+5:0))+'px'}}
  function miniMap(t,actors,d){stage.classList.toggle('w4100live',scene.id==='livestage');stage.classList.toggle('w4100ride',!!parkRide463);if(t-miniAt<180)return;miniAt=t;layoutNotices();if(parkRide463)return;const r=mini.getBoundingClientRect(),lw=Math.max(80,r.width-4),lh=Math.max(60,r.height-4),pr=Math.min(3,window.devicePixelRatio||1),pw=Math.round(lw*pr),ph=Math.round(lh*pr);if(mini.width!==pw||mini.height!==ph){mini.width=pw;mini.height=ph}const c=mini.getContext('2d'),w=lw,h=lh;c.setTransform(pw/w,0,0,ph/h,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.fillStyle='#243d4e';c.fillRect(0,0,w,h);const z=Math.min((w-6)/d.w,(h-15)/d.h),ox=(w-d.w*z)/2,oy=2+(h-14-d.h*z)/2;c.save();c.translate(ox,oy);c.scale(z,z);if(pet411Room()){c.fillStyle='#a9c89a';c.fillRect(0,0,d.w,d.h);for(let a=0;a<6;a++){c.fillStyle=PET411_BG[a];c.fillRect(0,60+(5-a)*720,d.w,710)}for(const e of pet411Eggs()){if(!pet411Claimed(e)){c.fillStyle=PET411_C[e.r];c.fillRect(e.x-27,e.y-27,54,54)}}for(let i=0;i<PET412_COUNT;i++){const q=pet412Plot(i);c.fillStyle=pet412Own()&&i===pet412Slot?'#ffe28b':pet412Visible(pet412Slots['b'+i])?'#50886b':'#d8cbae';c.fillRect(q.x,q.y,q.w,q.h)}if(pet411Boss){c.fillStyle='#f66';c.fillRect(pet411Boss.x-40,pet411Boss.y-40,80,80)}}else if(d.w>960){try{if(!terrainCache?.width||!terrainCache?.height)throw Error('地図準備中');c.drawImage(terrainCache,0,0,d.w,d.h)}catch{c.fillStyle='#a9c89a';c.fillRect(0,0,d.w,d.h);if(scene.id==='town'){c.fillStyle='#edf2d4';for(const b of W4B)c.fillRect(b.x,b.y,b.w,b.h);}}}else{c.fillStyle='#b5c8c5';c.fillRect(0,0,d.w,d.h);for(const f of interiorObjects()){c.fillStyle='#788d9e';c.fillRect(f.x-15,f.y-12,30,24)}if(scene.id==='hauntedhouse'){c.fillStyle='#60586b';for(const [x,y,w,h] of horror472Walls)c.fillRect(x,y,w,h)}}c.restore();for(const a of actors){const x=ox+a.p.x*z,y=oy+a.p.y*z;c.fillStyle=a.id===CREAM415_ID?'#b48cf4':a.id===owner?'#159bff':'#fff';c.strokeStyle=a.id===owner?'#fff':'#173d52';c.lineWidth=1;c.beginPath();c.arc(x,y,a.id===owner?3.5:2.6,0,Math.PI*2);c.fill();c.stroke()}w4Text(c,'同じマップ '+actors.filter(a=>a.id!==CREAM415_ID).length+'人'+(actors.some(a=>a.id===CREAM415_ID)?' + AI':''),w/2,h-3,8,'#fff');}
- function vehicleMenu(){if(pet411Room()){ride='';report('ペットパーク内では乗り物を使用できません。');return;}if(parkRide463)throw Error('降車してから利用してください');const p=modal('乗り物・ガレージ');p.append(el('p','購入した乗り物は街と旧住宅地区で使用できます。施設・対戦では自動で降ります。'));const input=el('input','');input.type='color';input.value=rideColor;p.append(el('label','車体カラー'),input);for(const [id,name,cost,speed] of W430VEH){const owned=account.vehicles430?.[id],cv=el('canvas','');cv.width=110;cv.height=55;w430Vehicle(cv.getContext('2d'),55,30,id,rideColor,1,false,0);p.append(cv,el('strong',name+' · '+speed+'倍'),actionButton(owned?'乗る':scene.id==='vehicles'?'購入 '+cost.toLocaleString()+' SC':'ショップへ · '+cost.toLocaleString()+' SC',async()=>{if(pet411Room()){ride='';report('ペットパーク内では乗り物を使用できません。');return;}if(!owned){if(scene.id!=='vehicles')return go('public','vehicles',{x:480,y:505});await txn(a=>{if(a.coins<cost||a.vehicles430?.[id])return;a.coins-=cost;a.vehicles430??={};a.vehicles430[id]=true;a.rideColor430=input.value;return a})}else await txn(a=>{a.rideColor430=input.value;return a});rideColor=input.value;if(pet411Room()){ride='';send(true);close();report('ペットパーク内では乗り物を使用できません。');return;}if(dims().w>960){ride=id;send(true);close();report(name+'に乗りました')}else{report('購入済み。街で乗車できます。');vehicleMenu()}}))}p.append(actionButton('色を保存',async()=>{await txn(a=>{a.rideColor430=input.value;return a});rideColor=input.value;send(true);close()}),actionButton('降りる',()=>{ride='';send(true);close()}))}
+ function vehicleMenu(){if(pet411Room()){ride='';report('スティールエッグランド内では乗り物を使用できません。');return;}if(parkRide463)throw Error('降車してから利用してください');const p=modal('乗り物・ガレージ');p.append(el('p','購入した乗り物は街と旧住宅地区で使用できます。施設・対戦では自動で降ります。'));const input=el('input','');input.type='color';input.value=rideColor;p.append(el('label','車体カラー'),input);for(const [id,name,cost,speed] of W430VEH){const owned=account.vehicles430?.[id],cv=el('canvas','');cv.width=110;cv.height=55;w430Vehicle(cv.getContext('2d'),55,30,id,rideColor,1,false,0);p.append(cv,el('strong',name+' · '+speed+'倍'),actionButton(owned?'乗る':scene.id==='vehicles'?'購入 '+cost.toLocaleString()+' SC':'ショップへ · '+cost.toLocaleString()+' SC',async()=>{if(pet411Room()){ride='';report('スティールエッグランド内では乗り物を使用できません。');return;}if(!owned){if(scene.id!=='vehicles')return go('public','vehicles',{x:480,y:505});await txn(a=>{if(a.coins<cost||a.vehicles430?.[id])return;a.coins-=cost;a.vehicles430??={};a.vehicles430[id]=true;a.rideColor430=input.value;return a})}else await txn(a=>{a.rideColor430=input.value;return a});rideColor=input.value;if(pet411Room()){ride='';send(true);close();report('スティールエッグランド内では乗り物を使用できません。');return;}if(dims().w>960){ride=id;send(true);close();report(name+'に乗りました')}else{report('購入済み。街で乗車できます。');vehicleMenu()}}))}p.append(actionButton('色を保存',async()=>{await txn(a=>{a.rideColor430=input.value;return a});rideColor=input.value;send(true);close()}),actionButton('降りる',()=>{ride='';send(true);close()}))}
  // NPCs are decorative local simulations, deterministic from shared time. No player presence writes.
  const npc460Defs=[
  ['resident','はる','住民','town',2090,1040,'#dc9e9a','街を散歩しているよ。毎日・毎週のクエストは自由に挑戦できるよ。','クエストを見る','quest'],
@@ -5691,7 +6052,7 @@ function arena445HitLabel(hit,now,own=false){
  function practiceAttack(){const n=duelNow();if(transition||modalOpen||!menu.hidden||n<practiceStart||n-practiceLast<W420CD||practiceHp<=0||practiceBot<=0||n>=practiceStart+training440.duration)return;const special=n-lastSpecial<500&&charge>=3;if(!special&&!spend436(n))return;practiceLast=n;training440.shots++;const v=shot436(special,n),hit=energyHit(bot,special,v.a)&&n>=training440.botShield;if(hit){training440.hits++;const damage=Math.min(practiceBot,damage437(v.style,special,true));practiceBot-=damage;localHit436={x:bot.x,y:bot.y,at:n,damage};}if(special)charge=0;else if(hit)charge=Math.min(3,charge+1);}
 
  let pixelRatio=1;function fitCanvas(){const r=stage.getBoundingClientRect();if(r.width<1||r.height<1)return;pixelRatio=inBattle436()?Math.max(1,Math.min(3,window.devicePixelRatio||1,Math.sqrt(4200000/(r.width*r.height)))):world451PixelRatio(r.width,r.height,window.devicePixelRatio||1,gfx451Profile);const w=Math.max(1,Math.round(r.width*pixelRatio)),h=Math.max(1,Math.round(r.height*pixelRatio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}}const observer=typeof ResizeObserver==='function'?new ResizeObserver(fitCanvas):null;observer?.observe(stage);window.addEventListener('resize',fitCanvas);canvas.addEventListener('contextlost',context456Lost);canvas.addEventListener('contextrestored',context456Restored);fitCanvas();const aliveLabel=()=>{money.textContent=(account?.coins??0).toLocaleString('ja-JP')+' SC';if(raid455Battle){area.textContent='SHU ARENA · RAID';return}area.textContent=scene.kind==='garden'?(houses[scene.id]?.name||'住宅')+'・庭':(scene.kind==='house'||scene.kind==='upper')?(houses[scene.id]?.name||'住宅')+(scene.kind==='upper'?' · 2階':''):isHotel465(scene.id)?hotelTitle465():scene.id==='practice'?(training440.difficulty===6?'SHU ARENA · しゅうくりーむ':'SHU ARENA · 練習'):scene.id.startsWith(W420DUEL)?'SHU ARENA · DUEL':scene.id==='town'?'SHU TOWN':scene.id.startsWith('res')?'住宅地区 '+(Number(scene.id.slice(3))+1):npc461Name(scene.id)||AQUA479[scene.id]?.name||W410MUSE[scene.id]?.[0]||W4B.find(b=>b.id===scene.id)?.name||'SHU WORLD';refreshWorldMenu()};
- function permissionError(e){return /permission[_ -]?denied|permission denied/i.test(String(e?.code||'')+' '+String(e?.message||e||''))}function refreshSync(){if(!active())return;const issue=ruleState==='old'?'Firebaseルールの更新が必要':presenceProblem||saveProblem||[...watchProblems.values()][0]||syncProblem;syncBadge.hidden=!issue;syncBadge.textContent=issue?'通信：'+issue:'';layoutNotices()}function report(t,ms=4600){if(!active())return;clearTimeout(toastTimer);msg.textContent=String(t);msg.hidden=false;layoutNotices();toastTimer=setTimeout(()=>{if(active()){msg.hidden=true;msg.textContent=''}},ms)}function error(e,context='操作'){console.warn('SHU WORLD '+context,e);if(permissionError(e)){report(context+'の権限がありません。メニューの「通信状態」を確認してください。',7200);return}report(context+'：'+String(e?.message||e),6500)}async function checkRules(){try{await get(ref(db,base+'compat431'));if(!active())return;ruleState='ok';syncProblem=''}catch(e){if(!active())return;ruleState=permissionError(e)?'old':'unknown';syncProblem=ruleState==='unknown'?'接続を確認中':''}refreshSync()}function syncMenu(){const p=modal('通信状態・更新確認');p.append(el('p',ruleState==='ok'?'Ver.4.3.1のFirebaseルールを確認できました。':ruleState==='old'?'Ver.4.3.1のFirebaseルールが未反映、またはログイン権限が不足しています。管理者は Realtime Database のルールを最新版に更新し、再読み込みしてください。':'ルールを確認できていません。ネット接続とログイン状態を確認してください。'),el('p','現在の同期：'+(presenceProblem||saveProblem||[...watchProblems.values()][0]||syncProblem||(connected?'接続中':'未接続'))),el('p',scene.id==='npcHome15'?'しゅうくりーむの家にはVer.4.15.1以降の専用住宅対応ルールが必要です。権限不足の場合は管理者がルールを確認してから再確認してください。':'権限不足の場合は、公開済みルールとログイン状態を確認してください。'),actionButton('再確認',async()=>{await checkRules();if(connected){sendRetryAt=0;positionRetryAt=0;positionSignature='';await attachRoom();await savePosition(true)}syncMenu()}))}function close(){if(raid455ControllerRef&&!raid455Mounting&&!raid455Battle){const r=raid455ControllerRef;raid455ControllerRef=null;r.dispose();drawer.classList.remove('raid455drawer')}compress439Detach();live485PanelClose();live480UI=null;audio487UI=null;confirm477Cancel?.();admin451CloseWorld();play450StopList();if(duelListOff){duelListOff();duelListOff=null}menu.hidden=true;drawer.hidden=true;drawer.replaceChildren();modalOpen=false;editing=false;selected=null;keys.clear();joy={x:0,y:0};knob.style.transform='';compress439Paint();if(active())canvas.focus({preventScroll:true});}function modal(title){close();drawer.classList.remove('pet423drawer','raid455drawer');modalOpen=true;drawer.hidden=false;compress439Hud.hidden=true;let head=el('div','');head.className='w4bar';head.append(el('h3',title),btn('閉じる',close));drawer.append(head);requestAnimationFrame(()=>{if(!drawer.hidden&&active())drawer.scrollIntoView({block:'nearest',behavior:'smooth'})});return drawer}function actionButton(t,f){const b=btn(t,async()=>{if(b.dataset.pending==='1')return;b.dataset.pending='1';b.disabled=true;const host=drawer.contains(b)?drawer:null;let note=null;try{if(host){note=el('p','処理中…');note.className='w477feedback';note.setAttribute('role','status');b.after(note)}await f();if(note?.isConnected)note.remove()}catch(e){error(e,t);if(note?.isConnected){note.classList.add('bad');note.textContent=t+'：'+(permissionError(e)?'Firebaseの保存権限が不足しています。':'')+String(e?.message||e)}}finally{delete b.dataset.pending;b.disabled=false}});return b}function menuCanFloorMove(){return scene.kind==='upper'||(scene.kind==='house'&&houses[scene.id]?.level>=2)}function menuCanEditHome(){return privateScene(scene.kind)&&scene.id===owner}function menuCanFacility(){return park462Inside()||scene.kind==='public'&&(isAqua479(scene.id)||W4B.some(b=>b.id===scene.id))}function refreshWorldMenu(){if(!menuButtons)return;const row=[menuButtons.sync,menuButtons.collection,...(pet411Room()?[]:[menuButtons.vehicle]),menuButtons.audio];if(cream415Allowed())row.unshift(actionButton('しゅうくりーむ · AI',cream415Menu));if(!play450&&!inBattle436())row.push(actionButton('ペットパーク',pet411Menu));if(menuCanFloorMove())row.push(menuButtons.floor);if(scene.kind==='public'&&scene.id==='arena')row.push(menuButtons.duel);if(menuCanEditHome())row.push(menuButtons.build);if(menuCanFacility()&&scene.id!=='arena')row.push(menuButtons.facility);if(admin451Allowed()&&ready&&!play450&&!inBattle436())row.unshift(menuButtons.admin451,menuButtons.broadcast436);row.push(menuButtons.quests,menuButtons.events,menuButtons.weather,menuButtons.graphics,menuButtons.map,menuButtons.home,menuButtons.visit,menuButtons.avatar,menuButtons.inventory,menuButtons.exit);menu.replaceChildren(...row)}
+ function permissionError(e){return /permission[_ -]?denied|permission denied/i.test(String(e?.code||'')+' '+String(e?.message||e||''))}function refreshSync(){if(!active())return;const issue=ruleState==='old'?'Firebaseルールの更新が必要':presenceProblem||saveProblem||[...watchProblems.values()][0]||syncProblem;syncBadge.hidden=!issue;syncBadge.textContent=issue?'通信：'+issue:'';layoutNotices()}function report(t,ms=4600){if(!active())return;clearTimeout(toastTimer);msg.textContent=String(t);msg.hidden=false;layoutNotices();toastTimer=setTimeout(()=>{if(active()){msg.hidden=true;msg.textContent=''}},ms)}function error(e,context='操作'){console.warn('SHU WORLD '+context,e);if(permissionError(e)){report(context+'の権限がありません。メニューの「通信状態」を確認してください。',7200);return}report(context+'：'+String(e?.message||e),6500)}async function checkRules(){try{await get(ref(db,base+'compat431'));if(!active())return;ruleState='ok';syncProblem=''}catch(e){if(!active())return;ruleState=permissionError(e)?'old':'unknown';syncProblem=ruleState==='unknown'?'接続を確認中':''}refreshSync()}function syncMenu(){const p=modal('通信状態・更新確認');p.append(el('p',ruleState==='ok'?'Ver.4.3.1のFirebaseルールを確認できました。':ruleState==='old'?'Ver.4.3.1のFirebaseルールが未反映、またはログイン権限が不足しています。管理者は Realtime Database のルールを最新版に更新し、再読み込みしてください。':'ルールを確認できていません。ネット接続とログイン状態を確認してください。'),el('p','現在の同期：'+(presenceProblem||saveProblem||[...watchProblems.values()][0]||syncProblem||(connected?'接続中':'未接続'))),el('p',scene.id==='npcHome15'?'しゅうくりーむの家にはVer.4.15.1以降の専用住宅対応ルールが必要です。権限不足の場合は管理者がルールを確認してから再確認してください。':'権限不足の場合は、公開済みルールとログイン状態を確認してください。'),actionButton('再確認',async()=>{await checkRules();if(connected){sendRetryAt=0;positionRetryAt=0;positionSignature='';await attachRoom();await savePosition(true)}syncMenu()}))}function close(){if(raid455ControllerRef&&!raid455Mounting&&!raid455Battle){const r=raid455ControllerRef;raid455ControllerRef=null;r.dispose();drawer.classList.remove('raid455drawer')}compress439Detach();live485PanelClose();live480UI=null;audio487UI=null;confirm477Cancel?.();admin451CloseWorld();play450StopList();if(duelListOff){duelListOff();duelListOff=null}menu.hidden=true;drawer.hidden=true;drawer.replaceChildren();modalOpen=false;editing=false;selected=null;keys.clear();joy={x:0,y:0};knob.style.transform='';compress439Paint();if(active())canvas.focus({preventScroll:true});}function modal(title){close();drawer.classList.remove('pet423drawer','raid455drawer');modalOpen=true;drawer.hidden=false;compress439Hud.hidden=true;let head=el('div','');head.className='w4bar';head.append(el('h3',title),btn('閉じる',close));drawer.append(head);requestAnimationFrame(()=>{if(!drawer.hidden&&active())drawer.scrollIntoView({block:'nearest',behavior:'smooth'})});return drawer}function actionButton(t,f){const b=btn(t,async()=>{if(b.dataset.pending==='1')return;b.dataset.pending='1';b.disabled=true;const host=drawer.contains(b)?drawer:null;let note=null;try{if(host){note=el('p','処理中…');note.className='w477feedback';note.setAttribute('role','status');b.after(note)}await f();if(note?.isConnected)note.remove()}catch(e){error(e,t);if(note?.isConnected){note.classList.add('bad');note.textContent=t+'：'+(permissionError(e)?'Firebaseの保存権限が不足しています。':'')+String(e?.message||e)}}finally{delete b.dataset.pending;b.disabled=false}});return b}function menuCanFloorMove(){return scene.kind==='upper'||(scene.kind==='house'&&houses[scene.id]?.level>=2)}function menuCanEditHome(){return privateScene(scene.kind)&&scene.id===owner}function menuCanFacility(){return park462Inside()||scene.kind==='public'&&(isAqua479(scene.id)||W4B.some(b=>b.id===scene.id))}function refreshWorldMenu(){if(!menuButtons)return;const row=[menuButtons.sync,menuButtons.collection,...(pet411Room()?[]:[menuButtons.vehicle]),menuButtons.audio];if(cream415Allowed())row.unshift(actionButton('しゅうくりーむ · AI',cream415Menu));if(!play450&&!inBattle436())row.push(actionButton('スティールエッグランド',pet411Menu));if(menuCanFloorMove())row.push(menuButtons.floor);if(scene.kind==='public'&&scene.id==='arena')row.push(menuButtons.duel);if(menuCanEditHome())row.push(menuButtons.build);if(menuCanFacility()&&scene.id!=='arena')row.push(menuButtons.facility);if(admin451Allowed()&&ready&&!play450&&!inBattle436())row.unshift(menuButtons.admin451,menuButtons.broadcast436);row.push(menuButtons.quests,menuButtons.events,menuButtons.weather,menuButtons.graphics,menuButtons.map,menuButtons.home,menuButtons.visit,menuButtons.avatar,menuButtons.inventory,menuButtons.exit);menu.replaceChildren(...row)}
  const watch4=(p,fn,err=null)=>onValue(ref(db,p),s=>{if(active()){if(watchProblems.delete(p))refreshSync();fn(s.val()||{})}},e=>{if(!active())return;console.warn('world read',p,e);if(err){err(e);return}watchProblems.set(p,permissionError(e)?'データ読込の権限不足':'データ読込に失敗');refreshSync()});function posPath(){return base+'presence/'+scene.kind+'/'+scene.id+'/'+owner+'/'+session}const privateScene=k=>k==='house'||k==='garden'||k==='upper';function allowedHouse(id){if(id===owner)return true;const h=houses[id];return !!h&&!blockedByMe[id]&&(h.lock==='open'||h.lock==='friends'&&friends[id]===true)}
  function houseGone(){if(privateScene(scene.kind)&&scene.id!==owner){if(transition){setTimeout(()=>{if(active()&&privateScene(scene.kind)&&scene.id!==owner)houseGone()},350);return}report('訪問権限がなくなりました。家の前に戻ります。');const dest=homeFront(scene.id);go('public',dest.id,dest.pos,true).catch(error)}}
  async function leavePresence(){pet412Stop();const r=presRef,d=disconnect;presRef=null;disconnect=null;if(roomOff){roomOff();roomOff=null}if(layoutOff){layoutOff();layoutOff=null}people={};smooth.clear();remote476.clear();presenceSent476=null;sendPending=0;profileCache.clear();iconCache.clear();if(r&&auth.currentUser?.uid===owner){try{await set(r,null);if(d)await d.cancel()}catch(e){console.warn('world presence cleanup',e)}}}
@@ -5866,7 +6227,7 @@ function duelNow(){return Math.round(Date.now()+offset)}
   const boss=s.boss,form=raid460Form(api.boss(),boss.stage),countdown=n<s.start?'開始まで '+Math.ceil((s.start-n)/1000)+'秒':online442Clock((s.until-n)/1000),live=!!self?.hp&&n>=s.start&&s.phase==='play';
   const row=el('div','');row.className='raid455line';row.append(el('strong',RAID453_BOSSES[api.boss()].name),el('span','PHASE '+boss.stage+' · '+countdown));const formName=el('span',form.name);formName.className='raid460formname';formName.style.color=form.colors[3];if(duelHud.dataset)duelHud.dataset.form=String(boss.stage);const evolution=raid460Transition(boss,api.boss(),n);const meter=el('progress','');meter.max=boss.maxHp;meter.value=boss.hp;
   const hp=el('div','BOSS '+boss.hp.toLocaleString('ja-JP')+' / '+boss.maxHp.toLocaleString('ja-JP'));hp.className='raid455bossHP';
-  const overdrive=raid459Status(boss,api.boss(),n,s.start);
+  const overdrive=raid461Status(boss,api.boss(),n,s.start);
   const warn=el('div',evolution!==null?form.name+'へ進化！ 結晶を破壊':overdrive?overdrive.text:(boss.shield?'◆ 結晶を破壊　':'')+(boss.kind!=='none'?('⚠ '+({beam:'直線レーザー',cross:'十字レーザー',nova:'広範囲衝撃波',ring:'リング衝撃波',meteor:'追尾隕石',stars:'星の連続落下'})[boss.kind]):boss.shield?'':n<s.start?'準備中':'攻撃チャンス'));warn.className='raid455warning'+(overdrive?(overdrive.mode?' '+overdrive.mode:''):(boss.shield||boss.kind!=='none'?' danger':''));
   const own=el('div',self?'HP '+self.hp+'/100　弾 '+self.ammo+'/3　必殺 '+self.charge+'/3'+(self.hp?'':'　救助待ち'):'');own.className='raid455own';
   const team=el('div','');team.className='raid455team';for(const [k,p] of Object.entries(s.p))if(k!==slot){const chip=el('span',String(api.name(k,p)).slice(0,12)+' '+p.hp+(p.hp?'':' 救助待ち'));chip.style.borderColor=RAID453_COLORS[RAID453_KEYS.indexOf(k)];team.append(chip)}
@@ -6000,7 +6361,7 @@ function duelNow(){return Math.round(Date.now()+offset)}
  function remoteDraw476(id,sample,t,dt,d,predict){const p=sample.p,target=remoteTarget476(sample,t,predict);target.x=Math.max(0,Math.min(d.w,target.x));target.y=Math.max(0,Math.min(d.h,target.y));let q=smooth.get(id);if(!q||sample.reset){q={x:p.x,y:p.y};sample.reset=false;}else{const gain=1-Math.exp(-Math.max(0,dt)/(p.walking?.035:.025));q.x+=(target.x-q.x)*gain;q.y+=(target.y-q.y)*gain;}smooth.set(id,q);return q;}
  function tree(x,y){if(!world451Visible(gfx451Bounds,x-30,y-48,70,83))return;world458Tree(ctx,x,y,gfx451Detail(),world458Season(duelNow()));}
  function road(x,y,w,h){if(!world451Visible(gfx451Bounds,x,y,w,h,20))return;if(gfx451Detail()){world451Road(ctx,x,y,w,h,gfx451Detail(),gfx451Bounds);return}w4Rect(ctx,x-15,y-15,w+30,h+30,'#c9b99d',8);w4Rect(ctx,x-10,y-10,w+20,h+20,'#e9dfc9',8);w4Rect(ctx,x,y,w,h,'#c5c5ba',4);if(w>h)for(let i=x+20;i<x+w-10;i+=70)w4Rect(ctx,i,y+h/2-2,32,4,'#f2eee2',2);else for(let i=y+20;i<y+h-10;i+=70)w4Rect(ctx,x+w/2-2,i,4,32,'#f2eee2',2)}
- function townMotion440(t){const lighting=light467(duelNow());for(const b of W4B){if(isParkAnnex472(b.id))continue;if(b.x+b.w<cam.x-100||b.x>cam.x+canvas.width/cam.z+100||b.y+b.h<cam.y-120||b.y>cam.y+canvas.height/cam.z+100)continue;if(b.id==='park')continue;if(lighting.lights>.02){ctx.save();ctx.globalAlpha=lighting.lights*.95;if(b.id==='hotel'){const ww=(b.w-72)/6,hh=(b.h-115)/3;for(let row=0;row<3;row++)for(let col=0;col<6;col++)w4Rect(ctx,b.x+46+col*ww,b.y+66+row*hh,ww-20,hh-22,'#ffe3a1',3)}else for(const dx of [36,b.w-86])w4Rect(ctx,b.x+dx+4,b.y+86,42,37,'#ffdf8b',3);ctx.restore()}if(b.id==='bakery'){for(let j=0;j<5;j++){const a=(t/900+j*.4)%2;w4Ellipse(ctx,b.x+b.w*.7+a*13,b.y-10-a*34,6+a*5,5+a*5,'#f5f0e780')}}if(b.id==='station'){const x=b.x+b.w/2,y=b.y+103,a=t/60000*Math.PI*2;w4Line(ctx,x,y,x+Math.sin(a)*12,y-Math.cos(a)*12,'#4b6678',2)}}world458BuildingLights(ctx,W4B.filter(b=>!['park','hotel','aquarium','livestage'].includes(b.id)&&!newFacility452(b)&&!isParkAnnex472(b.id)),gfx451View(),lighting,world458Season(duelNow()),gfx451Profile.detail);if(gfx451Profile.detail)world451WaterMotion(ctx,gfx451Still()?8000:t,gfx451Profile.detail,gfx451View(),lighting);else if(world451Visible(gfx451View(),3420,4080,1520,780))for(let j=0;j<14;j++){const x=3500+j*100,y=4460+Math.sin(j)*60;w4Line(ctx,x+Math.sin(t/800+j)*12,y,x+20+Math.sin(t/800+j)*12,y,'#e2f7ff88',2)}if(running440('meteor')){const a=running440();for(let j=0;j<7;j++){const phase=(t/1200+j*.28)%2,x=cam.x+(j*.177%1)*canvas.width/cam.z,y=cam.y+80+(j%3)*90;for(let k=0;k<12;k++){const angle=k*Math.PI/6,r=phase*42;w4Ellipse(ctx,x+Math.cos(angle)*r,y+Math.sin(angle)*r,3,3,['#ffe1a2','#f4b3e1','#a6e8ff'][j%3])}}}}
+ function townMotion440(t){const lighting=light467(duelNow());for(const b of W4B){if(isParkAnnex472(b.id))continue;if(b.x+b.w<cam.x-100||b.x>cam.x+canvas.width/cam.z+100||b.y+b.h<cam.y-120||b.y>cam.y+canvas.height/cam.z+100)continue;if(b.id==='park')continue;if(b.id==='petpark'){world462EggLandNight(ctx,b,lighting);continue}if(lighting.lights>.02){ctx.save();ctx.globalAlpha=lighting.lights*.95;if(b.id==='hotel'){const ww=(b.w-72)/6,hh=(b.h-115)/3;for(let row=0;row<3;row++)for(let col=0;col<6;col++)w4Rect(ctx,b.x+46+col*ww,b.y+66+row*hh,ww-20,hh-22,'#ffe3a1',3)}else for(const dx of [36,b.w-86])w4Rect(ctx,b.x+dx+4,b.y+86,42,37,'#ffdf8b',3);ctx.restore()}if(b.id==='bakery'){for(let j=0;j<5;j++){const a=(t/900+j*.4)%2;w4Ellipse(ctx,b.x+b.w*.7+a*13,b.y-10-a*34,6+a*5,5+a*5,'#f5f0e780')}}if(b.id==='station'){const x=b.x+b.w/2,y=b.y+103,a=t/60000*Math.PI*2;w4Line(ctx,x,y,x+Math.sin(a)*12,y-Math.cos(a)*12,'#4b6678',2)}}world458BuildingLights(ctx,W4B.filter(b=>!['park','hotel','aquarium','livestage','petpark'].includes(b.id)&&!newFacility452(b)&&!isParkAnnex472(b.id)),gfx451View(),lighting,world458Season(duelNow()),gfx451Profile.detail);if(gfx451Profile.detail)world451WaterMotion(ctx,gfx451Still()?8000:t,gfx451Profile.detail,gfx451View(),lighting);else if(world451Visible(gfx451View(),3420,4080,1520,780))for(let j=0;j<14;j++){const x=3500+j*100,y=4460+Math.sin(j)*60;w4Line(ctx,x+Math.sin(t/800+j)*12,y,x+20+Math.sin(t/800+j)*12,y,'#e2f7ff88',2)}if(running440('meteor')){const a=running440();for(let j=0;j<7;j++){const phase=(t/1200+j*.28)%2,x=cam.x+(j*.177%1)*canvas.width/cam.z,y=cam.y+80+(j%3)*90;for(let k=0;k<12;k++){const angle=k*Math.PI/6,r=phase*42;w4Ellipse(ctx,x+Math.cos(angle)*r,y+Math.sin(angle)*r,3,3,['#ffe1a2','#f4b3e1','#a6e8ff'][j%3])}}}}
 
  function experience462(mode,title){
    const p=modal(title+' · 体験'),c=el('canvas',''),info=el('p',''),controls=el('div','');c.width=640;c.height=340;c.style.cssText='width:100%;height:auto;max-height:45vh;object-fit:contain;border-radius:12px;touch-action:manipulation;background:#263d54';controls.className='w440choices';p.append(info,c,controls);
@@ -6267,7 +6628,7 @@ function pet412Public(p){const eggs={},pets={};Object.entries(p.eggs||{}).filter
 function pet412Release(i,who=owner,sess=session){if(i<0||auth.currentUser?.uid!==who)return Promise.resolve();return runTransaction(ref(db,base+'pet412Bases/b'+i),v=>v?.uid===who&&v.session===sess?null:undefined,{applyLocally:false}).catch(console.warn)}
 function pet412Stop(){pet412Epoch++;pet412Off?.();pet412Off=null;const indices=pet423OwnedSlots(pet412Slots,owner).filter(i=>pet412Slots['b'+i]?.session===session);pet412Slot=-1;pet412Slots={};pet412Synced=false;pet412Pending=false;pet412Next=0;pet412Last='';pet412At=0;pet412Status='基地を同期中';if(connected)for(const i of indices)pet412Release(i);}
 function pet412Tick(t){if(!pet411Room()||!connected||!ready||!pet411Clock){if(pet412Off)pet412Stop();return}if(!pet412Off){const ep=pet412Epoch;pet412Off=onValue(ref(db,base+'pet412Bases'),snap=>{if(ep!==pet412Epoch)return;pet412Slots=snap.val()||{};pet412Synced=true;if(pet412Slot>=0&&!pet412Own()){pet412Slot=-1;pet411EndTrain();pet412Last=''}},e=>{pet412Synced=false;pet412Status='基地同期エラー：ルールを更新';console.warn(e)});pet412Next=t+1200;return}if(!pet412Synced||pet412Pending||t<pet412Next)return;pet412Next=t+2500;const ep=pet412Epoch,payload=pet412Public(pet411Data()),sig=JSON.stringify(payload),valid=()=>ep===pet412Epoch&&active()&&pet411Room()&&connected;const list=pet423OwnedSlots(pet412Slots,owner),keep=pet423Canonical(pet412Slots,owner);if(list.length<=1&&pet412Own()&&sig===pet412Last&&t-pet412At<12000)return;pet412Pending=true;(async()=>{if(list.length>1){for(const i of list.filter(i=>i!==keep)){if(!valid())return;const old=pet412Slots['b'+i];if(!old||old.uid!==owner)continue;await runTransaction(ref(db,base+'pet412Bases/b'+i),v=>valid()&&v?.uid===owner&&v.session===old.session&&v.at===old.at?null:undefined,{applyLocally:false});}return}if(!valid())return;let i=keep;if(i>=0){const v=pet412Slots['b'+i];if(v.session!==session&&pet412Alive(v)&&pet412Present(v)){pet412Status='別端末で基地を使用中';return}if(!pet412CanClaim(v,owner,session)){pet412Status='以前の基地を再接続中';return}}else{const first=Math.floor(pet411Hash(owner)*PET412_COUNT);i=Array.from({length:PET412_COUNT},(_,j)=>(first+j)%PET412_COUNT).find(j=>pet412CanClaim(pet412Slots['b'+j],owner,session))??-1;}if(i<0){pet412Status='基地満員（6区画）';return}const r=await runTransaction(ref(db,base+'pet412Bases/b'+i),v=>valid()&&pet412CanClaim(v,owner,session)?{...payload,at:serverTimestamp()}:undefined,{applyLocally:false});if(!r.committed){pet412Status='基地の空きを確認中';return}if(!valid()){if(ep!==pet412Epoch&&!pet411Room())await pet412Release(i);return}pet412Slots['b'+i]=r.snapshot.val();pet412Slot=i;pet412Status='基地 '+(i+1)+' / 6';pet412Last=sig;pet412At=t;})().catch(e=>{if(ep===pet412Epoch){pet412Status='基地を再同期中';console.warn(e)}}).finally(()=>{if(ep===pet412Epoch)pet412Pending=false})}
-function pet412BaseArt(c,t,top,bottom){w4Rect(c,30,6340,1940,1740,'#a9c79b',15);w4Rect(c,30,6340,1940,120,'#7ca89e',12);w4Rect(c,65,6368,420,70,'#547d80',12);w4Text(c,'PET PARK 受付・ショップ',275,6413,19,'#fff');w4Rect(c,1510,6368,395,70,'#4e7661',12);w4Text(c,'共有基地 · 6区画',1708,6413,19,'#fff');w4Text(c,'街へ戻る',1000,6388,16,'#f3fff5');for(let i=0;i<PET412_COUNT;i++){const q=pet412Plot(i);if(q.y+q.h<top||q.y>bottom)continue;const raw=pet412Slots['b'+i],me=pet412Own()&&i===pet412Slot,v=me?pet411Data():pet412Visible(raw)?raw:null;if(!v){w4Rect(c,q.x,q.y,q.w,q.h,'#91b48355',12);w4Text(c,'空き区画 '+(i+1),q.x+q.w/2,q.y+q.h/2,19,'#527b55');continue}w4Rect(c,q.x,q.y,q.w,q.h,me?'#eedaa6':'#dac9a5',13);w4Rect(c,q.x+9,q.y+9,q.w-18,q.h-18,'#8dae78',10);pet418Fence(c,q.x+9,q.y+9,q.w-18,q.h-18,100);w4Rect(c,q.x+90,q.y+14,q.w-180,33,me?'#236749':'#426c5a',7);w4Text(c,v?(me?profile.name:raw.name)+' の基地  Lv.'+v.level:'空き基地 '+(i+1),q.x+q.w/2,q.y+33,16,'#fff');if(!v){w4Text(c,'空き区画',q.x+q.w/2,q.y+q.h/2,24,'#e8f1da');continue}c.save();c.translate(q.x+35-495*PET412_SCALE,q.y+45-4990*PET412_SCALE);c.scale(PET412_SCALE,PET412_SCALE);w4Rect(c,540,5070,340,410,'#64858b',12);w4Text(c,'専用トレーニング',710,5106,22,'#fff');w4Rect(c,610,5150,200,200,'#384e61',14);pet411DrawMachine(c,710,5250,v.machine,t,me?!!pet411Train:raw.training);w4Text(c,PET411_M[v.machine],710,5380,16,'#fff');w4Text(c,'+'+(2**(v.machine+1)*PET411_T[v.trail]).toLocaleString()+' SPEED/秒',710,5407,16,'#fff');w4Text(c,me?'自分専用':'所有者専用',710,5450,15,'#fff');const b=pet411Bounds(v);w4Text(c,'MY PET GARDEN',1175,5070,20,'#fff');pet418Fence(c,b.x-8,b.y-8,b.w+16,b.h+16,92);pet411GardenArt(c,v,t);if(me)pet418HatchArt(c,t);w4Text(c,'収益 '+(pet411Rate(v)/1000).toFixed(3)+' SC/秒',710,5575,18,'#fff');if(me)w4Text(c,'庭の管理',1175,5675,18,'#fff');c.restore();if(me?!!((v.dexRewards||0)&32):raw.master)w4Text(c,'完全収集マスター',q.x+q.w/2,q.y+q.h-20,15,'#fff3b1')}}
+function pet412BaseArt(c,t,top,bottom){w4Rect(c,30,6340,1940,1740,'#a9c79b',15);w4Rect(c,30,6340,1940,120,'#7ca89e',12);w4Rect(c,65,6368,420,70,'#547d80',12);w4Text(c,'STEAL EGG LAND 受付・ショップ',275,6413,19,'#fff');w4Rect(c,1510,6368,395,70,'#4e7661',12);w4Text(c,'共有基地 · 6区画',1708,6413,19,'#fff');w4Text(c,'街へ戻る',1000,6388,16,'#f3fff5');for(let i=0;i<PET412_COUNT;i++){const q=pet412Plot(i);if(q.y+q.h<top||q.y>bottom)continue;const raw=pet412Slots['b'+i],me=pet412Own()&&i===pet412Slot,v=me?pet411Data():pet412Visible(raw)?raw:null;if(!v){w4Rect(c,q.x,q.y,q.w,q.h,'#91b48355',12);w4Text(c,'空き区画 '+(i+1),q.x+q.w/2,q.y+q.h/2,19,'#527b55');continue}w4Rect(c,q.x,q.y,q.w,q.h,me?'#eedaa6':'#dac9a5',13);w4Rect(c,q.x+9,q.y+9,q.w-18,q.h-18,'#8dae78',10);pet418Fence(c,q.x+9,q.y+9,q.w-18,q.h-18,100);w4Rect(c,q.x+90,q.y+14,q.w-180,33,me?'#236749':'#426c5a',7);w4Text(c,v?(me?profile.name:raw.name)+' の基地  Lv.'+v.level:'空き基地 '+(i+1),q.x+q.w/2,q.y+33,16,'#fff');if(!v){w4Text(c,'空き区画',q.x+q.w/2,q.y+q.h/2,24,'#e8f1da');continue}c.save();c.translate(q.x+35-495*PET412_SCALE,q.y+45-4990*PET412_SCALE);c.scale(PET412_SCALE,PET412_SCALE);w4Rect(c,540,5070,340,410,'#64858b',12);w4Text(c,'専用トレーニング',710,5106,22,'#fff');w4Rect(c,610,5150,200,200,'#384e61',14);pet411DrawMachine(c,710,5250,v.machine,t,me?!!pet411Train:raw.training);w4Text(c,PET411_M[v.machine],710,5380,16,'#fff');w4Text(c,'+'+(2**(v.machine+1)*PET411_T[v.trail]).toLocaleString()+' SPEED/秒',710,5407,16,'#fff');w4Text(c,me?'自分専用':'所有者専用',710,5450,15,'#fff');const b=pet411Bounds(v);w4Text(c,'MY PET GARDEN',1175,5070,20,'#fff');pet418Fence(c,b.x-8,b.y-8,b.w+16,b.h+16,92);pet411GardenArt(c,v,t);if(me)pet418HatchArt(c,t);w4Text(c,'収益 '+(pet411Rate(v)/1000).toFixed(3)+' SC/秒',710,5575,18,'#fff');if(me)w4Text(c,'庭の管理',1175,5675,18,'#fff');c.restore();if(me?!!((v.dexRewards||0)&32):raw.master)w4Text(c,'完全収集マスター',q.x+q.w/2,q.y+q.h-20,15,'#fff3b1')}}
 function pet412BaseGuide(){if(!pet412Own()){report(pet412Status);return}if(pos.y>=pet411SafeLine()&&!pet411Carry&&!pet411Collecting&&!pet411Train){const q=pet412Plot(pet412Slot);pos={x:q.x+q.w/2,y:q.y+q.h-25};send(true);report('自分の基地へ移動しました')}else report('安全地帯に戻ってから基地へ移動できます')}
 
 function pet412HudUpdate(t){pet412Hud.hidden=!pet411Room();if(!pet411Room()||t-pet412HudAt<250)return;pet412HudAt=t;const p=pet411Data(),sec=Math.ceil((300000-pet411Now()%300000)/1000);pet412HudStats.textContent='SC '+(account?.coins||0).toLocaleString()+'  ·  SPEED '+p.speed.toLocaleString()+'  ·  +'+(pet411Rate(p)/1000).toFixed(3)+'/秒';pet412HudInfo.textContent='卵更新 '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' · '+(pet411BoardReady?pet411Eggs().filter(e=>!pet411Claimed(e)).length+'/30':'同期中')+' · '+pet412Status;for(const b of pet412HudButtons.children)b.disabled=!!pet411Carry||!!pet411Train;pet412HudGuide.textContent=pet411Carry?'↓ 安全地帯まで '+Math.ceil(Math.max(0,pet411SafeLine()-pos.y))+'m':pet412Own()?'基地 '+(pet412Slot+1)+'（安全地帯から移動可）':''}
@@ -6329,7 +6690,7 @@ function pet411CarryArt(c,e,x,y,t,local=false){const col=PET411_C[e.r],b=Math.si
 function pet411RemoteEgg(who){const cycle=Math.floor(pet411Now()/300000),eggs=pet411Eggs();for(const e of eggs){const v=pet411Board['s'+e.i];if(v?.cycle===cycle&&v.uid===who&&v.state==='held'&&!pet4175Token(v))return e}return null}
 function pet411Drop(message){pet4175Reset();if(pet411Collecting)return;const e=pet411Carry;pet411Carry=pet411Boss=null;if(e)pet411Release(e);if(message)report(message)}
 async function pet421GroundDrop(caught){if(pet411Collecting||pet411Taking||!pet411Carry)return;const e=pet411Carry,x=Math.round(Math.max(55,Math.min(1945,pos.x))),y=Math.round(Math.max(78,Math.min(pet411SafeLine()-1,pos.y)));pet411Collecting=true;pet411Boss=null;if(caught)pos={x:1000,y:6385};try{if(e.cycle!==Math.floor(pet411Now()/300000)){await pet411Release(e);report('更新前の卵は消えました');return}const result=await runTransaction(pet411SlotRef(e),v=>{if(!(pet411Same(v,e,e.token)&&v.uid===e.who&&v.state==='held'))return;return {...v,state:'dropped',x,y,dropAt:serverTimestamp()};},{applyLocally:false});if(!result.committed)throw Error('卵の落下を保存できませんでした');pet411Board['s'+e.i]=result.snapshot.val()||null;report(caught?(pet411InHomeArea(e,y)?'追いつかれた！ 卵を落としました。ボスが回収に向かいます':'追いつかれた！ 別エリアに卵を落としました。ボスは巣へ帰ります'):'この場所に卵を置きました')}catch(err){error(err,'卵の落下');await pet411Release(e)}finally{pet411Carry=null;pet411Collecting=false}}
-function pet411Near(){if(!pet411Room())return null;if(pet411Train)return {label:'トレーニング終了',run:()=>pet411EndTrain()};if(pet411Taking||pet411Collecting)return null;if(pet411Carry)return {label:'卵を置く',run:()=>pet421GroundDrop(false)};if(pet424Held()&&pet424Allowed()&&pet412Own()&&pet424NearTarget(pos.x,pos.y))return {label:'ここに設置',run:()=>pet424Place(pos.x,pos.y)};if(pos.y>=6360&&pos.y<=6445&&Math.abs(pos.x-1000)<100)return {label:'街へ戻る',run:exitRoom};const m=pet412Machine();if(m&&Math.hypot(pos.x-m.x,pos.y-m.y)<85)return {label:'専用マシンで走る',run:pet411BeginTrain};if(pet412Own()){const q=pet412Plot(pet412Slot);if(pos.x>=pet412Point(pet412Slot,925,4990).x&&pos.x<=q.x+q.w&&pos.y>=q.y&&pos.y<=q.y+q.h)return {label:'庭の管理',run:pet411Garden}}if(pos.y>=6360&&pos.y<=6445&&pos.x>=50&&pos.x<=500)return {label:'ペットパーク受付',run:pet411Menu};const e=pet411Eggs().filter(e=>!pet411Claimed(e)&&(!e.dropped||e.dropUid!==owner||pet411Now()-e.dropAt>=2500)&&Math.hypot(pos.x-e.x,pos.y-e.y)<90).sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y))[0];return e?{label:pet411EggType(e.species).name+'を持つ',run:()=>pet411Take(e)}:null}
+function pet411Near(){if(!pet411Room())return null;if(pet411Train)return {label:'トレーニング終了',run:()=>pet411EndTrain()};if(pet411Taking||pet411Collecting)return null;if(pet411Carry)return {label:'卵を置く',run:()=>pet421GroundDrop(false)};if(pet424Held()&&pet424Allowed()&&pet412Own()&&pet424NearTarget(pos.x,pos.y))return {label:'ここに設置',run:()=>pet424Place(pos.x,pos.y)};if(pos.y>=6360&&pos.y<=6445&&Math.abs(pos.x-1000)<100)return {label:'街へ戻る',run:exitRoom};const m=pet412Machine();if(m&&Math.hypot(pos.x-m.x,pos.y-m.y)<85)return {label:'専用マシンで走る',run:pet411BeginTrain};if(pet412Own()){const q=pet412Plot(pet412Slot);if(pos.x>=pet412Point(pet412Slot,925,4990).x&&pos.x<=q.x+q.w&&pos.y>=q.y&&pos.y<=q.y+q.h)return {label:'庭の管理',run:pet411Garden}}if(pos.y>=6360&&pos.y<=6445&&pos.x>=50&&pos.x<=500)return {label:'スティールエッグランド受付',run:pet411Menu};const e=pet411Eggs().filter(e=>!pet411Claimed(e)&&(!e.dropped||e.dropUid!==owner||pet411Now()-e.dropAt>=2500)&&Math.hypot(pos.x-e.x,pos.y-e.y)<90).sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y))[0];return e?{label:pet411EggType(e.species).name+'を持つ',run:()=>pet411Take(e)}:null}
 async function pet411Take(e){if(!connected||!ready||!pet411Clock||!pet411BoardReady)throw Error('共通在庫の接続を確認してください');if(pet411Taking||pet411Carry||pet411Claimed(e)||e.cycle!==Math.floor(pet411Now()/300000)||Math.hypot(pos.x-e.x,pos.y-e.y)>100)throw Error('卵を確認してください');if(Object.keys(pet411Data().eggs||{}).length>=60)throw Error('卵の所持上限です');const who=owner,token=(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));pet424Clear();pet411Taking=true;const held={...e,who,token};try{const res=await runTransaction(pet411SlotRef(e),v=>{if(!connected||!pet411Room()||e.cycle!==Math.floor(pet411Now()/300000)||(e.dropped&&v?.state!=='dropped')||(v?.cycle>=e.cycle&&!(e.dropped&&v?.cycle===e.cycle&&v.egg===e.id&&v.state==='dropped'&&v.token===e.dropToken&&v.x===e.x&&v.y===e.y&&(v.uid!==who||pet411Now()-v.dropAt>=2500))))return;return {uid:who,cycle:e.cycle,egg:e.id,token,state:'held'}},{applyLocally:false});if(!res.committed)throw Error('この卵はすでに他のプレイヤーが取得しました');pet411Board['s'+e.i]=res.snapshot.val();if(!active()||!pet411Room()||!connected||document.visibilityState!=='visible'){await pet411Release(held);return}pet411Carry=held;pet411CarryAt=performance.now();pet4175Get();report('発見された！ '+PET411_B[e.area]+' が追跡開始 · '+pet411EggType(e.species).name+'（'+PET411_R[e.r]+' / '+PET411_Z[e.sz??3]+'）')}finally{pet411Taking=false}}
 async function pet411Deliver(){if(pet411Collecting||!pet411Carry)return;pet411Collecting=true;const e=pet411Carry;pet411Boss=null;try{await txn(a=>{const p=pet411State(a);if(!connected||Object.keys(p.eggs||{}).length>=60||p.eggs?.[e.id]||p.pets?.[e.id])return;p.eggs??={};p.eggs[e.id]={s:e.species,left:PET411_H[e.r],sz:e.sz??3};pet412RecordEgg(p,e.species);return a});await pet411Finish(e);report('卵を獲得：'+PET411_R[e.r]);}catch(err){error(err,'卵の持ち帰り');await pet411Release(e)}finally{pet411Carry=null;pet411Collecting=false}}
 async function pet411BeginTrain(){const m=pet412Machine();if(!connected||!ready||!pet411Room()||!m||Math.hypot(pos.x-m.x,pos.y-m.y)>=85||owner!==auth.currentUser?.uid)throw Error('自分の専用マシンに近づいてください');if(pet411Train)return;await txn(a=>{const p=pet411State(a);if(!(p.mOwned&(1<<p.machine)))p.machine=0;if(!(p.tOwned&(1<<p.trail)))p.trail=0;return a});if(!active()||!pet411Room()||!connected||!pet412Own())return;pos={...m};pet411Train={at:performance.now(),last:performance.now(),pending:false,owner};close();report('専用マシンでトレーニング開始')}
@@ -6341,7 +6702,7 @@ let pet418HatchOwner='',pet418PreviousEggs=null,pet418Hatches=[];
 function pet418ObserveHatch(p,t,uid){if(pet418HatchOwner!==uid||!pet418PreviousEggs){pet418HatchOwner=uid;pet418PreviousEggs=new Set(Object.keys(p.eggs||{}));pet418Hatches=[];return}for(const id of pet418PreviousEggs){if(!p.eggs?.[id]&&p.pets?.[id]){const v=p.pets[id],q=pet411Anchor(p,v);pet418Hatches.push({id,at:t,x:q.x,y:q.y,v:{...v}});}}pet418PreviousEggs=new Set(Object.keys(p.eggs||{}));pet418Hatches=pet418Hatches.filter(f=>t-f.at<2600).slice(-12);}
 function pet418HatchArt(c,t){for(const f of pet418Hatches){const a=(t-f.at)/2600;if(a<0||a>=1)continue;const x=f.x,y=f.y,sp=PET411_SPEC[f.v.s];c.save();c.globalAlpha=(1-a)*.9;const col=sp.r===7?'#fff':sp.r===8?'#ff9bd5':sp.r===9?'#ffdb71':PET411_C[sp.r];c.beginPath();c.ellipse(x,y,20+a*78,8+a*35,0,0,Math.PI*2);c.strokeStyle=col;c.lineWidth=3;c.stroke();for(let j=0;j<12;j++){const ang=j*Math.PI/6,rr=18+a*78;w4Ellipse(c,x+Math.cos(ang)*rr,y-24+Math.sin(ang)*rr*.6-a*28,3,3,j%2?col:'#fff')}c.globalAlpha=Math.min(1,(1-a)*2);pet411DrawCreature(c,x,y-12-a*16,f.v.s,t,.76*PET411_ZH[f.v.z],f.v.u);w4Rect(c,x-65,y-110-a*15,130,22,'#244737e8',6);w4Text(c,'孵化成功！',x,y-95-a*15,13,'#fff4b9');c.restore()}}
 function pet418Fence(c,x,y,w,h,gap=90){const mid=x+w/2;for(const [a,b,xx,yy] of [[x,y,mid-gap/2,y],[mid+gap/2,y,x+w,y],[x,y,x,y+h],[x+w,y,x+w,y+h],[x,y+h,x+w,y+h]]){w4Line(c,a,b,xx,yy,'#715b40',9);w4Line(c,a,b-4,xx,yy-4,'#d8bd88',4);const n=Math.ceil(Math.hypot(xx-a,yy-b)/65);for(let j=0;j<=n;j++){const k=j/Math.max(1,n);w4Rect(c,a+(xx-a)*k-5,b+(yy-b)*k-12,10,20,'#f0d6a0',3)}}w4Rect(c,mid-gap/2-8,y-19,12,30,'#6f8f67',3);w4Rect(c,mid+gap/2-4,y-19,12,30,'#6f8f67',3);}
-// PET PARK 4.12.3 shared menu primitives; all data stays in existing account structure.
+// STEAL EGG LAND 4.12.3 shared menu primitives; all data stays in existing account structure.
 function pet423Guard(){if(pet411Carry||pet411Taking||pet411Collecting||pet411Train){report('卵の運搬・トレーニングを終えてから利用してください');return false}return true}
 function pet423El(tag,cls,txt=''){const e=el(tag,txt);if(cls)e.className=cls;return e}
 function pet423Page(title){if(!pet423Guard())return null;const p=modal(title);p.classList.add('pet423drawer');p.scrollTop=0;return p}
@@ -6358,10 +6719,10 @@ function pet423Card(kind,v,title,meta,tag,r,hidden=false){const card=pet423El('a
 function pet423Controls(p,items,render,{search=true,rarity=true,sort=true}={}){const bar=pet423El('div','p423filters'),q=el('input',''),r=el('select',''),o=el('select','');q.type='search';q.placeholder='名前で検索';q.setAttribute('aria-label','名前で検索');const options=(e,a)=>{for(const [v,t] of a){const k=el('option',t);k.value=v;e.append(k)}};options(r,[['all','全レアリティ'],...PET411_R.map((v,i)=>[String(i),v])]);options(o,[['rare','レアリティ順'],['income','収益順'],['size','サイズ順'],['name','名前順']]);r.setAttribute('aria-label','レアリティ');o.setAttribute('aria-label','並び順');if(search)bar.append(q);if(rarity)bar.append(r);if(sort)bar.append(o);p.append(bar);const list=pet423El('div','p423grid');p.append(list);const redraw=()=>{const term=q.value.trim().toLocaleLowerCase(),rank=r.value,mode=o.value;let a=items.filter(v=>(!term||v.name.toLocaleLowerCase().includes(term))&&(rank==='all'||String(v.r)===rank));a.sort((a,b)=>mode==='name'?a.name.localeCompare(b.name,'ja'):mode==='income'?(b.income||0)-(a.income||0)||b.r-a.r:mode==='size'?(b.size||0)-(a.size||0)||b.r-a.r:b.r-a.r||(b.size||0)-(a.size||0));list.replaceChildren();if(!a.length)pet423Empty(list,'該当するアイテムはありません');else a.forEach(v=>list.append(render(v)))};q.oninput=redraw;r.onchange=redraw;o.onchange=redraw;redraw();return redraw}
 function pet423Items(d,kind){return Object.entries(kind==='egg'?d.eggs||{}:d.pets||{}).filter(([,v])=>PET411_SPEC[v.s]).map(([id,v])=>{const sp=PET411_SPEC[v.s];return {id,v,r:sp.r,name:kind==='egg'?pet411EggType(v.s).name:sp.name,size:kind==='egg'?v.sz??3:v.z,income:kind==='pet'?pet423Income(v):0,placed:kind==='egg'?pet411Placed(d,id,v):!!v.e}})}
 function pet423ItemCard(a,kind){const {v,r,name,size,placed}=a;const card=pet423Card(kind,v,name,[PET411_Z[size]+(kind==='pet'?' / '+PET411_U[v.u]:''),kind==='pet'?'+'+(a.income/1000).toFixed(3)+' SC/秒':placed?'孵化残り '+v.left+'秒':'孵化時間 '+v.left+'秒',placed?(kind==='egg'?'孵化中':'庭に配置中'):'所持中'],PET411_R[r],r);if(kind==='egg'&&placed)card.append(pet423Progress(PET411_H[r]-v.left,PET411_H[r]));return card}
-function pet411Menu(){const p=pet423Page('SHU PET PARK');if(!p)return;const d=pet411Data();pet423Stats(p,'PET PARK', [['SC',(account?.coins||0).toLocaleString()],['SPEED',d.speed.toLocaleString()],['収益/秒',(pet411Rate(d)/1000).toFixed(3)],['卵の残数',pet411BoardReady?pet411Eggs().filter(e=>!pet411Claimed(e)).length+'/30':'同期中']], '各エリア8種類・5個出現 / 5分更新');pet423Nav(p,'受付');const g=pet423El('div','p423menu');for(const [t,f] of [['ランニングマシン',()=>pet411Shop(false)],['トレイル',()=>pet411Shop(true)],['卵・ペットの配置',()=>pet411Garden('egg')],['収集記録',pet412DexRecords],['卵図鑑',pet411EggDex],['自分の基地へ',pet412BaseGuide]])g.append(actionButton(t,f));p.append(g,pet423El('p','p423note','ボスは自分のエリアに落ちた自分の卵だけを回収します。他のエリアに落ちた卵はその場に残ります。大きい卵ほど運搬中の速度が低下します。'));p.append(actionButton(pet411Room()?'会場へ戻る':'ペットパークへ移動',()=>pet411Room()?close():go('public','petpark',{x:1000,y:6425}))) }
-function pet412Inventory(kind='egg'){const p=pet423Page('ペットパーク 持ち物');if(!p)return;const d=pet411Data();pet423Stats(p,'INVENTORY',[['卵',Object.keys(d.eggs||{}).length+'/60'],['ペット',Object.keys(d.pets||{}).length+'/120'],['収益/秒',(pet411Rate(d)/1000).toFixed(3)]]);pet423Nav(p,'持ち物');pet423Tabs(p,[['卵',()=>pet412Inventory('egg')],['ペット',()=>pet412Inventory('pet')]],kind==='egg'?'卵':'ペット');pet423Controls(p,pet423Items(d,kind),a=>{const c=pet423ItemCard(a,kind);c.append(pet423Button(a.placed?'庭で確認':'庭へ配置',()=>pet411Garden(kind,a.id)));if(!a.placed&&pet411Room())c.append(pet423Button('手に持つ',()=>pet424Select(kind,a.id),'p423secondary'));return c});p.append(pet423Button('最新情報に更新',()=>pet412Inventory(kind),'p423secondary'))}
-function pet411Shop(trail=false){const p=pet423Page('ペットパーク ショップ');if(!p)return;const d=pet411Data(),cost=trail?PET411_TC:PET411_MC,owned=trail?'tOwned':'mOwned',selected=trail?'trail':'machine';pet423Stats(p,'SHOP',[['所持SC',(account?.coins||0).toLocaleString()],['マシン',PET411_M[d.machine]],['トレイル',PET411_M[d.trail]],['獲得SPEED/秒',(2**(d.machine+1)*PET411_T[d.trail]).toLocaleString()]]);pet423Nav(p,'ショップ');pet423Tabs(p,[['マシン',()=>pet411Shop(false)],['トレイル',()=>pet411Shop(true)]],trail?'トレイル':'マシン');const g=pet423El('div','p423grid');for(let i=0;i<10;i++){const has=!!(d[owned]&(1<<i)),on=d[selected]===i,card=pet423Card(trail?'trail':'machine',{i},PET411_M[i]+(trail?' トレイル':' ランナー'),[trail?'SPEED倍率 ×'+PET411_T[i]:'基礎獲得 +'+(2**(i+1)).toLocaleString()+' SPEED/秒',has?'購入済み':cost[i].toLocaleString()+' SC'],on?'装備中':has?'所持済み':'未購入',i);const b=pet423Button(on?'装備中':has?'装備する':'購入して装備',async()=>{if(!connected)throw Error('オンライン接続を確認してください');if(pet411Train||pet411Carry)throw Error('運搬・トレーニングを終了してください');if(!has&&!await confirm477(cost[i].toLocaleString()+' SC で '+PET411_M[i]+' を購入しますか？'))return;await txn(a=>{const q=pet411State(a);if(!(q[owned]&(1<<i))){if(a.coins<cost[i])return;a.coins-=cost[i];q[owned]|=1<<i}q[selected]=i;return a});pet411Shop(trail)});b.disabled=on||(!has&&(account?.coins||0)<cost[i]);if(!has&&(account?.coins||0)<cost[i])b.textContent='SC不足';card.append(b);g.append(card)}p.append(g)}
-function pet411Garden(kind='egg',initial=null){const p=pet423Page('自分の庭 管理');if(!p)return;const d=pet411Data(),cap=d.level*2+2,b=pet411Bounds(d),eggs=pet423Items(d,'egg'),pets=pet423Items(d,'pet');let chosen=null,target=null,redraw=()=>{};const inside=()=>{if(!connected||!pet411Room())throw Error('ペットパーク内で接続してください')};pet423Stats(p,'MY PET GARDEN Lv.'+d.level,[['ペット',pets.filter(v=>v.placed).length+'/'+cap],['孵化中',eggs.filter(v=>v.placed).length+'/'+cap],['収益/秒',(pet411Rate(d)/1000).toFixed(3)],['SC',(account?.coins||0).toLocaleString()]]);pet423Nav(p,'庭管理');const controls=pet423El('div','p423mapcontrols'),note=pet423El('p','p423note','下の一覧から選び、庭の好きな位置をタップしてください。'),cv=pet423El('canvas','p423gardenmap');cv.width=500;cv.height=b.h+55;cv.setAttribute('aria-label','庭の配置マップ');const c=cv.getContext('2d');const draw=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(30-b.x,16-b.y);pet411GardenArt(c,d,0);if(target){c.beginPath();c.arc(target.x,target.y,18,0,Math.PI*2);c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.strokeStyle='#26675c';c.lineWidth=2;c.stroke()}c.restore()};const place=pet423Button('この位置に配置',async()=>{inside();if(!chosen||!target)throw Error('アイテムと位置を選択してください');const {id}=chosen,qxy=target;await txn(a=>{const q=pet411State(a),v=(kind==='egg'?q.eggs:q.pets)?.[id];if(!v)return;const n=q.level*2+2;if(kind==='egg'){if(!pet411Placed(q,id,v)&&Object.entries(q.eggs||{}).filter(([i,e])=>pet411Placed(q,i,e)).length>=n)return;if(!pet411Placed(q,id,v))v.placedAt=pet411Now()}else{if(!v.e&&Object.values(q.pets||{}).filter(v=>v.e).length>=n)return;v.e=true;q.lastPay=pet411Now()}const xy=pet411Anchor(q,{gx:qxy.x,gy:qxy.y});v.gx=xy.x;v.gy=xy.y;return a});pet411Garden(kind)});place.disabled=true;cv.onclick=ev=>{if(!chosen){note.textContent='先に一覧から卵またはペットを選択してください。';return}const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*cv.width/r.width+b.x-30,y=(ev.clientY-r.top)*cv.height/r.height+b.y-16;if(x<b.x||x>b.x+b.w||y<b.y||y>b.y+b.h)return;target=pet411Anchor(d,{gx:x,gy:y});draw();note.textContent=chosen.name+'：配置位置を指定済み';place.disabled=false};controls.append(note,cv,place);p.append(controls);draw();const select=a=>{chosen=a;target=null;place.disabled=true;note.textContent='選択中：'+a.name+'。庭をタップしてください。';draw();redraw();controls.scrollIntoView({block:'center',behavior:'smooth'})};const tools=pet423El('div','p423actions');if(!pet411Room())tools.append(pet423Button('ペットパークへ',()=>go('public','petpark',{x:1000,y:6425})));if(d.level<5)tools.append(pet423Button('庭を拡張 '+PET411_G[d.level].toLocaleString()+' SC',async()=>{inside();if(!await confirm477('庭を1段階拡張しますか？'))return;await txn(a=>{const q=pet411State(a),cost=PET411_G[q.level];if(q.level>=5||a.coins<cost)return;a.coins-=cost;q.level++;return a});pet411Garden(kind)}));else tools.append(pet423Tag('最大レベル'));tools.append(pet423Button('更新',()=>pet411Garden(kind),'p423secondary'));p.append(tools,pet423El('p','p423note','卵を置くと孵化が開始します。複数同時に進行し、孵化後のペットは配置すると収益が発生します。'));pet423Tabs(p,[['卵・孵化',()=>pet411Garden('egg')],['ペット配置',()=>pet411Garden('pet')]],kind==='egg'?'卵・孵化':'ペット配置');if(kind==='pet')p.append(pet423Button('収益順に自動配置',async()=>{inside();await txn(a=>{const q=pet411State(a),arr=Object.values(q.pets||{});arr.sort((a,b)=>pet423Income(b)-pet423Income(a)).forEach((v,i)=>{v.e=i<q.level*2+2;if(v.e&&!Number.isFinite(v.gx)){const xy=pet411Anchor(q,v,i);v.gx=xy.x;v.gy=xy.y}});q.lastPay=pet411Now();return a});pet411Garden(kind)}));const items=kind==='egg'?eggs:pets;redraw=pet423Controls(p,items,a=>{const card=pet423ItemCard(a,kind),row=pet423El('div','p423actions');if(chosen?.id===a.id)card.classList.add('p423selected');row.append(pet423Button(chosen?.id===a.id?'選択中':a.placed?'位置変更':'配置する',()=>select(a)));if(a.placed)row.append(pet423Button('しまう',async()=>{inside();await txn(ac=>{const q=pet411State(ac),v=(kind==='egg'?q.eggs:q.pets)?.[a.id];if(!v)return;if(kind==='egg'){delete v.gx;delete v.gy;delete v.placedAt;if(q.hatchId===a.id)delete q.hatchId}else{v.e=false;q.lastPay=pet411Now()}return ac});pet411Garden(kind)},'p423secondary'));if(kind==='pet')row.append(pet423Button('売却',async()=>{inside();const amount=Math.round(10+PET411_RATE[a.r]*.3);if(!await confirm477(a.name+' を '+amount+' SC で売却しますか？'))return;await txn(ac=>{const q=pet411State(ac);if(!q.pets?.[a.id])return;delete q.pets[a.id];ac.coins=Math.min(1e9,ac.coins+amount);q.lastPay=pet411Now();return ac});pet411Garden(kind)},'p423danger'));card.append(row);return card});if(initial){const a=items.find(v=>v.id===initial);if(a)select(a)}}
+function pet411Menu(){const p=pet423Page('スティールエッグランド');if(!p)return;const d=pet411Data();pet423Stats(p,'STEAL EGG LAND', [['SC',(account?.coins||0).toLocaleString()],['SPEED',d.speed.toLocaleString()],['収益/秒',(pet411Rate(d)/1000).toFixed(3)],['卵の残数',pet411BoardReady?pet411Eggs().filter(e=>!pet411Claimed(e)).length+'/30':'同期中']], '各エリア8種類・5個出現 / 5分更新');pet423Nav(p,'受付');const g=pet423El('div','p423menu');for(const [t,f] of [['ランニングマシン',()=>pet411Shop(false)],['トレイル',()=>pet411Shop(true)],['卵・ペットの配置',()=>pet411Garden('egg')],['収集記録',pet412DexRecords],['卵図鑑',pet411EggDex],['自分の基地へ',pet412BaseGuide]])g.append(actionButton(t,f));p.append(g,pet423El('p','p423note','ボスは自分のエリアに落ちた自分の卵だけを回収します。他のエリアに落ちた卵はその場に残ります。大きい卵ほど運搬中の速度が低下します。'));p.append(actionButton(pet411Room()?'会場へ戻る':'スティールエッグランドへ移動',()=>pet411Room()?close():go('public','petpark',{x:1000,y:6425}))) }
+function pet412Inventory(kind='egg'){const p=pet423Page('スティールエッグランド 持ち物');if(!p)return;const d=pet411Data();pet423Stats(p,'INVENTORY',[['卵',Object.keys(d.eggs||{}).length+'/60'],['ペット',Object.keys(d.pets||{}).length+'/120'],['収益/秒',(pet411Rate(d)/1000).toFixed(3)]]);pet423Nav(p,'持ち物');pet423Tabs(p,[['卵',()=>pet412Inventory('egg')],['ペット',()=>pet412Inventory('pet')]],kind==='egg'?'卵':'ペット');pet423Controls(p,pet423Items(d,kind),a=>{const c=pet423ItemCard(a,kind);c.append(pet423Button(a.placed?'庭で確認':'庭へ配置',()=>pet411Garden(kind,a.id)));if(!a.placed&&pet411Room())c.append(pet423Button('手に持つ',()=>pet424Select(kind,a.id),'p423secondary'));return c});p.append(pet423Button('最新情報に更新',()=>pet412Inventory(kind),'p423secondary'))}
+function pet411Shop(trail=false){const p=pet423Page('スティールエッグランド ショップ');if(!p)return;const d=pet411Data(),cost=trail?PET411_TC:PET411_MC,owned=trail?'tOwned':'mOwned',selected=trail?'trail':'machine';pet423Stats(p,'SHOP',[['所持SC',(account?.coins||0).toLocaleString()],['マシン',PET411_M[d.machine]],['トレイル',PET411_M[d.trail]],['獲得SPEED/秒',(2**(d.machine+1)*PET411_T[d.trail]).toLocaleString()]]);pet423Nav(p,'ショップ');pet423Tabs(p,[['マシン',()=>pet411Shop(false)],['トレイル',()=>pet411Shop(true)]],trail?'トレイル':'マシン');const g=pet423El('div','p423grid');for(let i=0;i<10;i++){const has=!!(d[owned]&(1<<i)),on=d[selected]===i,card=pet423Card(trail?'trail':'machine',{i},PET411_M[i]+(trail?' トレイル':' ランナー'),[trail?'SPEED倍率 ×'+PET411_T[i]:'基礎獲得 +'+(2**(i+1)).toLocaleString()+' SPEED/秒',has?'購入済み':cost[i].toLocaleString()+' SC'],on?'装備中':has?'所持済み':'未購入',i);const b=pet423Button(on?'装備中':has?'装備する':'購入して装備',async()=>{if(!connected)throw Error('オンライン接続を確認してください');if(pet411Train||pet411Carry)throw Error('運搬・トレーニングを終了してください');if(!has&&!await confirm477(cost[i].toLocaleString()+' SC で '+PET411_M[i]+' を購入しますか？'))return;await txn(a=>{const q=pet411State(a);if(!(q[owned]&(1<<i))){if(a.coins<cost[i])return;a.coins-=cost[i];q[owned]|=1<<i}q[selected]=i;return a});pet411Shop(trail)});b.disabled=on||(!has&&(account?.coins||0)<cost[i]);if(!has&&(account?.coins||0)<cost[i])b.textContent='SC不足';card.append(b);g.append(card)}p.append(g)}
+function pet411Garden(kind='egg',initial=null){const p=pet423Page('自分の庭 管理');if(!p)return;const d=pet411Data(),cap=d.level*2+2,b=pet411Bounds(d),eggs=pet423Items(d,'egg'),pets=pet423Items(d,'pet');let chosen=null,target=null,redraw=()=>{};const inside=()=>{if(!connected||!pet411Room())throw Error('スティールエッグランド内で接続してください')};pet423Stats(p,'MY PET GARDEN Lv.'+d.level,[['ペット',pets.filter(v=>v.placed).length+'/'+cap],['孵化中',eggs.filter(v=>v.placed).length+'/'+cap],['収益/秒',(pet411Rate(d)/1000).toFixed(3)],['SC',(account?.coins||0).toLocaleString()]]);pet423Nav(p,'庭管理');const controls=pet423El('div','p423mapcontrols'),note=pet423El('p','p423note','下の一覧から選び、庭の好きな位置をタップしてください。'),cv=pet423El('canvas','p423gardenmap');cv.width=500;cv.height=b.h+55;cv.setAttribute('aria-label','庭の配置マップ');const c=cv.getContext('2d');const draw=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(30-b.x,16-b.y);pet411GardenArt(c,d,0);if(target){c.beginPath();c.arc(target.x,target.y,18,0,Math.PI*2);c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.strokeStyle='#26675c';c.lineWidth=2;c.stroke()}c.restore()};const place=pet423Button('この位置に配置',async()=>{inside();if(!chosen||!target)throw Error('アイテムと位置を選択してください');const {id}=chosen,qxy=target;await txn(a=>{const q=pet411State(a),v=(kind==='egg'?q.eggs:q.pets)?.[id];if(!v)return;const n=q.level*2+2;if(kind==='egg'){if(!pet411Placed(q,id,v)&&Object.entries(q.eggs||{}).filter(([i,e])=>pet411Placed(q,i,e)).length>=n)return;if(!pet411Placed(q,id,v))v.placedAt=pet411Now()}else{if(!v.e&&Object.values(q.pets||{}).filter(v=>v.e).length>=n)return;v.e=true;q.lastPay=pet411Now()}const xy=pet411Anchor(q,{gx:qxy.x,gy:qxy.y});v.gx=xy.x;v.gy=xy.y;return a});pet411Garden(kind)});place.disabled=true;cv.onclick=ev=>{if(!chosen){note.textContent='先に一覧から卵またはペットを選択してください。';return}const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*cv.width/r.width+b.x-30,y=(ev.clientY-r.top)*cv.height/r.height+b.y-16;if(x<b.x||x>b.x+b.w||y<b.y||y>b.y+b.h)return;target=pet411Anchor(d,{gx:x,gy:y});draw();note.textContent=chosen.name+'：配置位置を指定済み';place.disabled=false};controls.append(note,cv,place);p.append(controls);draw();const select=a=>{chosen=a;target=null;place.disabled=true;note.textContent='選択中：'+a.name+'。庭をタップしてください。';draw();redraw();controls.scrollIntoView({block:'center',behavior:'smooth'})};const tools=pet423El('div','p423actions');if(!pet411Room())tools.append(pet423Button('スティールエッグランドへ',()=>go('public','petpark',{x:1000,y:6425})));if(d.level<5)tools.append(pet423Button('庭を拡張 '+PET411_G[d.level].toLocaleString()+' SC',async()=>{inside();if(!await confirm477('庭を1段階拡張しますか？'))return;await txn(a=>{const q=pet411State(a),cost=PET411_G[q.level];if(q.level>=5||a.coins<cost)return;a.coins-=cost;q.level++;return a});pet411Garden(kind)}));else tools.append(pet423Tag('最大レベル'));tools.append(pet423Button('更新',()=>pet411Garden(kind),'p423secondary'));p.append(tools,pet423El('p','p423note','卵を置くと孵化が開始します。複数同時に進行し、孵化後のペットは配置すると収益が発生します。'));pet423Tabs(p,[['卵・孵化',()=>pet411Garden('egg')],['ペット配置',()=>pet411Garden('pet')]],kind==='egg'?'卵・孵化':'ペット配置');if(kind==='pet')p.append(pet423Button('収益順に自動配置',async()=>{inside();await txn(a=>{const q=pet411State(a),arr=Object.values(q.pets||{});arr.sort((a,b)=>pet423Income(b)-pet423Income(a)).forEach((v,i)=>{v.e=i<q.level*2+2;if(v.e&&!Number.isFinite(v.gx)){const xy=pet411Anchor(q,v,i);v.gx=xy.x;v.gy=xy.y}});q.lastPay=pet411Now();return a});pet411Garden(kind)}));const items=kind==='egg'?eggs:pets;redraw=pet423Controls(p,items,a=>{const card=pet423ItemCard(a,kind),row=pet423El('div','p423actions');if(chosen?.id===a.id)card.classList.add('p423selected');row.append(pet423Button(chosen?.id===a.id?'選択中':a.placed?'位置変更':'配置する',()=>select(a)));if(a.placed)row.append(pet423Button('しまう',async()=>{inside();await txn(ac=>{const q=pet411State(ac),v=(kind==='egg'?q.eggs:q.pets)?.[a.id];if(!v)return;if(kind==='egg'){delete v.gx;delete v.gy;delete v.placedAt;if(q.hatchId===a.id)delete q.hatchId}else{v.e=false;q.lastPay=pet411Now()}return ac});pet411Garden(kind)},'p423secondary'));if(kind==='pet')row.append(pet423Button('売却',async()=>{inside();const amount=Math.round(10+PET411_RATE[a.r]*.3);if(!await confirm477(a.name+' を '+amount+' SC で売却しますか？'))return;await txn(ac=>{const q=pet411State(ac);if(!q.pets?.[a.id])return;delete q.pets[a.id];ac.coins=Math.min(1e9,ac.coins+amount);q.lastPay=pet411Now();return ac});pet411Garden(kind)},'p423danger'));card.append(row);return card});if(initial){const a=items.find(v=>v.id===initial);if(a)select(a)}}
 function pet423DexNav(p,active){pet423Tabs(p,[['ペット',()=>pet411Dex()],['卵',pet411EggDex],['達成報酬',()=>pet411Dex('rewards')],['収集記録',pet412DexRecords]],active)}
 function pet411Dex(view='pets'){const p=pet423Page('ペット図鑑');if(!p)return;const d=pet412Record(JSON.parse(JSON.stringify(pet411Data()))),found=pet412Found(d);const h=pet423Stats(p,'PET INDEX',[['発見済み',found.size+'/60'],['達成率',Math.floor(found.size/60*100)+'%']]);h.append(pet423Progress(found.size,60));pet423Nav(p,'図鑑');pet423DexNav(p,view==='rewards'?'達成報酬':'ペット');if(view==='rewards'){const g=pet423El('div','p423grid');for(let i=0;i<PET412_REWARDS.length;i++){const r=PET412_REWARDS[i],claimed=!!((d.dexRewards||0)&(1<<i)),card=pet423El('div','p423item');card.append(el('strong',r[0]+'種類発見'),el('small',r[3]),pet423Progress(found.size,r[0]),pet423Tag(claimed?'受取済み':found.size>=r[0]?'受取可能':'未達成'));if(!claimed&&found.size>=r[0])card.append(pet423Button('受け取る',async()=>{if(!connected)throw Error('接続してください');await txn(a=>pet412Reward(a,i));pet411Dex('rewards')}));g.append(card)}p.append(g);if((d.dexRewards||0)&4)p.append(pet423Button(d.dexTrail?'図鑑トレイルを解除':'図鑑トレイルを装備',async()=>{await txn(a=>{const q=pet411State(a);if(!((q.dexRewards||0)&4))return;q.dexTrail=!q.dexTrail;return a});pet411Dex('rewards')}));if((d.dexRewards||0)&32)p.append(pet423Tag('称号：完全収集マスター'));return}const q=pet423El('div','p423filters'),area=el('select',''),state=el('select','');for(const [v,t] of [['all','全エリア'],...PET411_A.map((t,i)=>[String(i),t]),['6','限定報酬']]){const o=el('option',t);o.value=v;area.append(o)}for(const [v,t] of [['all','すべて'],['yes','発見済み'],['no','未発見']]){const o=el('option',t);o.value=v;state.append(o)}area.setAttribute('aria-label','エリア');state.setAttribute('aria-label','発見状況');q.append(area,state);p.append(q);const host=el('div','');p.append(host);const draw=()=>{host.replaceChildren();const items=PET411_SPEC.filter(sp=>(area.value==='all'||String(sp.area)===area.value)&&(state.value==='all'||(found.has(sp.id)||(sp.id===60&&!!((d.dexRewards||0)&16)))===(state.value==='yes'))).map(sp=>({sp,r:sp.r,name:sp.name}));pet423Controls(host,items,a=>{const sp=a.sp,yes=found.has(sp.id)||(sp.id===60&&!!((d.dexRewards||0)&16));return pet423Card('pet',{s:sp.id},yes?sp.name:'未発見', [PET411_A[sp.area]||'限定報酬',yes?'基礎収益 '+(PET411_RATE[sp.r]/1000).toFixed(3)+' SC/秒':''],PET411_R[sp.r],sp.r,!yes)},{sort:false})};area.onchange=draw;state.onchange=draw;draw()}
 function pet411EggDex(){const p=pet423Page('卵図鑑');if(!p)return;const d=pet412Record(JSON.parse(JSON.stringify(pet411Data()))),n=Object.keys(d.dexEgg||{}).length;pet423Stats(p,'EGG INDEX',[['発見',n+'/48'],['各エリア','8種類']]).append(pet423Progress(n,48));pet423Nav(p,'図鑑');pet423DexNav(p,'卵');for(let a=0;a<6;a++){const det=pet423El('details','p423area'),g=pet423El('div','p423grid');det.append(el('summary',PET411_A[a]+' · '+Array.from({length:8},(_,k)=>!!d.dexEgg?.['e'+(a*8+k)]).filter(Boolean).length+'/8'));for(let k=0;k<8;k++){const group=PET411_EGG_GROUPS[a][k],sp=PET411_SPEC[a*10+group[0]],yes=!!d.dexEgg?.['e'+(a*8+k)];g.append(pet423Card('egg',{s:sp.id},PET411_EGG_NAMES[a][k]+'の卵',['1枠あたり '+Number(pet411EggProbability(a,k).toFixed(4))+'%','孵化候補：'+group.map(j=>PET411_SPEC[a*10+j].name).join(' / ')],yes?'発見済み':'未発見',sp.r))}det.append(g);p.append(det)}p.append(pet423El('p','p423note','出現確率は各エリアの1枠あたり。5枠の抽選で同じ種類が出ることがあります。'))}
@@ -6454,43 +6815,51 @@ function world454TimeGrant(old,minutes){
 function world454TimeFormat(ms){
  const m=Math.floor(Math.max(0,Number(ms)||0)/60000);return Math.floor(m/60).toLocaleString('ja-JP')+'時間 '+(m%60)+'分';
 }
-function world454TimeAdmin(parent=$('view'),register){
- const {p,msg,watchLocal,act,valid,off}=admin451Scope(parent,'SHU WORLD プレイ時間加算',register);
- const q=field('ニックネームで検索'),target=el('select',''),hours=field('時間','0'),minutes=field('分','30'),current=el('p','対象者を選択してください'),preview=el('p',''),quick=el('div','');
- let profiles={},currentMs=null,token=0,unsub=null;quick.className='admin451actions';
- hours.type=minutes.type='number';hours.min=minutes.min='0';hours.max='24';minutes.max='59';hours.step=minutes.step='1';
- current.setAttribute('role','status');preview.setAttribute('aria-live','polite');
- const amount=()=>{if(hours.value.trim()===''||minutes.value.trim()==='')return NaN;const h=Number(hours.value),m=Number(minutes.value);return Number.isInteger(h)&&Number.isInteger(m)&&h>=0&&h<=24&&m>=0&&m<=59&&h*60+m>=1&&h*60+m<=1440?h*60+m:NaN};
- const paint=()=>{const n=amount();preview.textContent=!Number.isFinite(n)?'加算量：1分〜24時間の範囲で指定してください。':currentMs===null?'加算量：'+world454TimeFormat(n*60000):'加算後（現在の記録を基準）：'+world454TimeFormat(currentMs+n*60000)};
- function show(){
-  token++;unsub?.();unsub=null;currentMs=null;const id=target.value,mark=token;
-  if(!id){current.textContent='対象者を選択してください';paint();return}
-  current.textContent='累計プレイ時間を確認中…';paint();
-  unsub=onValue(ref(db,'world400/playTime479/'+id),snap=>{if(!valid()||mark!==token)return;const v=snap.val(),n=v?.totalMs??0;currentMs=Number.isSafeInteger(n)&&n>=0?n:null;current.textContent=currentMs===null?'プレイ時間の記録を確認できません':'現在の累計：'+world454TimeFormat(currentMs);paint()},()=>{if(valid()&&mark===token){currentMs=null;current.textContent='読み込みに失敗しました。4.44.0のFirebaseルールを確認してください。';paint()}});
- }
- off.push(()=>{token++;unsub?.()});
- function draw(){const old=target.value,empty=el('option','プレイヤーを選択'),term=q.value.trim().toLowerCase();empty.value='';target.replaceChildren(empty);
-  for(const [id,v] of Object.entries(profiles).sort((a,b)=>String(a[1]?.name||'').localeCompare(String(b[1]?.name||''),'ja'))){if(!String(v?.name||'').toLowerCase().includes(term))continue;const o=el('option',String(v?.name||'プレイヤー')+' · ID末尾 '+id.slice(-6));o.value=id;target.append(o)}
-  if([...target.options].some(o=>o.value===old))target.value=old;if(target.value!==old||!unsub)show();
- }
- q.oninput=draw;target.onchange=show;hours.oninput=minutes.oninput=paint;
- for(const n of [15,30,60,120]){const b=el('button',n<60?n+'分':n/60+'時間');b.type='button';b.className='secondary';b.onclick=()=>{hours.value=String(Math.floor(n/60));minutes.value=String(n%60);paint()};quick.append(b)}
- p.append(el('p','プレイヤーの累計時間に加算します。通常の自動記録は継続します。プレイ時間を条件とする実績・配布等にも反映されます。'),admin451Group('対象プレイヤー',admin451Field('検索',q),admin451Field('対象',target),current),admin451Group('加算時間（1分〜24時間）',admin451Grid(admin451Field('時間',hours),admin451Field('分',minutes)),quick,preview),
-  act('プレイ時間を加算',async()=>{
-   if(!valid()||uid!==FAMILY_ADMIN_UID)throw Error('管理者のみ利用できます');
-   const id=target.value,n=amount(),name=String(profiles[id]?.name||'プレイヤー');if(!id||!profiles[id]||!Number.isFinite(n)||currentMs===null)throw Error('対象者・累計の読み込み・加算時間を確認してください');
-   if(!await confirm477(name+' に '+world454TimeFormat(n*60000)+' を加算しますか？')){msg('加算を取り消しました');return}
-   if(!valid()||uid!==FAMILY_ADMIN_UID||target.value!==id)throw Error('対象者またはログイン状態が変更されました');
-   // The transaction retries on concurrent ordinary play writes; lastAt is never advanced here.
-   const result=await runTransaction(ref(db,'world400/playTime479/'+id),old=>world454TimeGrant(old,n),{applyLocally:false});
-   if(!result.committed)throw Error('加算できませんでした。累計時間の上限を確認してください');
-   msg(name+' に '+world454TimeFormat(n*60000)+' を加算しました。累計：'+world454TimeFormat(result.snapshot.val().totalMs));
-  },'admin451primary'));
- watchLocal('profiles',v=>{profiles=v||{};draw()});draw();paint();
+// SC and play-time grants use a live subscription to the selected record. Never
+// return a new account from an empty SC transaction, or overwrite other fields.
+function world462SCGrant(old,n){
+ if(!Number.isSafeInteger(old)||old<0||old>1000000000||!Number.isSafeInteger(n)||n<1||n>100000||old+n>1000000000)return;
+ return old+n;
 }
-
-function world400Admin(parent=$('view'),register){const {p,msg,watchLocal,act,valid}=admin451Scope(parent,'SC付与',register);p.append(el('p','SHU WORLDのゲーム内通貨。ワールドを開始済みのプレイヤーに付与できます。'));const q=field('ニックネームで検索'),target=el('select',''),amount=field('付与するSC','1000'),selected=el('p','対象者を選択してください');amount.type='number';amount.min='1';amount.max='100000';amount.step='1';let profiles={};function draw(){const old=target.value;target.replaceChildren();const placeholder=el('option','プレイヤーを選択');placeholder.value='';target.append(placeholder);const term=q.value.trim().toLowerCase();for(const [id,v] of Object.entries(profiles).sort((a,b)=>String(a[1].name||'').localeCompare(String(b[1].name||''),'ja'))){if(!String(v.name||'').toLowerCase().includes(term))continue;const o=el('option',String(v.name||'プレイヤー')+' · '+id.slice(-6));o.value=id;target.append(o)}if([...target.options].some(o=>o.value===old))target.value=old;show()}function show(){selected.textContent=target.value?'対象：'+(profiles[target.value]?.name||'プレイヤー')+' / ID末尾 '+target.value.slice(-6):'対象者を選択してください'}q.oninput=draw;target.onchange=show;const quick=el('div','');quick.className='admin451actions';for(const n of [100,1000,5000,10000]){const b=el('button',n.toLocaleString()+' SC');b.className='secondary';b.onclick=()=>{amount.value=String(n)};quick.append(b)}p.append(admin451Group('付与先',admin451Field('プレイヤー検索',q),admin451Field('対象プレイヤー',target),selected),admin451Group('付与額（1〜100,000 SC）',admin451Field('金額',amount),quick),act('SCを付与',async()=>{if(!valid())throw Error('管理者のみ');const id=target.value,n=Number(amount.value);if(!id||!profiles[id]||!Number.isSafeInteger(n)||n<1||n>100000)throw Error('対象者と1〜100000 SCの整数を指定してください');const name=String(profiles[id].name||'プレイヤー');if(!await confirm477(name+' に '+n.toLocaleString()+' SCを付与しますか？')){msg('付与を取り消しました');return}const result=await runTransaction(ref(db,W4+'/accounts/'+id),a=>{if(!a)return;return {...a,coins:Math.min(1000000000,a.coins+n)}},{applyLocally:false});if(!result.committed)throw Error('対象者はまだワールドを開始していません');msg(name+' にSCを付与しました。残高：'+Number(result.snapshot.val().coins).toLocaleString()+' SC')},'admin451primary'));watchLocal('profiles',v=>{profiles=v||{};draw()});draw();}
-
+function world462GrantPanel(parent,register,time=false){
+ const title=time?'SHU WORLD プレイ時間加算':'SC付与';
+ const {p,msg,watchLocal,act,valid,off}=admin451Scope(parent,title,register);
+ const q=field('ニックネームで検索'),target=el('select',''),sc=field('付与するSC','1000'),hours=field('時間','0'),minutes=field('分','30'),current=el('p','対象者を選択してください'),preview=el('p',''),quick=el('div',''),connection=el('p','Firebase接続を確認中…');
+ let profiles={},loaded=false,balance=null,online=false,token=0,unsub=null,selectedId='';
+ quick.className='admin451actions';current.setAttribute('role','status');preview.setAttribute('aria-live','polite');
+ for(const e of [sc,hours,minutes]){e.type='number';e.step='1';e.min=e===sc?'1':'0'}
+ sc.max='100000';hours.max='24';minutes.max='59';
+ const path=id=>time?'world400/playTime479/'+id:W4+'/accounts/'+id+'/coins';
+ const format=v=>time?world454TimeFormat(v):v.toLocaleString('ja-JP')+' SC';
+ const amount=()=>{if(!time){const n=Number(sc.value);return sc.value.trim()&&Number.isSafeInteger(n)&&n>=1&&n<=100000?n:NaN}if(!hours.value.trim()||!minutes.value.trim())return NaN;const h=Number(hours.value),m=Number(minutes.value),n=h*60+m;return Number.isSafeInteger(h)&&Number.isSafeInteger(m)&&h>=0&&h<=24&&m>=0&&m<=59&&n>=1&&n<=1440?n:NaN};
+ const valueOf=v=>time?(v===null?0:v?.totalMs):v;
+ const good=v=>Number.isSafeInteger(v)&&v>=0&&v<=(time?WORLD454_TIME_LIMIT:1000000000);
+ const next=(v,n)=>time?world454TimeGrant(v,n):world462SCGrant(v,n);
+ const errText=e=>/permission[_ -]?denied/i.test(String(e?.code||'')+' '+String(e?.message||e))?'Firebaseの権限エラーです。管理者アカウントと4.50.0以降のデータベースルールを確認してください。':String(e?.message||e);
+ function paint(){const n=amount(),inc=time?n*60000:n;current.textContent=!target.value?'対象者を選択してください':!loaded?'データ確認中…':balance===null?(time?'累計記録を確認できません。':'ワールド未開始、または残高の記録がありません。'):(time?'現在の累計：':'現在の残高：')+format(balance);preview.textContent=!Number.isFinite(n)?(time?'1分〜24時間で指定してください。':'1〜100,000 SCの整数を指定してください。'):balance===null?(time?'加算量：':'付与額：')+format(inc):balance+inc>(time?WORLD454_TIME_LIMIT:1000000000)?'加算後の上限を超えます。':'反映後の見込み：'+format(balance+inc);}
+ function show(){token++;unsub?.();unsub=null;loaded=false;balance=null;const id=target.value,mark=token;selectedId=id;paint();if(!id)return;unsub=onValue(ref(db,path(id)),s=>{if(!valid()||mark!==token)return;loaded=true;const v=valueOf(s.val());balance=good(v)?v:null;paint()},e=>{if(!valid()||mark!==token)return;loaded=false;balance=null;paint();current.textContent='読み込み失敗：'+errText(e)})}
+ function draw(){const old=target.value,empty=el('option','プレイヤーを選択'),term=q.value.trim().toLowerCase();empty.value='';target.replaceChildren(empty);for(const [id,v] of Object.entries(profiles).sort((a,b)=>String(a[1]?.name||'').localeCompare(String(b[1]?.name||''),'ja'))){if(!String(v?.name||'').toLowerCase().includes(term))continue;const o=el('option',String(v?.name||'プレイヤー')+' · ID末尾 '+id.slice(-6));o.value=id;target.append(o)}if([...target.options].some(o=>o.value===old))target.value=old;if(selectedId!==target.value||!unsub)show()}
+ off.push(()=>{token++;unsub?.()});off.push(onValue(ref(db,'.info/connected'),s=>{if(!valid())return;online=s.val()===true;connection.textContent=online?'● Firebase接続中':'○ Firebase未接続・再接続後に操作してください'}));
+ q.oninput=draw;target.onchange=show;sc.oninput=hours.oninput=minutes.oninput=paint;
+ for(const n of time?[15,30,60,120]:[100,1000,5000,10000]){const b=el('button',time?format(n*60000):format(n));b.type='button';b.className='secondary';b.onclick=()=>{if(time){hours.value=String(Math.floor(n/60));minutes.value=String(n%60)}else sc.value=String(n);paint()};quick.append(b)}
+ p.append(el('p',time?'プレイヤーの累計プレイ時間に加算します。通常の自動記録や既存の実績は維持されます。':'SHU WORLDのゲーム内通貨。開始済みプレイヤーの残高だけに付与します。'),connection,admin451Group('対象プレイヤー',admin451Field('検索',q),admin451Field('対象',target),current),admin451Group(time?'加算時間（1分〜24時間）':'付与額（1〜100,000 SC）',time?admin451Grid(admin451Field('時間',hours),admin451Field('分',minutes)):admin451Field('金額',sc),quick,preview),act(time?'プレイ時間を加算':'SCを付与',async()=>{
+  const id=target.value,n=amount(),name=String(profiles[id]?.name||'プレイヤー'),inc=time?n*60000:n;
+  const check=()=>{if(!valid()||uid!==FAMILY_ADMIN_UID||target.value!==id||!profiles[id])throw Error('対象者またはログイン状態が変更されました');if(!online)throw Error('Firebase未接続です。再接続後に操作してください')};
+  check();if(!id||!Number.isFinite(n)||!loaded||balance===null)throw Error('対象者・記録の読み込み・入力額を確認してください');
+  const r=ref(db,path(id));let v;try{v=(await get(r)).val()}catch(e){throw Error(errText(e))}check();const before=valueOf(v);if(!good(before)||next(v,n)===undefined)throw Error('記録がないか、加算後の上限を超えます');
+  if(!await confirm477(name+' に '+format(inc)+' を'+(time?'加算':'付与')+'しますか？\n現在：'+format(before)+' → 見込み：'+format(before+inc))){msg('取り消しました');return}
+  check();
+  // The active listener warms the exact transaction path, including missing time records.
+  // Re-read after confirmation; Firebase retries against actual concurrent changes.
+  try{v=(await get(r)).val()}catch(e){throw Error(errText(e))}check();
+  if(next(v,n)===undefined)throw Error('現在の記録では加算できません（未開始または上限）');
+  let result;try{result=await runTransaction(r,old=>next(old,n),{applyLocally:false})}catch(e){throw Error(errText(e))}
+  if(!result.committed)throw Error('保存は確定していません。最新の記録と上限を確認してください。');
+  const final=valueOf(result.snapshot.val());msg(name+' に '+format(inc)+' を'+(time?'加算':'付与')+'しました。保存確定・'+(time?'累計：':'残高：')+format(final));
+ },'admin451primary'));watchLocal('profiles',v=>{profiles=v||{};draw()});draw();paint();
+}
+function world454TimeAdmin(parent=$('view'),register){return world462GrantPanel(parent,register,true)}
+function world400Admin(parent=$('view'),register){return world462GrantPanel(parent,register,false)}
 
 
 // Ver.4.19.0 GROUP CONNECT — SHU HOUSE database only.
@@ -6689,7 +7058,7 @@ function home423Panel(){
 }
 
 // Ver.4.24.0 — portal navigation and latest update card.
-function home425Release(){return {version:'4.49.0',title:'RAID EVOLUTION & SMOOTH PLAY',summary:'ボス全9形態の外見・進化演出とオンライン操作を刷新',detail:'SHU BOSS RAIDの3体それぞれに異なる3形態の外見、結晶・翼・装甲・雷輪の変化、進化演出、形態名を追加。オンライン対戦・AI練習の移動スティックを左下に統一し、画面の独立した操作スペースと滑らかな移動・カメラ補間を導入しました。ボスの強さ・対戦判定・既存のデータ形式は変えていません。Firebaseのルール変更は不要です。'};}
+function home425Release(){return {version:'4.51.0',title:'STEAL EGG LAND',summary:'SC付与・プレイ時間加算の安定化と施設の大型化',detail:'管理者のSC付与とプレイ時間加算を確認・修正し、対象の記録、加算後の見込み、Firebaseの保存確定を表示します。ペットパークをスティールエッグランドに改名し、外装を大型化しました。卵・ペット・庭・SC・プレイ時間の既存データはそのままです。4.50.0のFirebaseルールを継続利用できます。'};}
 
 function home425NewsCard(){
  const release=home425Release(),card=btn('',()=>home425Navigate('ニュース')),copy=el('div',''),arrow=el('span','›');
@@ -6839,7 +7208,7 @@ function chat420Search(head,room,log){
 // 4.21.0: deterministic Japanese conversation enhancement; never changes the safety gate.
 function shu421Normalize(raw){
  return shu4180Normalize(raw).replace(/(?:しゅーくりーむ|しゅうくりぃむ|しゅくりーむ)/gi,'しゅうくりーむ')
- .replace(/(?:ぺっとぱーく|ペットパクー|ペットパークー)/gi,'ペットパーク').replace(/(?:しゅうわーるど|shu\s*world)/gi,'SHU WORLD')
+ .replace(/(?:ぺっとぱーく|ペットパクー|スティールエッグランドー)/gi,'スティールエッグランド').replace(/(?:しゅうわーるど|shu\s*world)/gi,'SHU WORLD')
  .replace(/(?:すきな|すきの)/g,'好きな').replace(/(?:なにいろ|なんいろ)/g,'何色').replace(/(?:どんなきょく|なんのきょく)/g,'どんな曲')
  .replace(/(?:どやって|どーやって|どおやって)/g,'どうやって').replace(/(?:どゆ意味|どゆいみ)/g,'どういう意味')
  .replace(/(?:きのー|きのう)/g,'昨日').replace(/(?:おととい|一昨日)/g,'一昨日').replace(/(?:あした)/g,'明日')
@@ -6850,13 +7219,13 @@ function shu421Pick(text,face='normal'){return {topic:'chat:contextplus',text,fa
 const SHU421_HELP=[
  ['ペットの卵',/卵|たまご/,/取り方|拾|集め|持ち帰|落と|ボス|サイズ|大きさ|速度|スピード|孵化|どうやって|遊び方/,'ボスエリアで卵を拾い、安全地帯の自分の庭へ運ぶよ。大きい卵ほど移動が遅くなるから、SPEEDを上げて挑戦してね。ボスに追いつかれると卵を落とすよ。'],
  ['ボス',/ボス|守護者/,/追跡|追いかけ|戻|回収|色|速度|スピード|ワープ|速/,'ボスは追跡・回収・帰巣のとき走って移動するよ。遠距離からの追跡では最大2.50倍になり、赤みが強くなるよ。近づくと通常の速度と色に戻るよ。'],
- ['SPEED',/ランニングマシン|SPEED|ペットパーク.*スピード/i,/上げ|強化|速く|どうやって|使い方/,'ペットパークでは自分の庭のランニングマシンでSPEEDを強化できるよ。施設内では乗り物で速度を上げることはできないよ。'],
+ ['SPEED',/ランニングマシン|SPEED|スティールエッグランド.*スピード/i,/上げ|強化|速く|どうやって|使い方/,'スティールエッグランドでは自分の庭のランニングマシンでSPEEDを強化できるよ。施設内では乗り物で速度を上げることはできないよ。'],
  ['グループ通知',/グループ|メンション|通知/,/通知|お知らせ/,'グループの通知は自分宛ての返信、個人メンション、@All（全員メンション）の3種類だけだよ。ミュートしたグループの通知は出ないよ。'],
  ['リプライ',/リプライ|返信/,/やり方|使い方|方法|どうやって|長押し|右クリック/,'メッセージを長押しするか右クリックして「返信」を選ぶと、返信先を指定できるよ。'],
  ['チャット検索',/チャット|トーク|メッセージ/,/検索|探し方|探す/,'トーク画面の「検索」を開き、探したい言葉を入力すると、表示されている履歴から探せるよ。'],
  ['夜間の表示',/しゅうくりーむ|AI|オンライン|オフライン/i,/オフライン|何時|夜中|オンライン状況/,'プロフィール上では午前0時から午前7時までオフライン表示になり、その間はSHU WORLDのプレイ時間に加算されないよ。'],
- ['乗り物',/乗り物|ガレージ/,/選|乗|使い方|どうやって/,'SHU WORLDのメニューから乗り物・ガレージを開いて選べるよ。ペットパーク内では乗り物による速度アップは無効だよ。'],
- ['SHU WORLD',/SHU WORLD|ワールド/i,/何ができ|どんな|遊び方|どうやって遊/,'街を探索したり、家や施設を訪れたり、遊園地やペットパークで遊んだりできるよ。ミニマップで施設を探してみてね。']
+ ['乗り物',/乗り物|ガレージ/,/選|乗|使い方|どうやって/,'SHU WORLDのメニューから乗り物・ガレージを開いて選べるよ。スティールエッグランド内では乗り物による速度アップは無効だよ。'],
+ ['SHU WORLD',/SHU WORLD|ワールド/i,/何ができ|どんな|遊び方|どうやって遊/,'街を探索したり、家や施設を訪れたり、遊園地やスティールエッグランドで遊んだりできるよ。ミニマップで施設を探してみてね。']
 ];
 function shu421Help(text,anchor=''){
  const n=shu4140Norm(text);if(!/(?:[？?]|何|どう|方法|やり方|教えて|使い方|強化|上げる|について|説明|遊び方|速く)/.test(text))return null;
@@ -6872,7 +7241,7 @@ const SHU421_EVENTS=[
  ['勉強',/^(?:(?:今日|昨日|一昨日|さっき|最近)(?:は|も)?)?(?:数学|英語|国語|理科|社会)?(?:の)?(?:勉強|宿題)(?:を)?(?:した|終わった|終えた|頑張った)(?:よ|わ|んだ|んや|な)?$/,'勉強や宿題'],
  ['音楽',/^(?:(?:今日|昨日|一昨日|さっき|最近)(?:は|も)?)?(?:音楽|曲|歌)(?:を)?(?:聴いた|聞いた)(?:よ|わ|んだ|んや|な)?$/,'音楽'],
  ['ゲーム',/^(?:(?:今日|昨日|一昨日|さっき|最近)(?:は|も)?)?(?:SHUWORLD|STARARENA|ゲーム)(?:で|を)?(?:遊んだ|した|やった)(?:よ|わ|んだ|んや|な)?$/i,'ゲーム'],
- ['卵',/^(?:(?:今日|昨日|一昨日|さっき|最近)(?:は|も)?)?(?:ペットパークで)?(?:卵|たまご)(?:が|を)?(?:取れた|とれた|拾った|取った|持ち帰った)(?:よ|わ|んだ|んや|な)?$/,'卵']
+ ['卵',/^(?:(?:今日|昨日|一昨日|さっき|最近)(?:は|も)?)?(?:スティールエッグランドで)?(?:卵|たまご)(?:が|を)?(?:取れた|とれた|拾った|取った|持ち帰った)(?:よ|わ|んだ|んや|な)?$/,'卵']
 ];
 function shu421Events(rows){const items=[];for(const q of rows){if(!shu4180RowSafe(q))continue;const n=shu4140Norm(shu421Normalize(q.u));const event=SHU421_EVENTS.find(x=>x[1].test(n));if(!event)continue;const shift=n.startsWith('一昨日')?-2:n.startsWith('昨日')?-1:0;items.push({kind:event[0],label:event[2],day:n.startsWith('最近')?'':shu421DayKey(q.at,shift),row:q});}return items;}
 function shu421Recall(t,rows,link,now=Date.now()){
@@ -6890,7 +7259,7 @@ function shu421Context(raw,rows,extra,link,base){
  if(!base||base.private||!shu421Safe(raw)||['safety','boundaries','love','confess','breakup','feelings','math','chat:custom','chat:identity','chat:profile','chat:expression','chat:search','chat:boundarytone'].includes(base.topic)||base.topic.startsWith('knowledge:')||/^(?:web|wiki|research):/.test(base.topic)||shu4141Clock(raw)||/検索して|調べて|歌詞|全文/.test(raw))return null;
  const t=shu421Normalize(raw);if(!shu421Safe(t))return null;
  const live=shu4175LiveRows([...rows,...extra].sort((a,b)=>(a.at||0)-(b.at||0))),q=SHU4164_BREAK.test(shu4140Norm(t))&&!link?null:shu4180Anchor(live,link),anchor=q?q.u+' '+q.a:'';
- const parts=shu4180Parts(t).flatMap(x=>x.split(/[、,]\s*(?=(?:好きな|何色|何の|どんな|どの|趣味|ペットパーク|SHU WORLD|グループ|リプライ))/i)).map(x=>x.trim()).filter(Boolean);
+ const parts=shu4180Parts(t).flatMap(x=>x.split(/[、,]\s*(?=(?:好きな|何色|何の|どんな|どの|趣味|スティールエッグランド|SHU WORLD|グループ|リプライ))/i)).map(x=>x.trim()).filter(Boolean);
  const one=p=>shu421Help(p+(/[？?]/.test(t)?'？':''),anchor)||shu4180Guide(p,anchor)&&shu421Pick(shu4180Guide(p,anchor))||shu4180Pref(p);
  if(parts.length>1&&parts.length<=4&&parts.every(shu421Safe)){
   const answers=parts.map(p=>one(p)),known=answers.filter(x=>x&&(shu421Safe(x.text)||x.topic==='chat:preference'&&shu4179SafeReply(x.text)));
@@ -6960,7 +7329,7 @@ function chat421ListBar(){const s=panel('トーク一覧');s.className='chat421l
 // A conservative, local Japanese dialogue frame: segment -> intent -> entity/subject
 // -> contextual reference -> verified history -> response. No new database fields.
 const SHU422_DOMAINS=[
- {key:'egg',label:'ペットパークの卵',match:/卵|たまご|ペットパーク|ランニングマシン/},
+ {key:'egg',label:'スティールエッグランドの卵',match:/卵|たまご|スティールエッグランド|ランニングマシン/},
  {key:'test',label:'テスト',match:/テスト|試験|考査|最後の問題|対数|指数|二次関数|三角関数/},
  {key:'school',label:'勉強',match:/勉強|宿題|授業|数学|英語|国語|理科|社会|学校/},
  {key:'music',label:'音楽',match:/音楽|曲|歌|楽曲|ミセス|J-POP|YOASOBI|アーティスト|ピアノ/i},
@@ -7001,7 +7370,7 @@ function shu422Time(n){
 }
 function shu422Normalize(raw){return shu421Normalize(raw).replace(/(?:ちがくて|ちがくって)/g,'違って').replace(/(?:じゃなくって|じゃなくてぇ)/g,'じゃなくて').replace(/(?:べんきょう)/g,'勉強').replace(/(?:しつもん)/g,'質問').replace(/(?:おぼえている)/g,'覚えている');}
 function shu422Split(text){
- let result=[],cur='',quote='',paren=0;const t=String(text).replace(/\r\n?/g,'\n').replace(/(テスト(?:が)?|試験(?:が)?)あって[、,\s]*(?=最後|でも|数学|英語)/g,'$1あった。').replace(/(ゲーム(?:を)?した|音楽(?:を)?聴いた|勉強(?:を)?した)(?:んだけど|けど)[、,\s]*(?=好きな|何色|グループ|リプライ|ペットパーク)/g,'$1。');
+ let result=[],cur='',quote='',paren=0;const t=String(text).replace(/\r\n?/g,'\n').replace(/(テスト(?:が)?|試験(?:が)?)あって[、,\s]*(?=最後|でも|数学|英語)/g,'$1あった。').replace(/(ゲーム(?:を)?した|音楽(?:を)?聴いた|勉強(?:を)?した)(?:んだけど|けど)[、,\s]*(?=好きな|何色|グループ|リプライ|スティールエッグランド)/g,'$1。');
  for(const c of t){if(c==='「'||c==='『'||c==='“')quote=c;if((c==='」'&&quote==='「')||(c==='』'&&quote==='『')||(c==='”'&&quote==='“'))quote='';if(c==='('||c==='（')paren++;if(c===')'||c==='）')paren=Math.max(0,paren-1);cur+=c;
   if(!quote&&!paren&&/[。！？!?\n]/.test(c)){if(cur.trim())result.push(cur.trim());cur='';}}
  if(cur.trim())result.push(cur.trim());
@@ -7153,8 +7522,8 @@ function shu422Report(f,anchor){
  if(/^(?:音楽|曲|歌)(?:を)?(?:聴かなかった|聞かなかった|聴いてない|聞いてない)(?:よ|んだ|わ)?$/.test(prefix))return shu422Pick('今日は音楽を聴かなかったってことだね。'.replace('今日は',f.time===0?'今日は':f.time===-1?'昨日は':''),'normal');
  if(/^(?:SHUWORLD|STARARENA|ゲーム|マイクラ)(?:で|を)?(?:遊んだ|した|やった)(?:よ|んだ|わ)?$/i.test(prefix))return shu422Pick('ゲームで遊んでいたんだね。','smile');
  if(/^(?:SHUWORLD|STARARENA|ゲーム|マイクラ)(?:で|を|は)?(?:遊ばなかった|しなかった|やらなかった|遊んでない)(?:よ|んだ|わ)?$/i.test(prefix))return shu422Pick('ゲームはしなかったんだね。','normal');
- if(/^(?:ペットパークで)?(?:卵|たまご)(?:が|を)?(?:取れた|とれた|拾った|取った|持ち帰った)(?:よ|んだ|わ)?$/.test(prefix))return shu422Pick('卵を取れたんだね！','celebrate');
- if(/^(?:ペットパークで)?(?:卵|たまご)(?:が|を)?(?:取れなかった|とれなかった|拾えなかった|落とした)(?:よ|んだ|わ)?$/.test(prefix))return shu422Pick(/落とした/.test(prefix)?'卵を落としたんだね。':'卵は取れなかったんだね。','normal');
+ if(/^(?:スティールエッグランドで)?(?:卵|たまご)(?:が|を)?(?:取れた|とれた|拾った|取った|持ち帰った)(?:よ|んだ|わ)?$/.test(prefix))return shu422Pick('卵を取れたんだね！','celebrate');
+ if(/^(?:スティールエッグランドで)?(?:卵|たまご)(?:が|を)?(?:取れなかった|とれなかった|拾えなかった|落とした)(?:よ|んだ|わ)?$/.test(prefix))return shu422Pick(/落とした/.test(prefix)?'卵を落としたんだね。':'卵は取れなかったんだね。','normal');
  if(/^(?:めっちゃ|すごく|ちょっと|かなり|もう)?疲れた(?:よ|んだ|わ|な)?$/.test(prefix))return shu422Pick('おつかれさま。少し休憩できるといいね。','normal');
  return null;
 }
@@ -7239,9 +7608,9 @@ const SHU427_GUIDES={
  profile:{label:'マイページ',dest:'マイページ',guide:'ホームのマイページでニックネーム、自己紹介、プロフィールアイコンなどを編集できるよ。'},
  timeline:{label:'タイムライン',dest:'タイムライン',guide:'タイムラインでみんなの投稿を確認したり、自分の投稿を作成したりできるよ。'},
  world:{label:'SHU WORLD',dest:'SHU WORLD',guide:'SHU WORLDは街を探索して、家や施設、ミニゲームを楽しめる場所だよ。施設はミニマップで探せるよ。'},
- pet:{label:'SHU WORLD',dest:'SHU WORLD',guide:'ペットパークはSHU WORLDのSHU PET PARKだよ。ボスエリアで卵を拾って安全地帯の庭まで運ぶよ。ボスに追いつかれると卵を落とすから気をつけてね。庭のランニングマシンでSPEEDを強化できるよ。'},
- boss:{label:'SHU WORLD',dest:'SHU WORLD',guide:'ペットパークのボスは追跡・回収・帰巣のとき走って移動するよ。遠距離追跡時は最大2.50倍になり、赤くなって、近づくと通常の速度と色に戻るよ。'},
- vehicle:{label:'SHU WORLD',dest:'SHU WORLD',guide:'SHU WORLDのメニューから乗り物・ガレージを開いて選べるよ。ペットパーク内では乗り物での速度アップは無効だよ。'},
+ pet:{label:'SHU WORLD',dest:'SHU WORLD',guide:'スティールエッグランド（STEAL EGG LAND）はSHU WORLDにある施設だよ。ボスエリアで卵を拾って安全地帯の庭まで運ぶよ。ボスに追いつかれると卵を落とすから気をつけてね。庭のランニングマシンでSPEEDを強化できるよ。'},
+ boss:{label:'SHU WORLD',dest:'SHU WORLD',guide:'スティールエッグランドのボスは追跡・回収・帰巣のとき走って移動するよ。遠距離追跡時は最大2.50倍になり、赤くなって、近づくと通常の速度と色に戻るよ。'},
+ vehicle:{label:'SHU WORLD',dest:'SHU WORLD',guide:'SHU WORLDのメニューから乗り物・ガレージを開いて選べるよ。スティールエッグランド内では乗り物での速度アップは無効だよ。'},
  arena:{label:'SHU WORLD',dest:'SHU WORLD',guide:'SHU ARENAはSHU WORLD内の対戦施設だよ。街のミニマップでSHU ARENAを探して入ると、対戦の案内を確認できるよ。'},
  aquarium:{label:'SHU WORLD',dest:'SHU WORLD',guide:'水族館では水槽や展示エリアを巡れるよ。SHU WORLDのミニマップで水族館を探してね。'},
  library:{label:'SHU WORLD',dest:'SHU WORLD',guide:'図書館では本や自然図鑑、クイズを楽しめるよ。SHU WORLDのミニマップで探してね。'},
@@ -7328,7 +7697,7 @@ function shu427Answer(key,raw,data={},now=shu427Now()){
  let text=guide.guide||'',route=key;
  if(key==='players')text=g429AssistantAnswer(raw,data.starActivity);
  if(key==='news'){const release=home425Release();text='このバージョンは Ver.'+release.version+' '+release.title+' だよ。'+(/詳しく|詳細|具体的|変更点/.test(raw)?release.detail:release.summary+'。')+' 詳細はニュース画面で確認できるよ。';}
- if(key==='pet'&&/サイズ|大きい卵|卵が大き|卵の大き|大きさ|重さ|遅く|減速|スピード|SPEED|ランニングマシン/i.test(raw)){text='ペットパークでは卵が大きいほど運ぶときに移動が遅くなるよ。SPEEDは自分の庭のランニングマシンで強化できるよ。施設内の乗り物で速くすることはできないよ。';}
+ if(key==='pet'&&/サイズ|大きい卵|卵が大き|卵の大き|大きさ|重さ|遅く|減速|スピード|SPEED|ランニングマシン/i.test(raw)){text='スティールエッグランドでは卵が大きいほど運ぶときに移動が遅くなるよ。SPEEDは自分の庭のランニングマシンで強化できるよ。施設内の乗り物で速くすることはできないよ。';}
  if(key==='event'){
   const world=data.world,bingo=data.bingo,rows=[];
   if(world?.ok){const live=world.rows.filter(x=>x.end>now);for(const e of live.slice(0,5))rows.push(e.title+'：'+(e.start<=now?'開催中（'+shu427Date(e.end)+'まで）':'開始予定 '+shu427Date(e.start)));}
@@ -7376,7 +7745,7 @@ function shu427Action(q,parent){
 
 function shu427AdminGuide(parent){
  const box=el('details','');box.className='shu427admin';box.append(el('summary','アシスタントの機能案内・知識テスト'),el('p','機能案内の追加は下の返答登録欄を利用してください。質問を「反応する言葉」、言い換えを「別名」、説明を「返答文」に登録します。全員共通で最大50件。安全判定とリアルタイムの事実確認は優先されます。'));
- const input=field('例：ペットパークはどう遊ぶ？',''),out=el('p',''),b=el('button','現在の知識をテスト');b.type='button';out.setAttribute('role','status');
+ const input=field('例：スティールエッグランドはどう遊ぶ？',''),out=el('p',''),b=el('button','現在の知識をテスト');b.type='button';out.setAttribute('role','status');
  b.onclick=async()=>{if(!admin451Allowed()||!box.isConnected)return;const owner=uid,raw=input.value.trim().slice(0,300);if(!raw)return;b.disabled=true;out.textContent='確認中…';try{const plan=shu427Plan(raw),data=await shu427Fetch(plan);if(owner!==uid||!admin451Allowed()||!box.isConnected)return;const a=shu4175ReplyAnswer(raw,[],[],null,data);out.textContent=a.text;}catch(_){if(box.isConnected)out.textContent='確認できませんでした。';}finally{if(box.isConnected)b.disabled=false;}};
  box.append(input,b,out);parent.append(box);
 }
@@ -7718,7 +8087,7 @@ function g429AssistantAnswer(raw,data){
 // Ver.4.30.0 — intent-aware Japanese guide, local deterministic dialogue and expressions.
 function shu430Norm(raw){
  return shu427Norm(shu421Normalize(String(raw||'')))
-  .replace(/(?:ペット[・･]?パーク|ぺっと[・･]?ぱーく|シューペットパーク|shupetpark|petpark)/gi,'ペットパーク')
+  .replace(/(?:ペット[・･]?パーク|ぺっと[・･]?ぱーく|シューペットパーク|shupetpark|petpark|stealeggland|スティールエッグランド)/gi,'スティールエッグランド')
   .replace(/(?:スターアリーナ|スタアリ|star[・_\-]?arena)/gi,'stararena')
   .replace(/(?:しゅう[・･]?わーるど|シューワールド|shuworld)/gi,'shuworld')
   .replace(/(?:しゅう[・･]?ありーな|シューアリーナ|shu[・_\-]?arena)/gi,'shuarena')
@@ -7742,10 +8111,10 @@ function shu430Goal(raw){
  if(/(?:詳しく|詳細|具体的|もっと教え|どういう|どんな|何が|何の|って何|とは|について|説明|なぜ|なんで|教え)/.test(n))return 'explain';
  return '';
 }
-const SHU430_FACILITY=Object.freeze({pet:'ペットパーク',boss:'ペットパーク',arena:'SHU ARENA',aquarium:'水族館',library:'図書館',park:'遊園地',cinema:'映画館',live:'ライブ会場'});
+const SHU430_FACILITY=Object.freeze({pet:'スティールエッグランド',boss:'スティールエッグランド',arena:'SHU ARENA',aquarium:'水族館',library:'図書館',park:'遊園地',cinema:'映画館',live:'ライブ会場'});
 function shu430Named(raw){
  const n=shu430Norm(raw);
- if(/ペットパーク|ランニングマシン/.test(n)){
+ if(/スティールエッグランド|ランニングマシン/.test(n)){
   if(/ボス|守護者/.test(n)&&/追|速|戻|回収|走|赤|色/.test(n))return 'boss';
   return 'pet';
  }
@@ -7771,7 +8140,7 @@ function shu430RememberRoute(q){
  if(String(q.topic||'').startsWith('assist:'))return ''; // ambiguous multi-target exchange
  const routes=[...new Set(shu422Split(q.u).map(x=>shu427Intent(x,'')).filter(Boolean))];
  if(routes.length===1)return routes[0];
- const n=shu430Norm(q.u);return routes.length===0&&/^(?:ペットパーク|stararena|mofufrontier|モフフロンティア|もふフロンティア|shuworld|shuarena|水族館|図書館|遊園地|映画館|ライブ会場)$/.test(n)?shu430Named(q.u):'';
+ const n=shu430Norm(q.u);return routes.length===0&&/^(?:スティールエッグランド|stararena|mofufrontier|モフフロンティア|もふフロンティア|shuworld|shuarena|水族館|図書館|遊園地|映画館|ライブ会場)$/.test(n)?shu430Named(q.u):'';
 }
 function shu430Anchor(rows,link){
  const live=shu422History(rows);
@@ -7787,14 +8156,14 @@ function shu430Anchor(rows,link){
 }
 function shu430Pet(raw,goal){
  const n=shu430Norm(raw);
- if(/(?:ペット).*(?:配置|置き|置け|置く|装備|庭に)/.test(n)&&!/(?:卵|たまご)/.test(n))return {text:'ペットパーク内の「卵・ペットの配置」からペット配置を開こう。持っているペットを選び、庭の配置マップで好きな場所をタップすると置けるよ。',face:'think'};
- if(/図鑑|収集記録|持っているペット|持ち物/.test(n))return {text:'ペットパークの受付メニューから「卵図鑑」や「収集記録」を確認できるよ。手に入れた卵やペットは持ち物画面で見られるんだ。',face:'think'};
- if(/入れない|行けない|いけない|見つからない|リンク切れ/.test(n))return {text:'ペットパークに入れないんだね。まず下のボタンからSHU WORLDを開いて、ミニマップの「SHU PET PARK」まで行ってみて。街を開けないのか、建物の入口で止まるのか教えてくれる？',face:'worry'};
+ if(/(?:ペット).*(?:配置|置き|置け|置く|装備|庭に)/.test(n)&&!/(?:卵|たまご)/.test(n))return {text:'スティールエッグランド内の「卵・ペットの配置」からペット配置を開こう。持っているペットを選び、庭の配置マップで好きな場所をタップすると置けるよ。',face:'think'};
+ if(/図鑑|収集記録|持っているペット|持ち物/.test(n))return {text:'スティールエッグランドの受付メニューから「卵図鑑」や「収集記録」を確認できるよ。手に入れた卵やペットは持ち物画面で見られるんだ。',face:'think'};
+ if(/入れない|行けない|いけない|見つからない|リンク切れ/.test(n))return {text:'スティールエッグランドに入れないんだね。まず下のボタンからSHU WORLDを開いて、ミニマップの「スティールエッグランド」まで行ってみて。街を開けないのか、建物の入口で止まるのか教えてくれる？',face:'worry'};
  if(/(?:孵化|ふか|たまご|卵).*(?:設置|置|孵化|ふか|庭に|どこに)|(?:持ち帰|拾った).*(?:あと|後|どう|次)/.test(n))return {text:'卵を持ち帰ったら、持ち物バーでその卵を選んで、自分の庭に置いてみて。庭に設置すると孵化が始まるよ。',face:'smile'};
  if(/(?:サイズ|大きい卵|卵が大き|卵の大き|大きさ|重さ|遅く|減速)/.test(n))return {text:'卵が大きいほど、運んでいる間の移動速度が落ちるよ。大きな卵を運ぶなら、庭のランニングマシンでSPEEDを上げてから挑戦するといいよ。',face:'think'};
- if(/(?:スピード|speed|ランニングマシン|速く|足が遅|追いつか)/i.test(n)&&goal!=='go'&&goal!=='link')return {text:'SPEEDは自分の庭にあるランニングマシンで強化できるよ。ボスに追いつかれると卵を落とすから、運ぶ前に速度を上げてみてね。ペットパーク内では乗り物による速度アップは使えないよ。',face:'think'};
- if(goal==='go'||goal==='link'||goal==='directions')return {text:(goal==='go'?'ペットパークに行くんだね！':goal==='link'?'ペットパークはSHU WORLDの中にあるよ。':'SHU WORLDから行けるよ。')+' 下のボタンで街を開いて、ミニマップで「SHU PET PARK」を探してね。'+(goal==='link'?'施設専用のURLはないから、このボタンを使ってね。':'現地まで移動して、建物の入口から入れるよ。'),face:goal==='directions'?'think':'smile'};
- return {text:'ペットパークでは、ボスエリアで卵を拾って安全地帯の自分の庭まで持ち帰るよ。ボスに追いつかれると卵を落としちゃうから気をつけてね！ 持ち帰った卵を庭に置くと孵化が始まるんだ。SPEEDは庭のランニングマシンで強化できるよ。',face:'smile'};
+ if(/(?:スピード|speed|ランニングマシン|速く|足が遅|追いつか)/i.test(n)&&goal!=='go'&&goal!=='link')return {text:'SPEEDは自分の庭にあるランニングマシンで強化できるよ。ボスに追いつかれると卵を落とすから、運ぶ前に速度を上げてみてね。スティールエッグランド内では乗り物による速度アップは使えないよ。',face:'think'};
+ if(goal==='go'||goal==='link'||goal==='directions')return {text:(goal==='go'?'スティールエッグランドに行くんだね！':goal==='link'?'スティールエッグランドはSHU WORLDの中にあるよ。':'SHU WORLDから行けるよ。')+' 下のボタンで街を開いて、ミニマップで「スティールエッグランド」を探してね。'+(goal==='link'?'施設専用のURLはないから、このボタンを使ってね。':'現地まで移動して、建物の入口から入れるよ。'),face:goal==='directions'?'think':'smile'};
+ return {text:'スティールエッグランドでは、ボスエリアで卵を拾って安全地帯の自分の庭まで持ち帰るよ。ボスに追いつかれると卵を落としちゃうから気をつけてね！ 持ち帰った卵を庭に置くと孵化が始まるんだ。SPEEDは庭のランニングマシンで強化できるよ。',face:'smile'};
 }
 function shu430Guide(key,raw,fallback){
  const goal=shu430Goal(raw),n=shu430Norm(raw);
@@ -7822,13 +8191,13 @@ function shu430Conversation(raw,rows,extra,link,base,normal){
  if(!shu422Allowed(raw,base,normal)||!shu427Safe(raw)||shu4163FaceRequest(raw)||['chat:custom','chat:identity','chat:profile','chat:expression','chat:musiccontext','chat:recall'].includes(base.topic)||shu4147Direct(raw))return null;
  const n=shu430Norm(raw),anchor=shu430Anchor(rows,link),target=shu430Named(raw)||anchor;
  const pick=(text,face)=>({topic:'chat:contextplus',text,face,private:false});
- if(target&&/^(?:ペットパーク|stararena|mofufrontier|モフフロンティア|もふフロンティア|shuworld|shuarena|水族館|図書館|遊園地|映画館|ライブ会場)$/.test(n))return pick('行き方と遊び方、どっちが知りたい？','think');
+ if(target&&/^(?:スティールエッグランド|stararena|mofufrontier|モフフロンティア|もふフロンティア|shuworld|shuarena|水族館|図書館|遊園地|映画館|ライブ会場)$/.test(n))return pick('行き方と遊び方、どっちが知りたい？','think');
  if(target&&/リンク(?:は)?(?:いらない|不要)(?:よ|んだ|わ|ね)*$/.test(n))return pick('わかった。リンクは出さないね。','normal');
  if(target&&/(?:行きたくない|いきたくない|遊びたくない|開きたくない)(?:よ|んだ|わ|ね)*$/.test(n))return pick('わかった、今は無理に開かなくていいよ。別の施設の案内もできるよ。','normal');
  if(target&&/(?:行きたかった|いきたかった)(?:よ|んだ|わ|ね)*$/.test(n))return pick('行きたかったんだね。今は行き方を知りたい？','think');
  // Gameplay-specific success, loss and repair, not a new relationship/personality simulation.
  if(target==='pet'||target==='boss'||/(?:卵|たまご)/.test(n)){
-  if(/(?:ペットパーク).*(?:行った|いった|遊んだ|あそんだ)(?:よ|んだ|わ|ね)*$/.test(n))return pick('ペットパークで遊んだんだね！ 卵は持ち帰れた？','smile');
+  if(/(?:スティールエッグランド).*(?:行った|いった|遊んだ|あそんだ)(?:よ|んだ|わ|ね)*$/.test(n))return pick('スティールエッグランドで遊んだんだね！ 卵は持ち帰れた？','smile');
   if(/^(?:楽しかった|面白かった|たのしかった)(?:よ|んだ|わ|ね)*$/.test(n))return pick('楽しめたんだね！ 卵を集めたり、庭を育てたり、どっちが面白かった？','smile');
   if(/(?:卵|たまご).*(?:取れなかった|とれなかった|拾えなかった|落とした|落としちゃった)(?:よ|んだ|わ|ね|けど|…)*$/.test(n))return pick('卵を持ち帰るの、難しいよね。少しSPEEDを上げてから、もう一度挑戦してみるのもいいよ。','worry');
   if(/(?:卵|たまご).*(?:持ち帰れた|取れた|とれた|拾えた|拾った|孵化した)(?:よ|んだ|わ|ね|！|!)*$/.test(n))return pick(/孵化/.test(n)?'卵が孵化したんだね！ どんなペットになった？':'やったね！ 卵を持って帰れたら庭に置いてみてね。','celebrate');
@@ -7867,7 +8236,7 @@ function shu431Known(n){
 }
 function shu431Domain(raw){
  const n=shu431Norm(raw);
- if(/ペットパーク|たまご|卵|ランニングマシン|孵化/.test(n))return 'pet';
+ if(/スティールエッグランド|たまご|卵|ランニングマシン|孵化/.test(n))return 'pet';
  if(/stararena|shuarena|shuworld|ゲーム|対戦|クリア|ボス/.test(n))return 'game';
  if(/html|javascript|css|firebase|プログラム|コード|開発|画面|エラー|バグ|ボタン|サイト|デザイン|ロード|読み込|文字が|文字の/i.test(n))return 'dev';
  if(/数学|英語|授業|宿題|課題|テスト|試験|勉強|学校|部活|対数|相関係数/.test(n))return 'school';
@@ -7958,7 +8327,7 @@ function shu431Conversation(raw,rows,extra,link,base,normal){
   if(/(?:ボス).*(?:速すぎ|はやすぎ|追いつ|おいつ|速い|はやい)/.test(n))return pick('ボスは離れた相手を追うときに加速するよ。卵を持つとプレイヤーの移動も遅くなるから、庭のSPEED強化が役立つよ。','think');
   if(/(?:庭|ペット).*(?:置け|配置|設置)/.test(n)&&query.test(n))return pick('持ち帰った卵は庭で孵化させて、ペット配置から置けるよ。','think');
  }
- if(effective==='game'&&/ボス.*(?:速すぎ|はやすぎ|追いつ|おいつ|速い|はやい)/.test(n))return pick('ボスの移動が速いんだね。ペットパークのボスと、対戦ゲームのボスでは攻略が違うから、どちらのことか教えてね。','think');
+ if(effective==='game'&&/ボス.*(?:速すぎ|はやすぎ|追いつ|おいつ|速い|はやい)/.test(n))return pick('ボスの移動が速いんだね。スティールエッグランドのボスと、対戦ゲームのボスでは攻略が違うから、どちらのことか教えてね。','think');
  if(effective==='music'){
   if(/(?:曲|音楽|歌).*(?:聴いてる|聞いてる|きいてる|聴いてた|聞いてた)/.test(n))return pick('音楽を聴いてるんだね。どんな曲を聴いてるの？','smile');
   if(/(?:曲|音楽|歌).*(?:神|最高|めっちゃいい|よすぎ|良すぎ)/.test(n))return pick('気に入った曲なんだね！ メロディーと歌声、どっちが特に良かった？','smile');
@@ -8125,7 +8494,7 @@ function shu437Daily(raw,rows,extra,link,base,normal){
 function shu444Event(raw){
  const n=shu431Norm(raw).replace(/^(?:ねえ|ねぇ|あのさ|あのね|しゅうくりーむ)(?:、|,)?/,'');
  if(!n||/[?？]/.test(raw)||/(?:かな|だろう|なのか|んか|のか|の？|かも)$/.test(n))return null;
- const game=/(?:対戦|試合|ゲーム|ボス|クエスト|ステージ|ペットパーク|卵|たまご|クリア)/.test(n);
+ const game=/(?:対戦|試合|ゲーム|ボス|クエスト|ステージ|スティールエッグランド|卵|たまご|クリア)/.test(n);
  const school=/(?:テスト|試験|宿題|課題|勉強|授業|部活|学校)/.test(n);
  const dev=/(?:サイト|画面|更新|エラー|バグ|コード|プログラム|ボタン|ログイン|ファイル)/.test(n);
  const type=dev?'dev':school?'school':game?'game':'daily';
@@ -8187,7 +8556,7 @@ function shu444Understand(raw,rows,extra,link,base,normal){
  if(/^(?:寒すぎる|さむすぎる|めっちゃ寒い|めちゃ寒い|暑すぎる|あつすぎる|めっちゃ暑い|めちゃ暑い)(?:ね|よ|わ|な)?$/.test(n))return pick(/寒|さむ/.test(n)?'寒いんだね。暖かくして過ごしてね。':'暑いんだね。涼しい場所で休憩してね。','worry');
  if(/^(?:ごめん|ごめんなさい|ごめんね)(?:遅くなった|おそくなった|返信遅れた|返事遅れた)(?:よ|ね)?$/.test(n))return pick('大丈夫だよ。');
  const ev=shu444Event(raw);if(!ev)return null;
- if(/ペットパーク|卵|たまご|孵化|ランニングマシン/.test(n)||focus&&shu431Domain(focus.row.u)==='pet'&&!ev.explicit)return null;
+ if(/スティールエッグランド|卵|たまご|孵化|ランニングマシン/.test(n)||focus&&shu431Domain(focus.row.u)==='pet'&&!ev.explicit)return null;
  // Do not overwrite well-grounded previous specialised answers (e.g. navigation).
  if(!ev.explicit&&!focus&&!/^(?:やっと|ついに|もう|なんとか|無事に)?(?:できた|出来た|できなかった|出来なかった|終わった|おわった|直った|なおった|終わってない|おわってない|失敗した|もう一回|もう一度|もういっかい|試してみる|ためしてみる|やり直す|わからん|わかんない|分からない|わからない)(?:よ|ね|わ|んだ|んよ|笑|w|ね)?$/.test(n))return null;
  const type=ev.explicit?ev.type:focus?.type||'daily';
@@ -8563,7 +8932,7 @@ const SHU458_GUIDES=Object.freeze([
  ['training',/ai練習|cpu練習|練習対戦/i,'オンライン対戦の各ゲームにはAI練習があるよ。SHU WORLDのSHU ARENAでも受付からAI練習を選べるよ。','SHU ARENAでは難易度を選べるよ。超高難易度のしゅうくりーむ戦もあるよ。']
 ]);
 function shu458Norm(t){
- return shu449Norm(t).replace(/ペトパ|ペッパ|ぺとぱ/g,'ペットパーク').replace(/しゅうわーるど|シューワールド/g,'shuworld').replace(/シュウアリーナ|しゅうありーな/g,'shuarena').replace(/ぐるちゃ|グルチャ/g,'グループチャット').replace(/みにまっぷ/g,'ミニマップ').replace(/れいど/g,'レイド').replace(/わかんね|わかんない/g,'分からない').replace(/むずすぎ/g,'難しすぎ').replace(/どーやって/g,'どうやって').replace(/なぞなぞやろ|なぞなぞしよ$/g,'なぞなぞ出して');
+ return shu449Norm(t).replace(/ペトパ|ペッパ|ぺとぱ/g,'スティールエッグランド').replace(/しゅうわーるど|シューワールド/g,'shuworld').replace(/シュウアリーナ|しゅうありーな/g,'shuarena').replace(/ぐるちゃ|グルチャ/g,'グループチャット').replace(/みにまっぷ/g,'ミニマップ').replace(/れいど/g,'レイド').replace(/わかんね|わかんない/g,'分からない').replace(/むずすぎ/g,'難しすぎ').replace(/どーやって/g,'どうやって').replace(/なぞなぞやろ|なぞなぞしよ$/g,'なぞなぞ出して');
 }
 function shu458Guide(n,list=[],link=null){
  const found=SHU458_GUIDES.filter(g=>g[1].test(n));
