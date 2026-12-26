@@ -971,5 +971,16 @@ body:has(.raid453full) main{padding-top:4px}
 
 .on442stage:not([data-mode="quiz"]) .on442stick .on442direction{pointer-events:none;user-select:none;display:grid;place-items:center}
 
-</style><header><strong>✦ SHU HOUSE <small>4.51.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
-<script type="module" src="./shu-house-main.js?v=4.51.0"></script></html>
+
+/* v4.52.0 — garage inventory and administrator ownership cards. */
+.garage463head{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:8px 0 12px;padding:10px 12px;background:#e9f5fa;color:#20506b;border:1px solid #b6dbe7;border-radius:12px}
+.garage463color{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.garage463color input{width:48px;height:34px;padding:3px;cursor:pointer;min-width:48px}
+.garage463grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));gap:9px;margin:8px 0 14px}
+.garage463card{min-width:0;border:1px solid #b3d4df;background:#f8fcff;color:#17435d;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 8px #17435d0b}
+.garage463card canvas{width:100%;height:auto;max-height:118px;object-fit:contain;border-radius:8px;background:linear-gradient(160deg,#e2f1f7,#ccdfe6);display:block;aspect-ratio:2/1}
+.garage463name{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px}.garage463name strong,.garage463card strong{font-size:15px;overflow-wrap:anywhere}
+.garage463card small{color:#506f81;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.garage463state{font-size:11px;background:#eef2f5;color:#526b7d;border-radius:10px;padding:3px 7px;font-weight:750;align-self:flex-start;white-space:nowrap;border:1px solid #c6d6df}
+.garage463state.owned{background:#e2f5e8;color:#206b41;border-color:#a2d2b2}.garage463card button{width:100%;margin-top:auto;padding:9px 5px;white-space:normal;line-height:1.3;font-size:13px;min-height:40px}
+.garage463actions{display:flex;gap:8px;flex-wrap:wrap}.garage463actions button{flex:1}.garage463admin{gap:6px}.garage463admin canvas{max-height:92px}.garage463admin .garage463state{margin-top:auto}
+</style><header><strong>✦ SHU HOUSE <small>4.52.0</small></strong><small>Connect, Chat & Play.</small><span class="right" id="who"></span></header><main><div id="status"></div><section id="login"><h2>ようこそ</h2><input id="username" placeholder="ログイン用ユーザー名（英数字・_）" maxlength="24"><input id="password" type="password" placeholder="パスワード（8文字以上）"><input id="nickname" placeholder="ニックネーム（新規登録時）" maxlength="24"><button id="signIn">ログイン</button><button id="register">新規登録</button></section><div id="app" hidden><nav id="nav"></nav><div id="view"></div><nav id="bottom425nav" aria-label="メインナビゲーション" hidden></nav></div></main>
+<script type="module" src="./shu-house-main.js?v=4.52.0"></script></html>
