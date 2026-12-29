@@ -225,7 +225,7 @@ function notify(t){notices.unshift({t,time:Date.now()});notices=notices.slice(0,
 function crossCount(id){return crossBlocks[id]||crossEdges[id]!=='accepted'||!crossLoaded[id]?0:Object.values(crossMessages[id]||{}).filter(m=>m.at>(crossReads[id]||0)&&(m.text||m.image)).length}function crossLatest(id){return [...Object.values(crossMessages[id]||{}),...Object.values(crossSent[id]||{})].sort((a,b)=>(b.at||0)-(a.at||0))[0]}function refreshBadge(){home423Refresh();}
 function unread(id){return blocked[id]?0:Object.values(logs[id]||{}).filter(m=>m.from===id&&m.time>(reads[id]||0)).length}
 function sub(p,f,arr=socialStops){if(local){read(p).then(f);return}arr.push(onValue(ref(db,p),s=>f(s.val()||{}),e=>{if(p.startsWith('chat168/')||p.startsWith('read168/')){console.warn(p,e.code);return;}status(p+'：'+e.message)}))}
-function startSocial(){if(socialUid===uid)return;socialStops.forEach(f=>f());peerStops.forEach(f=>f());socialStops=[];peerStops=[];socialUid=uid;peers={};logs={};reads={};prefs={};blocked={};notices=[];isAdmin=!local&&uid==='ZmP2uo8UaDgHdyrcCgHBvxaw3O33';if(tab==='管理'&&!isAdmin)tab='ホーム';shu4164SyncRules();admin427Start();let giveawaySeen=null;sub('giveaways240',v=>{const current=new Set();for(const [id,e] of Object.entries(v||{})){if(e.info?.state!=='done')current.add('open:'+id);if((e.info?.winners||[]).some(w=>w.uid===uid))current.add('win:'+id);if(giveawaySeen){if(current.has('open:'+id)&&!giveawaySeen.has('open:'+id))notify('🎁 配布開催：'+e.info.name);if(current.has('win:'+id)&&!giveawaySeen.has('win:'+id))notify('🎉 配布当選：'+e.info.name)}}giveawaySeen=current});g425StartNotices();b426StartNotices();}
+function startSocial(){if(socialUid===uid)return;socialStops.forEach(f=>f());peerStops.forEach(f=>f());socialStops=[];peerStops=[];socialUid=uid;peers={};logs={};reads={};prefs={};blocked={};notices=[];isAdmin=!local&&uid==='ZmP2uo8UaDgHdyrcCgHBvxaw3O33';if(tab==='管理'&&!isAdmin)tab='ホーム';shu4164SyncRules();admin427Start();let giveawaySeen=null;sub('giveaways240',v=>{const current=new Set();for(const [id,e] of Object.entries(v||{})){if(e.info?.state!=='done')current.add('open:'+id);if((e.info?.winners||[]).some(w=>w.uid===uid))current.add('win:'+id);if(giveawaySeen){if(current.has('open:'+id)&&!giveawaySeen.has('open:'+id))notify('🎁 配布開催：'+e.info.name);if(current.has('win:'+id)&&!giveawaySeen.has('win:'+id))notify('🎉 配布当選：'+e.info.name)}}giveawaySeen=current});g425StartNotices();b426StartNotices();sc474StartNotices();}
 
 function formatPlay479(ms){const sec=Math.max(0,Math.floor(Number(ms||0)/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+'時間 '+m+'分 '+sec%60+'秒'}
 // 4.15.3: NPC elapsed schedule time, separate from actual player statistics.
@@ -272,7 +272,7 @@ function familyPanel(){syncFamilyArenaName().catch(e=>status('family name同期�
  for(let [id,p] of sorted){if(id===creamId){if((!onlyOnline||creamOnline)&&String(p.name||'').toLowerCase().includes(term)){const row=familyCream4111Row(introOpened,now);if(creamOnline)row.classList.add('family438rowonline');list.append(row)}continue}if(!p||blocked[id]||onlyOnline&&!onlineIds.has(id)||!String(p.name||'').toLowerCase().includes(term))continue;let r=el('div','');r.className='familyrow'+(onlineIds.has(id)?' family438rowonline':'');let icon=avatarFor(p,'familyicon');let info=el('div','');info.append(el('strong',p.name||'メンバー'));if(id===FAMILY_ADMIN_UID){let badge=el('small','管理者✅');badge.style.cssText='color:#087eb9;font-weight:700;margin-left:8px;white-space:nowrap';info.append(badge)}let arenaName=p.arenaUsername||'';if(crossLinked()&&p.arenaUid&&crossProfiles[p.arenaUid]?.username)arenaName=crossProfiles[p.arenaUid].username;if(id===uid&&crossLinked())arenaName=crossAuth.currentUser.email.split('@')[0];if(typeof arenaName==='string'&&/^[a-z0-9_-]{3,20}$/.test(arenaName)){let sub=el('small',arenaName);sub.style.cssText='display:block;font-size:12px;opacity:.75';info.append(sub)}let [label,color]=familyStatus(p,presence[id],now);let state=el('small','● '+label);state.className=onlineIds.has(id)?'family438state online':'family438state';state.style.cssText='display:block;font-size:12px;margin-top:5px;color:'+color;info.append(state);const pt=el('small','SHU WORLD：'+(id!==uid&&p.presencePublic===false?'非公開':playTimes479[id]===undefined?'読み込み中…':playTimes479[id]===null?'取得できません':formatPlay479(playTimes479[id].totalMs||0)));pt.style.cssText='display:block;font-size:12px;margin-top:4px;color:#426e88';info.append(pt,el('p',p.bio||'自己紹介なし'));const intro=intro302Card(introductions[id],id,introOpened);if(intro)info.append(intro);r.append(icon,info);if(id===uid)r.append(el('small','自分'));else {let v=p.arenaUid;let valid=crossLinked()&&v&&v!==cu()&&crossProfiles[v]?.username===arenaName;if(!valid)r.append(btn('共通フレンド検索',()=>{tab='チャット';crossPeer='';render()}));else if(crossBlocks[v])r.append(el('small','ブロック中'));else if(crossEdges[v]==='accepted')r.append(btn('チャット',()=>{tab='チャット';crossPeer=v;crossEdit=null;crossOtherRead=0;render()}));else if(crossIncoming[v])r.append(btn('承認する',()=>crossRespond(v,true)));else if(crossEdges[v]){let b=btn('申請済み',()=>{});b.disabled=true;r.append(b)}else {let b=btn('フレンド申請',async()=>{b.disabled=true;try{if(!crossLinked())throw Error('連携ログインが必要です');await crossRequest(v)}finally{b.disabled=false}});r.append(b)}}list.append(r)}
  if(!list.childNodes.length)list.append(el('p',!profilesReady?'読み込み中…':onlyOnline&&pending?'オンライン状況を確認中…':onlyOnline&&failed?'確認できたオンラインメンバーはいません':'該当するメンバーはいません'));
  }q.oninput=draw;filter.onchange=draw;if(crossLinked())crossFeedDraw=draw;if(crossLinked())crossWatch('playerProfiles',v=>{crossProfiles=v;draw()});watch('profiles',v=>{if(!s.isConnected||uid!==directoryOwner)return;all=v||{};profilesReady=true;for(const [id,off] of presenceStops){if((!all[id]||all[id].presencePublic===false)){off();presenceStops.delete(id);presenceReady.delete(id);presenceFailed.delete(id);delete presence[id];}}for(const [id,p] of Object.entries(all)){if(p.presencePublic!==false&&!presenceStops.has(id)&&!local){presenceStops.set(id,onValue(ref(db,'familyPresence/'+id),snap=>{if(!s.isConnected||uid!==directoryOwner||!all[id]||all[id].presencePublic===false)return;presence[id]=snap.val();presenceReady.add(id);presenceFailed.delete(id);draw()},()=>{if(!s.isConnected||uid!==directoryOwner||!all[id]||all[id].presencePublic===false)return;delete presence[id];presenceReady.delete(id);presenceFailed.add(id);draw()}));}}for(const [id,off] of playOff479){if(!all[id]||(id!==uid&&all[id].presencePublic===false)){off();playOff479.delete(id);delete playTimes479[id]}}for(const [id,p] of Object.entries(all)){if((id===uid||p.presencePublic!==false)&&!playOff479.has(id)){if(local){playTimes479[id]={};continue}playOff479.set(id,onValue(ref(db,'world400/playTime479/'+id),snap=>{playTimes479[id]=snap.val()||{};draw()},()=>{playTimes479[id]=null;draw()}))}}draw()});stop.push(()=>{for(const off of presenceStops.values())off();presenceStops.clear();for(const off of playOff479.values())off();playOff479.clear()});const tickCream=()=>{if(!s.isConnected||uid!==directoryOwner)return;const now=Date.now()+cream4153Offset;if(lastCream440!==cream4176Online(now))draw();const pt=list.querySelector('.cream4153time'),state=list.querySelector('.cream4176presence');if(pt)pt.textContent=cream4153TimeText(now);if(state)cream4176PaintPresence(state,now)};if(!local)stop.push(onValue(ref(db,'.info/serverTimeOffset'),snap=>{cream4153Offset=Number(snap.val())||0;tickCream()},()=>{}));const cream4153Timer=setInterval(tickCream,1000);stop.push(()=>clearInterval(cream4153Timer));familyClock=setInterval(draw,10000);draw();tickCream();watch('publicIntro302',v=>{introductions=v||{};draw()});watch('friends/'+uid,v=>{friends=v||{};draw()});watch('requests/'+uid,v=>{incoming=v||{};draw()})}
-function noticePanel(){let s=panel('🔔 通知センター');g425NoticeHistory(s);b426NoticeHistory(s);s.append(btn(sound?'振動 OFF':'振動 ON',()=>{sound=!sound;render()}));for(let n of notices)s.append(el('p',new Date(n.time).toLocaleString()+' '+n.t));admin427History(s)}
+function noticePanel(){let s=panel('🔔 通知センター');sc474History(s);g425NoticeHistory(s);b426NoticeHistory(s);s.append(btn(sound?'振動 OFF':'振動 ON',()=>{sound=!sound;render()}));for(let n of notices)s.append(el('p',new Date(n.time).toLocaleString()+' '+n.t));admin427History(s)}
 // Ver.3.0.8: timeline reactions and replies, attached to existing post IDs.
 function timeline308Panel(){
  const owner=uid, compose=panel('メンバー限定タイムライン'), input=el('textarea',''), list=panel('投稿一覧');
@@ -5018,13 +5018,64 @@ function world462EggLandNight(c,b,light){
 // Ver.4.55.0 — SHU RAILWAY. Fixed railway corridors never consume housing plots.
 // Ver.4.57.0 — Wasteland waves, local PvE visuals and existing account SC transactions.
 // Individual encounters are client-side, as before; currency writes use the existing authenticated account path.
+// 4.61.0 — expanded wilderness. All timed encounters are controller-synchronised.
+const WASTE475_SIZE={w:6400,h:4800},WASTE475_SHOP={x:2300,y:530},WASTE475_CORE={x:3190,y:1800};
+const WASTE475_COST={attack:[600,1200,2400],armor:[500,1000,2000]};
+const WASTE475_WEATHER=['clear','sandstorm','bloodmoon','contamination','supply','alarm'];
+const WASTE475_LABEL={clear:'晴れ',sandstorm:'砂嵐',bloodmoon:'ブラッドムーン',contamination:'汚染警報',supply:'救援物資',alarm:'緊急ボス'};
+const WASTE475_DROPS=[[1050,1150],[4350,1500],[2600,3550],[5580,3920]];
+const WASTE475_HAZARDS=[[4000,2320,180],[5070,1180,190],[5700,2570,205]];
+function waste475Zone(p){return p.y<760?'生存者基地':p.y>=3050?'禁断の峡谷':p.x<3200?'廃墟都市':'地下研究施設跡'}
+function waste475Gear(a){const g=a?.waste475Gear||{};return {attack:Math.max(0,Math.min(3,Math.floor(Number(g.attack)||0))),armor:Math.max(0,Math.min(3,Math.floor(Number(g.armor)||0)))}}
+function waste475Upgrade(a,key){if(!a||!WASTE475_COST[key])return;const g=waste475Gear(a),lv=g[key],cost=WASTE475_COST[key][lv];if(!cost||!Number.isSafeInteger(a.coins)||a.coins<cost)return;return {...a,coins:a.coins-cost,waste475Gear:{...g,[key]:lv+1}}}
+function waste475Damage(amount,lv){return Math.max(1,Math.round(amount*(1+.12*Math.min(3,Math.max(0,Number(lv)||0)))))}
+function waste475Armor(amount,a){return Math.max(1,Math.round(amount*(1-.08*waste475Gear(a).armor)))}
+function waste475Weather(cycle){return WASTE475_WEATHER[((cycle%6)+6)%6]}
+function waste475Cycle(n){return Math.floor(n/120000)}
+function waste475DefenseNew(n){return {id:n,phase:'waiting',wave:0,hp:120,nextAt:n+45000,deadline:0}}
+function waste475Reward(s,uid,amount,kills=0,boss=0){if(amount<=0)return;const a=s.awards[uid]||{coins:0,kills:0,boss:0};s.awards[uid]={coins:a.coins+amount,kills:a.kills+kills,boss:a.boss+boss}}
+function waste475Advance(s,obj,players,n){
+ const cy=waste475Cycle(n),w=s.world;
+ if(w.envCycle!==cy){
+  obj.enemies=obj.enemies.filter(e=>!e.alert);
+  w.envCycle=cy;delete w.drop;
+  const weather=waste475Weather(cy);
+  if(weather==='supply'){const [x,y]=WASTE475_DROPS[Math.floor(cy/6)%WASTE475_DROPS.length];w.drop={id:cy,x,y,claimed:false};}
+  if(weather==='alarm'){const e=waste470Enemy('king',5350,3650,obj.nextEnemyId++,n);e.alert=true;obj.enemies.push(e)}
+ }
+ if(w.drop&&!w.drop.claimed){const p=Object.values(players).filter(p=>!p.paused&&p.claim===w.drop.id&&Math.hypot(p.x-w.drop.x,p.y-w.drop.y)<=105).sort((a,b)=>a.uid.localeCompare(b.uid))[0];if(p){w.drop.claimed=true;waste475Reward(s,p.uid,60)}}
+ const d=w.defense||(w.defense=waste475DefenseNew(n)),near=Object.values(players).filter(p=>!p.paused&&Math.hypot(p.x-WASTE475_CORE.x,p.y-WASTE475_CORE.y)<850);
+ const remove=()=>{obj.enemies=obj.enemies.filter(e=>!e.raid)};
+ const done=phase=>{remove();d.phase=phase;d.nextAt=n+240000;d.deadline=0;delete d.contrib};
+ if(d.phase==='wave'){
+  if(d.hp<=0||n>d.deadline){done('failed');return}
+  if(!obj.enemies.some(e=>e.raid&&e.hp>0)){
+   remove();if(d.wave===5){const c=d.contrib||{},a={};for(const key of Object.keys(c))a[key]={damage:c[key],at:n};
+    for(const [uid,val] of Object.entries(waste472Share(180,a,n,true,a)))waste475Reward(s,uid,val);
+    done('success');
+   }else{d.phase='break';d.nextAt=n+8000;d.deadline=0}return
+  }
+ }
+ if((d.phase==='success'||d.phase==='failed')&&n>=d.nextAt){Object.assign(d,waste475DefenseNew(n-45000));}
+ if((d.phase==='waiting'||d.phase==='break')&&n>=d.nextAt){
+  if(!near.length){if(d.phase==='break'){done('failed');return}d.nextAt=n+15000;return}
+  if(d.phase==='waiting'){d.id=n;d.hp=120;d.wave=0;delete d.contrib}
+  d.wave++;d.phase='wave';d.deadline=n+75000;d.nextAt=0;remove();
+  const count=[4,6,8,10,9][d.wave-1];
+  for(let i=0;i<count;i++){const angle=i*Math.PI*2/count+d.wave*.42;let x=WASTE475_CORE.x+Math.cos(angle)*440,y=WASTE475_CORE.y+Math.sin(angle)*440;
+   if(!waste469Free(x,y)){x=WASTE475_CORE.x+Math.cos(angle)*300;y=WASTE475_CORE.y+Math.sin(angle)*300}
+   const type=d.wave===5&&i===0?'titan':d.wave>=3&&i%3===0?'guard':i%2?'stalk':'walk',e=waste470Enemy(type,x,y,obj.nextEnemyId++,n);e.raid=true;obj.enemies.push(e)
+  }
+ }
+}
+
 const WASTE469_NAME='荒れ果てた荒野',WASTE469_SAFE=760,WASTE469_HP=100;
 const WASTE469_ROCKS=[
  [470,1050,65,43],[900,1190,80,47],[2450,1060,78,44],[2790,1410,72,48],
  [430,1760,68,44],[1130,1810,79,51],[1850,1530,70,48],[2460,1920,84,52],
- [180,2190,63,39],[1450,2200,69,44],[2990,2110,66,40]
+ [180,2190,63,39],[1450,2200,69,44],[2990,2110,66,40],[3670,1180,70,44],[5820,1500,95,55],[3950,2830,100,65],[5600,2960,90,60],[410,3380,170,105],[970,4000,190,115],[1900,4440,170,120],[3100,3750,140,125],[4020,4090,200,145],[4750,4550,175,120],[6030,3460,175,90],[6080,4340,130,100]
 ];
-const WASTE469_RUINS=[[330,1380,170,70],[680,1450,75,180],[2170,1250,200,70],[2480,1300,70,160],[1300,1870,72,190],[1580,1940,160,66]];
+const WASTE469_RUINS=[[330,1380,170,70],[680,1450,75,180],[2170,1250,200,70],[2480,1300,70,160],[1300,1870,72,190],[1580,1940,160,66],[350,970,260,145],[750,2220,205,150],[1500,2450,230,140],[2240,2700,190,110],[3910,980,370,180],[4700,1720,280,160],[5300,2050,480,180],[4200,2640,300,160],[5820,1000,260,100]];
 const WASTE469_TYPES={
  walk:{name:'ゾンビ',hp:30,speed:88,aggro:345,leash:455,range:72,damage:8,delay:620,cd:1700,color:'#738958',size:1},
  stalk:{name:'スピードゾンビ',hp:24,speed:145,aggro:365,leash:510,range:74,damage:7,delay:390,cd:1200,color:'#938450',size:.88},
@@ -5033,7 +5084,7 @@ const WASTE469_TYPES={
  king:{name:'荒野の支配者',hp:270,speed:98,aggro:475,leash:650,range:330,damage:17,delay:850,cd:1650,color:'#835780',size:1.7,boss:true}
 };
 // Every wave refreshes idle zombies and fills empty slots without interrupting a fight.
-const WASTE470_CYCLE=30000,WASTE470_ZOMBIES=36,WASTE470_DEATH_COST=100;
+const WASTE470_CYCLE=30000,WASTE470_ZOMBIES=64,WASTE470_DEATH_COST=100;
 const WASTE470_REWARD={walk:5,stalk:8,guard:15,titan:100,king:160};
 function waste470CoinChange(old,delta){
  if(!Number.isSafeInteger(old)||old<0||old>1000000000||!Number.isSafeInteger(delta))return;
@@ -5043,30 +5094,30 @@ function waste470Enemy(type,x,y,id,n,spawned=true){
  return {id,type,x,y,hx:x,hy:y,hp:WASTE469_TYPES[type].hp,dir:Math.PI/2,wind:null,cd:n+1300+id%12*65,deadUntil:0,hit:null,seq:0,phase:1,moving:false,spawnAt:spawned?n:0};
 }
 function waste470Spawn(s,n,p,random=Math.random,initial=false){
- const players=Array.isArray(p)?p:[p];const bosses=s.enemies.filter(e=>WASTE469_TYPES[e.type].boss);
- const keep=s.enemies.filter(e=>!WASTE469_TYPES[e.type].boss&&e.hp>0&&(e.wind||players.some(p=>Math.hypot(e.x-p.x,e.y-p.y)<430)));
+ const players=Array.isArray(p)?p:[p];const bosses=s.enemies.filter(e=>WASTE469_TYPES[e.type].boss||e.raid||e.alert);
+ const keep=s.enemies.filter(e=>!WASTE469_TYPES[e.type].boss&&!e.raid&&!e.alert&&e.hp>0&&(e.wind||players.some(p=>Math.hypot(e.x-p.x,e.y-p.y)<430)));
  const placed=[...bosses,...keep],zombies=[...keep],valid=(x,y,space)=>waste469Free(x,y)&&y>=WASTE469_SAFE+76&&players.every(p=>Math.hypot(x-p.x,y-p.y)>=245)&&placed.every(e=>Math.hypot(x-e.x,y-e.y)>=((WASTE469_TYPES[e.type].boss)?185:space));
  // Stratified samples spread new enemies across the entire desert rather than one cluster.
- const cells=Array.from({length:40},(_,i)=>i);
+ const cells=Array.from({length:80},(_,i)=>i);
  for(let i=cells.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
  let attempts=0;
  while(zombies.length<WASTE470_ZOMBIES&&attempts<1000){
-  const j=cells[attempts%cells.length],col=j%8,row=Math.floor(j/8),space=attempts<400?126:80,x=55+(col+random())*3090/8,y=844+(row+random())*1480/5;
+  const j=cells[attempts%cells.length],col=j%10,row=Math.floor(j/10),space=attempts<400?175:100,x=55+(col+random())*6290/10,y=844+(row+random())*3890/8;
   attempts++;if(!valid(x,y,space))continue;
-  const deep=(y-WASTE469_SAFE)/(2400-WASTE469_SAFE),r=random(),type=r<.54-deep*.18?'walk':r<.84-deep*.1?'stalk':'guard',e=waste470Enemy(type,x,y,s.nextEnemyId++,n);
+  const deep=y>=3050?.95:x>=3200?.7:.15,r=random(),type=r<.63-deep*.39?'walk':r<.90-deep*.25?'stalk':'guard',e=waste470Enemy(type,x,y,s.nextEnemyId++,n);
   zombies.push(e);placed.push(e);
  }
  s.enemies=[...zombies,...bosses];s.nextWave=n+WASTE470_CYCLE;s.wave=(s.wave||0)+1;
  if(!initial){s.notice='ゾンビ襲来！ 第'+s.wave+'波';s.noticeUntil=n+2000}
 }
 function waste469StateNew(n,p={x:1600,y:570},random=Math.random){
- const s={hp:WASTE469_HP,kills:0,bossKills:0,lastAttack:n-1000,lastTick:n,grace:n+2600,enemies:[waste470Enemy('titan',720,1990,0,n),waste470Enemy('king',2380,2170,1,n)],nextEnemyId:2,nextWave:n,wave:0,effects:[],ownHit:null,notice:'',noticeUntil:0,earned:0,loss:0,pending:0};
+ const s={hp:WASTE469_HP,kills:0,bossKills:0,lastAttack:n-1000,lastTick:n,grace:n+2600,enemies:[waste470Enemy('titan',1200,2600,0,n),waste470Enemy('king',5150,4050,1,n)],nextEnemyId:2,nextWave:n,wave:0,effects:[],ownHit:null,notice:'',noticeUntil:0,earned:0,loss:0,pending:0};
  waste470Spawn(s,n,p,random,true);return s;
 }
 
 function waste469Safe(p){return p.y<WASTE469_SAFE}
 function waste469Solid(x,y){return WASTE469_ROCKS.some(([a,b,rx,ry])=>((x-a)/(rx+8))**2+((y-b)/(ry+6))**2<1)||WASTE469_RUINS.some(([a,b,w,h])=>x>a-8&&x<a+w+8&&y>b-8&&y<b+h+8)}
-function waste469Free(x,y){return x>=32&&x<=3168&&y>=WASTE469_SAFE+30&&y<=2370&&!waste469Solid(x,y)}
+function waste469Free(x,y){return x>=32&&x<=6368&&y>=WASTE469_SAFE+30&&y<=4770&&!waste469Solid(x,y)}
 
 function waste469Phase(e){const d=WASTE469_TYPES[e.type];return !d.boss?1:e.hp<=d.hp*.32?3:e.hp<=d.hp*.66?2:1}
 function waste469Move(e,tx,ty,speed,dt){
@@ -5133,7 +5184,7 @@ function waste469ApplyShot(s,shot,n){
  return {hits,kills,reward}
 }
 // 4.59.0: shared desert simulation; one leased controller, all clients submit steering/attacks.
-const WASTE472_PATH='world400/waste472',WASTE472_LEASE=5500,WASTE472_STEP=250,WASTE472_STALE=3200;
+const WASTE472_PATH='world400/waste475',WASTE472_LEASE=5500,WASTE472_STEP=250,WASTE472_STALE=3200;
 function waste472Players(raw,n){
  const out={};for(const [uid,sessions] of Object.entries(raw||{})){
   let p=null;for(const [sid,v] of Object.entries(sessions||{}))if(v&&Number.isFinite(v.at)&&v.at<=n+1000&&n-v.at<WASTE472_STALE&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&(!p||v.at>p.at||v.at===p.at&&sid>p.sid))p={...v,uid,sid};if(p)out[uid]=p;
@@ -5142,7 +5193,7 @@ function waste472Players(raw,n){
 function waste472Lease(old,uid,sid,n){if(old&&old.until>n&&(old.uid!==uid||old.sid!==sid))return;return {uid,sid,until:n+WASTE472_LEASE};}
 function waste472Initialize(n,players={}){
  const p=Object.values(players),s=waste469StateNew(n,p.length?p:[{x:1600,y:570}]);
- return {at:n,tick:0,world:{wave:s.wave,nextWave:s.nextWave,nextEnemyId:s.nextEnemyId},enemies:Object.fromEntries(s.enemies.map(e=>['e'+e.id,e])),awards:{},acks:{},effects:{}};
+ return {at:n,tick:0,world:{wave:s.wave,nextWave:s.nextWave,nextEnemyId:s.nextEnemyId,envCycle:Math.max(0,waste475Cycle(n)-1),defense:waste475DefenseNew(n)},enemies:Object.fromEntries(s.enemies.map(e=>['e'+e.id,e])),awards:{},acks:{},effects:{}};
 }
 function waste472Share(amount,contrib,n,boss,available){
  const rows=Object.entries(contrib||{}).filter(([uid,v])=>available[uid]&&v.damage>0&&n-v.at<=(boss?60000:20000));const sum=rows.reduce((a,[,v])=>a+v.damage,0);
@@ -5156,8 +5207,8 @@ function waste472Step(old,players,n,random=Math.random){
  const s=JSON.parse(JSON.stringify(old));s.at=n;s.tick=old.tick+1;s.awards=s.awards||{};s.acks=s.acks||{};s.effects=s.effects||{};
  const dt=Math.max(0,Math.min(.35,(n-old.at)/1000)),all=Object.values(players),targets=all.filter(p=>!p.paused&&!waste469Safe(p)),arr=Object.values(s.enemies||{});
  const obj={...s.world,enemies:arr};
- if(n>=obj.nextWave){waste470Spawn(obj,n,all.length?all:[{x:1600,y:570}],random);s.world={wave:obj.wave,nextWave:obj.nextWave,nextEnemyId:obj.nextEnemyId};}
- const victims=obj.enemies;
+ if(n>=obj.nextWave){waste470Spawn(obj,n,all.length?all:[{x:1600,y:570}],random);Object.assign(s.world,{wave:obj.wave,nextWave:obj.nextWave,nextEnemyId:obj.nextEnemyId});}
+ waste475Advance(s,obj,players,n);const victims=obj.enemies,weather=waste475Weather(s.world.envCycle),boost=weather==='bloodmoon'?1.2:1;
  for(const [key,v] of Object.entries(s.effects))if(!v||n-v.at>1600)delete s.effects[key];
  for(const [key,v] of Object.entries(s.acks))if(!v||n-v.at>120000)delete s.acks[key];
  // The controller consumes each timestamped shot once. Preserve acknowledged shots across controller changes.
@@ -5169,26 +5220,26 @@ function waste472Step(old,players,n,random=Math.random){
   s.acks[p.uid]={sid:p.sid,seq:v.seq,at:n,last:a?.last||0,hits:0,kills:0,normal:a?.sid===p.sid?(a.normal||0):0};
   if(a?.last&&v.at-a.last<W420CD-60)continue;
   s.acks[p.uid].last=v.at;let hits=0,kills=0;
-  for(const e of victims){if(e.hp<=0||!arena457Hit(v,e))continue;const d=WASTE469_TYPES[e.type],damage=Math.min(e.hp,ENERGY457[v.style].damage);e.hp-=damage;e.hit={x:e.x,y:e.y,at:n,damage};hits++;
+  for(const e of victims){if(e.hp<=0||!arena457Hit(v,e))continue;const d=WASTE469_TYPES[e.type],damage=Math.min(e.hp,waste475Damage(ENERGY457[v.style].damage,p.attack));e.hp-=damage;e.hit={x:e.x,y:e.y,at:n,damage};hits++;
    e.contrib=e.contrib||{};for(const [k,c] of Object.entries(e.contrib))if(!players[k]||n-c.at>(d.boss?60000:20000))delete e.contrib[k];
-   e.contrib[p.uid]={damage:(e.contrib[p.uid]?.damage||0)+damage,at:n};
-   if(e.hp===0){kills++;e.wind=null;e.deadUntil=n+(d.boss?120000:WASTE470_CYCLE);e.hit.reward=WASTE470_REWARD[e.type];for(const [who,amount] of Object.entries(waste472Share(WASTE470_REWARD[e.type],e.contrib,n,!!d.boss,players))){const a=s.awards[who]||{coins:0,kills:0,boss:0};s.awards[who]={coins:a.coins+amount,kills:a.kills+1,boss:a.boss+(d.boss?1:0)}}e.contrib={};}
+   e.contrib[p.uid]={damage:(e.contrib[p.uid]?.damage||0)+damage,at:n};if(e.raid){const d=s.world.defense;d.contrib=d.contrib||{};d.contrib[p.uid]=(d.contrib[p.uid]||0)+damage;}
+   if(e.hp===0){kills++;e.wind=null;e.deadUntil=n+(d.boss?120000:WASTE470_CYCLE);const reward=e.raid?0:e.alert?80:WASTE470_REWARD[e.type];if(reward)e.hit.reward=reward;for(const [who,amount] of Object.entries(waste472Share(reward,e.contrib,n,!!d.boss,players)))waste475Reward(s,who,amount,1,d.boss?1:0);e.contrib={};}
   }
   s.acks[p.uid].hits=hits;s.acks[p.uid].kills=kills;if(hits&&v.style!==3)s.acks[p.uid].normal++;
  }
  for(const e of victims){
   const d=WASTE469_TYPES[e.type];if(!d)continue;
-  if(e.hp<=0){if(d.boss&&n>=e.deadUntil){Object.assign(e,waste470Enemy(e.type,e.hx,e.hy,e.id,n));e.contrib={};}continue}
+  if(e.hp<=0){if(d.boss&&!e.raid&&!e.alert&&n>=e.deadUntil){Object.assign(e,waste470Enemy(e.type,e.hx,e.hy,e.id,n));e.contrib={};}continue}
   let p=null,dist=Infinity;for(const v of targets){const l=Math.hypot(v.x-e.x,v.y-e.y);if(l<dist){dist=l;p=v}}
   const phase=waste469Phase(e);if(phase!==e.phase){e.phase=phase;e.wind=null;e.cd=n+450;}
-  const leash=Math.hypot(e.x-e.hx,e.y-e.hy),engaged=p&&dist<=d.aggro+(phase-1)*45&&leash<=d.leash;
+  const leash=Math.hypot(e.x-e.hx,e.y-e.hy),engaged=p&&dist<=(e.raid?220:d.aggro+(phase-1)*45)&&(e.raid||leash<=d.leash);
   if(e.wind){e.moving=false;if(n>=e.wind.end){const v=e.wind;e.wind=null;e.cd=n+Math.round(d.cd/(1+(phase-1)*.22));if(n-v.end<1300)s.effects['e'+e.id+'a'+e.spawnAt+'s'+e.seq]={...v,at:n};}continue}
-  if(!engaged){waste469Move(e,e.hx,e.hy,d.speed*.8,dt);continue}
+  if(!engaged){if(e.raid){const core=WASTE475_CORE,dd=Math.hypot(e.x-core.x,e.y-core.y);if(dd<72){e.moving=false;if(n>=e.cd){s.world.defense.hp=Math.max(0,s.world.defense.hp-(d.boss?9:3));e.cd=n+1800}}else waste469Move(e,core.x,core.y,d.speed*.85*boost,dt);}else waste469Move(e,e.hx,e.hy,d.speed*.8*boost,dt);continue}
   if(n-e.spawnAt<850){e.moving=false;continue}
-  const range=d.range+(phase-1)*38;if(dist<=range&&n>=e.cd){e.wind=waste469Wind(e,p,n);e.moving=false}
-  else if(dist>Math.min(range*.79,d.boss?range*.79:45))waste469Move(e,p.x,p.y,d.speed*(1+(phase-1)*.2),dt);else e.moving=false;
+  const range=d.range+(phase-1)*38;if(dist<=range&&n>=e.cd){e.wind=waste469Wind(e,p,n);e.wind.damage=Math.round(e.wind.damage*boost);e.moving=false}
+  else if(dist>Math.min(range*.79,d.boss?range*.79:45))waste469Move(e,p.x,p.y,d.speed*boost*(1+(phase-1)*.2),dt);else e.moving=false;
  }
- s.enemies=Object.fromEntries(victims.map(e=>['e'+e.id,e]));return s;
+ s.world.nextEnemyId=obj.nextEnemyId;s.enemies=Object.fromEntries(victims.map(e=>['e'+e.id,e]));return s;
 }
 // Write only changed fields; the tick and lease rules reject stale writers.
 function waste472Patch(old,next){
@@ -5200,10 +5251,10 @@ function waste472Patch(old,next){
   }
  }return patch;
 }
-function waste472Account(old,total){
+function waste472Account(old,total,field='waste475Paid'){
  if(!old||!Number.isSafeInteger(total)||total<0)return;
- const paid=Number(old.waste472Paid||0);if(!Number.isSafeInteger(paid)||paid>=total)return;
- const coins=waste470CoinChange(old.coins,total-paid);if(coins===undefined)return;return {...old,coins,waste472Paid:total};
+ const paid=Number(old[field]||0);if(!Number.isSafeInteger(paid)||paid>=total)return;
+ const coins=waste470CoinChange(old.coins,total-paid);if(coins===undefined)return;return {...old,coins,[field]:total};
 }
 
 function waste470Color(type,phase=1){return type==='titan'?(phase===3?'#ff6435':'#f3ab4c'):type==='king'?(phase===3?'#f651dd':'#ba83ff'):type==='stalk'?'#ffb95f':type==='guard'?'#e4c383':'#a3e96c'}
@@ -5297,11 +5348,11 @@ function waste469Monster(c,e,t,n){
   if(e.hit&&n-e.hit.at<110){c.globalAlpha=.28;E(0,-44,boss?37:22,boss?46:30,'#fff1da');c.globalAlpha=1}
  }finally{c.restore()}
  const yy=e.y-(boss?(e.type==='king'?128+(phase-1)*3:116+(phase-1)*5):98)*sc-5,w=boss?166:91,ratio=Math.max(0,Math.min(1,e.hp/d.hp));
- w4Rect(c,e.x-w/2,yy-17,w,18,'#2c292ce9',4);w4Text(c,d.name+(boss?' · 第'+phase+'形態':''),e.x,yy-4,boss?13:11,boss?accent:'#fff');w4Rect(c,e.x-w/2,yy+1,w,8,'#392b29',3);w4Rect(c,e.x-w/2+1,yy+2,Math.max(0,(w-2)*ratio),6,accent,2);if(boss)for(const v of [.32,.66])w4Line(c,e.x-w/2+w*v,yy+1,e.x-w/2+w*v,yy+8,'#30282c',2);if(e.wind)w4Text(c,e.wind.name,e.x,yy-24,13,'#fff2c6');
+ w4Rect(c,e.x-w/2,yy-17,w,18,'#2c292ce9',4);w4Text(c,(e.alert?'緊急襲来ボス':e.raid?(boss?'防衛戦ボス':'襲撃 '+d.name):d.name)+(boss?' · 第'+phase+'形態':''),e.x,yy-4,boss?13:11,boss?accent:'#fff');w4Rect(c,e.x-w/2,yy+1,w,8,'#392b29',3);w4Rect(c,e.x-w/2+1,yy+2,Math.max(0,(w-2)*ratio),6,accent,2);if(boss)for(const v of [.32,.66])w4Line(c,e.x-w/2+w*v,yy+1,e.x-w/2+w*v,yy+8,'#30282c',2);if(e.wind)w4Text(c,e.wind.name,e.x,yy-24,13,'#fff2c6');
 }
 
 const RAIL468_TOWN={left:3400,right:6400,y:103,center:4615,platformLeft:4255,platformRight:4975};
-const RAIL468_NORTH={left:0,right:3200,y:103,center:1600,platformLeft:1240,platformRight:1960};
+const RAIL468_NORTH={left:0,right:6400,y:103,center:1600,platformLeft:1240,platformRight:1960};
 const RAIL468_NORTH_STATION={id:'station',name:'荒野駅',x:1370,y:265,w:460,h:240,c:'#c1dbe0',roof:'#577f91'};
 const RAIL468_NORTH_SPAWN={x:1600,y:570};
 const RAIL468_LAKE={x:2370,y:1510,rx:430,ry:300};
@@ -7068,7 +7119,7 @@ function duelNow(){return Math.round(Date.now()+offset)}
  function aquaNear479(){if(!isAqua479(scene.id))return null;if(pos.y>475&&Math.abs(pos.x-480)<100)return {label:scene.id==='aquarium'?'外へ出る':'大水槽ホールへ',run:exitRoom};if(scene.id==='aquaTunnel483'&&pos.y>465&&Math.abs(pos.x-480)>=100)return {label:'展示エリア案内',run:aquaMenu479};if(pos.y>440&&Math.abs(pos.x-105)<95)return {label:'展示エリア案内',run:aquaMenu479};if(pos.y>440&&Math.abs(pos.x-855)<95)return {label:'展示エリア案内',run:aquaMenu479};return null;}
  const roomScale484=()=>scene.kind==='public'&&(scene.id==='livestage'||isAqua479(scene.id))?1.25:1;
  const LIVE439_H=840;
- function dims(){if(pet411Room())return {w:2000,h:8120};return scene.kind==='public'&&scene.id==='livestage'?{w:960,h:LIVE439_H}:scene.kind==='public'&&scene.id==='town'?{w:W430W,h:W430H}:scene.kind==='public'&&(scene.id==='north'||scene.id.startsWith('res'))?{w:3200,h:2400}:{w:960,h:570}}
+ function dims(){if(pet411Room())return {w:2000,h:8120};return scene.kind==='public'&&scene.id==='livestage'?{w:960,h:LIVE439_H}:scene.kind==='public'&&scene.id==='town'?{w:W430W,h:W430H}:scene.kind==='public'&&scene.id==='north'?{w:W430W,h:W430H}:scene.kind==='public'&&scene.id.startsWith('res')?{w:3200,h:2400}:{w:960,h:570}}
  function buildings(){return scene.id==='town'?[...W4B,...townBuildings(),...npc461Homes()]:scene.id.startsWith('res')?resBuildings(Number(scene.id.slice(3))):[]}
  const PLAY453COUNTER={x:300,y:148,w:360,h:68};
  const W435INTERIORS={"livestage":[],"hall":[["plant",75,105],["plant",885,105],["sofa",150,350],["sofa",810,350],["table",150,405],["table",810,405],["clock",480,48]],"furniture":[["sofa",150,195],["table",150,275],["chair",95,275],["lamp",225,195],["bed",780,210],["lamp",845,210],["shelf",125,385],["tv",775,380],["chair",845,380]],"fashion":[["mirror",95,185],["mirror",865,185],["chair",150,370],["chair",810,370],["plant",75,455],["plant",885,455]],"general":[["plant",80,100],["plant",880,100],["shelf",130,210],["shelf",830,210],["box",130,380],["box",830,380]],"arcade":[["console",125,180],["console",225,180],["console",735,180],["console",835,180],["pc",125,350],["pc",225,350],["pc",735,350],["pc",835,350],["chair",125,395],["chair",835,395]],"cafe":[["table",155,245],["chair",95,245],["chair",215,245],["table",805,245],["chair",745,245],["chair",865,245],["table",155,410],["chair",95,410],["chair",215,410],["table",805,410],["chair",745,410],["chair",865,410]],"museum":[["gem",90,110],["gem",870,110],["sofa",160,410],["sofa",800,410],["plant",65,460],["plant",895,460]],"station":[["clock",480,48],["sofa",155,315],["sofa",805,315],["sofa",155,410],["sofa",805,410],["plant",65,110],["plant",895,110]],"arena":[["trophy",85,105],["trophy",875,105],["sofa",170,350],["sofa",790,350],["console",150,225],["console",810,225]],"playpark":[["plant",75,105],["plant",885,105],["sofa",160,350],["sofa",800,350],["console",155,205],["console",805,205]],"festival":[["plant",75,100],["plant",885,100],["sofa",155,390],["sofa",805,390],["trophy",140,255],["trophy",820,255]],"market":[["fridge",90,235],["fridge",870,235],["box",90,415],["box",870,415]],"sports":[["trophy",115,105],["trophy",845,105],["box",115,465],["box",845,465]],"cinema":[["chair",110,270],["chair",190,270],["chair",270,270],["chair",350,270],["chair",610,270],["chair",690,270],["chair",770,270],["chair",850,270],["chair",110,350],["chair",190,350],["chair",270,350],["chair",350,350],["chair",610,350],["chair",690,350],["chair",770,350],["chair",850,350],["chair",110,430],["chair",190,430],["chair",270,430],["chair",350,430],["chair",610,430],["chair",690,430],["chair",770,430],["chair",850,430]],"hauntedhouse":[["lamp",100,110],["lamp",860,110],["box",150,390],["box",810,390],["picture",480,105],["plant",90,455],["plant",870,455]],"mazegarden":[["tree",120,140],["tree",835,140],["flower",165,405],["flower",790,405],["chair",200,330],["chair",760,330],["fountain",480,430]],"hotel":[["sofa",155,240],["table",155,320],["chair",95,320],["chair",215,320],["sofa",770,235],["lamp",845,230],["plant",75,450],["plant",885,450],["sofa",775,390]],"vehicles":[["pc",120,110],["chair",120,155],["pc",840,110],["chair",840,155],["plant",70,450],["plant",890,450]],"library":[["shelf",100,185],["shelf",210,185],["shelf",750,185],["shelf",860,185],["shelf",100,270],["shelf",210,270],["shelf",750,270],["shelf",860,270],["table",180,410],["chair",120,410],["chair",240,410],["table",780,410],["chair",720,410],["chair",840,410]],"aquarium":[["sofa",175,390],["sofa",785,390],["plant",65,450],["plant",895,450]],"bakery":[["fridge",80,110],["table",160,345],["chair",100,345],["chair",220,345],["table",800,345],["chair",740,345],["chair",860,345],["plant",70,465],["plant",890,465]]};
@@ -7091,7 +7142,7 @@ function duelNow(){return Math.round(Date.now()+offset)}
  w4Rect(ctx,439,537,82,18,maze?'#79a678':'#77678a',4);w4Text(ctx,'出口',480,550,11,'#fff');}
 
  function interiorObjects(){if(isParkAnnex472(scene.id))return [];if(isHotel465(scene.id))return [['bed',730,222,0],['lamp',600,155,0],['lamp',860,155,0],['sofa',205,195,0],['table',205,275,0],['chair',145,275,0],['chair',265,275,0],['tv',205,125,0],['shelf',805,390,0],['pc',690,360,0],['chair',690,420,0],['plant',90,460,0],['plant',870,460,0],['rug',205,235,0]].map(([id,x,y,rot=0])=>({id,x,y,rot}));const npc=npc461Interior(scene.id);if(npc)return npc;if(W410MUSE[scene.id])return [];if(privateScene(scene.kind))return Object.entries(layout.items||{}).filter(([k,f])=>(f.room||0)===(scene.kind==='garden'?1:scene.kind==='upper'?2:0)).map(([key,f])=>({...f,key}));const themed=W435INTERIORS[scene.id];if(themed)return themed.map(([id,x,y,rot=0])=>({id,x,y,rot}));return []}
-  function near(){if(scene.id==='north')return (rail468NorthNear(pos)||rail468OnPlatform(pos,RAIL468_NORTH))?{label:'駅・乗車受付',run:rail468Menu}:null;if(scene.id==='town'&&rail468OnPlatform(pos,RAIL468_TOWN))return {label:'電車に乗る',run:rail468Menu};if(cream415Allowed()&&!cream415.following&&cream415.point&&Math.hypot(pos.x-cream415.point.x,pos.y-cream415.point.y)<62)return {label:'しゅうくりーむと話す',run:cream415Menu};if(pet411Room())return pet411Near();if(parkRide463)return {label:'降りる',run:parkOff463};if(rest463)return {label:rest463.action==='sleep'?'起きる':rest463.action==='sit'?'立つ':'終了する',run:restOff463};if(isParkAnnex472(scene.id))return parkRoomNear472();const an=aquaNear479();if(an)return an;const annex=parkAnnexNear472();if(annex)return annex;if(npc461RoomIndex(scene.id)>=0&&pos.y>470&&Math.abs(pos.x-480)<100)return {label:'外へ出る',run:exitRoom};const nearRide=park462Inside()?park462Rides().filter(rideNear469).sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y))[0]:null;if(nearRide)return {label:nearRide.name+'に乗る',run:()=>parkBoard463(nearRide.type)};const ev=eventNear440();if(ev)return ev;const npc=npc460Near();if(npc)return npc;if(privateScene(scene.kind)||(scene.id!=='town'&&!scene.id.startsWith('res'))){if(pos.y>(scene.id==='livestage'?LIVE439_H-70:470)&&Math.abs(pos.x-480)<100)return {label:scene.id.startsWith(W420DUEL)||scene.id==='practice'?'対戦を退出':scene.kind==='upper'?'1階へ':'外へ出る',run:exitRoom};if(scene.id.startsWith(W420DUEL)||scene.id==='practice')return null;const usable463=interiorObjects().filter(f=>furnitureAction463(f)).map(f=>({f,d:Math.hypot(pos.x-f.x,pos.y-f.y),size:Math.max(...furnitureSize465(f))})).filter(v=>v.d<Math.max(58,v.size/2+25)).sort((a,b)=>a.d-b.d)[0];if(usable463)return {label:W420LABEL[W410shape(usable463.f.id)],run:()=>furnitureUse(usable463.f)};if(scene.id==='livestage'&&pos.y<355)return {label:'ライブ案内',run:live478Menu};if(scene.kind==='public'&&scene.id==='playpark'){const c=PLAY453COUNTER;if(pos.x>=c.x-35&&pos.x<=c.x+c.w+35&&pos.y>=c.y+c.h&&pos.y<=c.y+c.h+105)return {label:'対戦受付',run:play450Lobby};}if(scene.kind==='public'&&W462ROOMS[scene.id]?.[3].some(([x,y,w,h,type])=>['counter','food','screen','stage','tank','car','bike','display','clothes'].includes(type)&&pos.x>=x-35&&pos.x<=x+w+35&&pos.y>=y+h+8&&pos.y<=y+h+75))return {label:scene.id==='arena'||scene.id==='playpark'?'対戦受付':'施設サービス',run:()=>facility(scene.id)};let f=interiorObjects().filter(f=>W420LABEL[W410shape(f.id)]).sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y))[0];if(f&&Math.hypot(pos.x-f.x,pos.y-f.y)<Math.max(75,Math.max(...(W4F.find(q=>q[0]===f.id)||['','',0,0,0]).slice(3,5))/2+30))return {label:W420LABEL[W410shape(f.id)],run:()=>furnitureUse(f)};if(privateScene(scene.kind)){if(scene.kind==='upper'&&pos.y>445&&Math.abs(pos.x-480)<150)return {label:'1階へ',run:exitRoom};if(scene.kind==='house'&&houses[scene.id]?.level>=2&&pos.y<120&&Math.abs(pos.x-480)<100)return {label:'2階へ',run:()=>go('upper',scene.id,{x:480,y:510})};if(scene.id===owner)return {label:'内装・家具',run:buildMenu};return {label:'住宅案内',run:()=>houseDetails(scene.id)}}if(W410MUSE[scene.id]&&pos.y<350)return {label:'展示を調べる',run:()=>museumExhibit(scene.id)};if(isHotel465(scene.id)||npc461RoomIndex(scene.id)>=0||scene.kind==='public'&&scene.id==='playpark')return null;if(pos.y<245||scene.id==='cafe'||scene.id==='arena')return {label:scene.id==='cafe'?'座る':'施設を利用',run:()=>facility(scene.id)};return null}const park=park462Near();if(park)return park;for(const b of buildings()){if(b.id==='park'||isParkAnnex472(b.id))continue;if(Math.hypot(pos.x-(b.x+b.w/2),pos.y-(b.y+b.h+25))<100){if(b.npc!==undefined)return {label:'訪問：'+b.name,run:()=>npc461Visit(b.npc)};if(b.owner)return {label:'住宅：'+b.name,run:()=>houseDetails(b.owner)};return {label:'入る：'+b.name,run:()=>go('public',b.id,{x:480,y:b.id==='livestage'?LIVE439_H-95:505})}}}if(scene.id==='town'){const g=collectNodes().find(v=>!w435GatherUsed(account,v)&&Math.hypot(pos.x-v.x,pos.y-v.y)<100);if(g)return {label:g.label,run:()=>gatherGame(g)};}if(scene.id.startsWith('res')&&pos.y>2220)return {label:'街へ戻る',run:exitRoom};return null}
+  function near(){if(scene.id==='north')return waste475Near();if(scene.id==='town'&&rail468OnPlatform(pos,RAIL468_TOWN))return {label:'電車に乗る',run:rail468Menu};if(cream415Allowed()&&!cream415.following&&cream415.point&&Math.hypot(pos.x-cream415.point.x,pos.y-cream415.point.y)<62)return {label:'しゅうくりーむと話す',run:cream415Menu};if(pet411Room())return pet411Near();if(parkRide463)return {label:'降りる',run:parkOff463};if(rest463)return {label:rest463.action==='sleep'?'起きる':rest463.action==='sit'?'立つ':'終了する',run:restOff463};if(isParkAnnex472(scene.id))return parkRoomNear472();const an=aquaNear479();if(an)return an;const annex=parkAnnexNear472();if(annex)return annex;if(npc461RoomIndex(scene.id)>=0&&pos.y>470&&Math.abs(pos.x-480)<100)return {label:'外へ出る',run:exitRoom};const nearRide=park462Inside()?park462Rides().filter(rideNear469).sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y))[0]:null;if(nearRide)return {label:nearRide.name+'に乗る',run:()=>parkBoard463(nearRide.type)};const ev=eventNear440();if(ev)return ev;const npc=npc460Near();if(npc)return npc;if(privateScene(scene.kind)||(scene.id!=='town'&&!scene.id.startsWith('res'))){if(pos.y>(scene.id==='livestage'?LIVE439_H-70:470)&&Math.abs(pos.x-480)<100)return {label:scene.id.startsWith(W420DUEL)||scene.id==='practice'?'対戦を退出':scene.kind==='upper'?'1階へ':'外へ出る',run:exitRoom};if(scene.id.startsWith(W420DUEL)||scene.id==='practice')return null;const usable463=interiorObjects().filter(f=>furnitureAction463(f)).map(f=>({f,d:Math.hypot(pos.x-f.x,pos.y-f.y),size:Math.max(...furnitureSize465(f))})).filter(v=>v.d<Math.max(58,v.size/2+25)).sort((a,b)=>a.d-b.d)[0];if(usable463)return {label:W420LABEL[W410shape(usable463.f.id)],run:()=>furnitureUse(usable463.f)};if(scene.id==='livestage'&&pos.y<355)return {label:'ライブ案内',run:live478Menu};if(scene.kind==='public'&&scene.id==='playpark'){const c=PLAY453COUNTER;if(pos.x>=c.x-35&&pos.x<=c.x+c.w+35&&pos.y>=c.y+c.h&&pos.y<=c.y+c.h+105)return {label:'対戦受付',run:play450Lobby};}if(scene.kind==='public'&&W462ROOMS[scene.id]?.[3].some(([x,y,w,h,type])=>['counter','food','screen','stage','tank','car','bike','display','clothes'].includes(type)&&pos.x>=x-35&&pos.x<=x+w+35&&pos.y>=y+h+8&&pos.y<=y+h+75))return {label:scene.id==='arena'||scene.id==='playpark'?'対戦受付':'施設サービス',run:()=>facility(scene.id)};let f=interiorObjects().filter(f=>W420LABEL[W410shape(f.id)]).sort((a,b)=>Math.hypot(pos.x-a.x,pos.y-a.y)-Math.hypot(pos.x-b.x,pos.y-b.y))[0];if(f&&Math.hypot(pos.x-f.x,pos.y-f.y)<Math.max(75,Math.max(...(W4F.find(q=>q[0]===f.id)||['','',0,0,0]).slice(3,5))/2+30))return {label:W420LABEL[W410shape(f.id)],run:()=>furnitureUse(f)};if(privateScene(scene.kind)){if(scene.kind==='upper'&&pos.y>445&&Math.abs(pos.x-480)<150)return {label:'1階へ',run:exitRoom};if(scene.kind==='house'&&houses[scene.id]?.level>=2&&pos.y<120&&Math.abs(pos.x-480)<100)return {label:'2階へ',run:()=>go('upper',scene.id,{x:480,y:510})};if(scene.id===owner)return {label:'内装・家具',run:buildMenu};return {label:'住宅案内',run:()=>houseDetails(scene.id)}}if(W410MUSE[scene.id]&&pos.y<350)return {label:'展示を調べる',run:()=>museumExhibit(scene.id)};if(isHotel465(scene.id)||npc461RoomIndex(scene.id)>=0||scene.kind==='public'&&scene.id==='playpark')return null;if(pos.y<245||scene.id==='cafe'||scene.id==='arena')return {label:scene.id==='cafe'?'座る':'施設を利用',run:()=>facility(scene.id)};return null}const park=park462Near();if(park)return park;for(const b of buildings()){if(b.id==='park'||isParkAnnex472(b.id))continue;if(Math.hypot(pos.x-(b.x+b.w/2),pos.y-(b.y+b.h+25))<100){if(b.npc!==undefined)return {label:'訪問：'+b.name,run:()=>npc461Visit(b.npc)};if(b.owner)return {label:'住宅：'+b.name,run:()=>houseDetails(b.owner)};return {label:'入る：'+b.name,run:()=>go('public',b.id,{x:480,y:b.id==='livestage'?LIVE439_H-95:505})}}}if(scene.id==='town'){const g=collectNodes().find(v=>!w435GatherUsed(account,v)&&Math.hypot(pos.x-v.x,pos.y-v.y)<100);if(g)return {label:g.label,run:()=>gatherGame(g)};}if(scene.id.startsWith('res')&&pos.y>2220)return {label:'街へ戻る',run:exitRoom};return null}
  function interact(){if(!ready||transition)return;let n=near();if(n)Promise.resolve().then(n.run).catch(e=>error(e,n.label));else report('建物の入口や家具に近づいてください。')}
  function collide(x,y){if(pet411Room())return x<55||x>1945||y<78||y>8070;const d=dims();if(x<25||x>d.w-25||y<45||y>d.h-20)return true;if(d.w>960){if(scene.id==='north')return rail468NorthBlocked(x,y);if(scene.id==='town'&&rail468TrackBlocked(x,y,RAIL468_TOWN))return true;if(scene.id==='town'&&((x-4180)/745)**2+((y-4470)/375)**2<1&&!(x>=3790&&x<=4390&&y<=4357))return true;return (scene.id==='town'&&park462Solid(x,y))||buildings().some(b=>b.id!=='park'&&x>b.x-8&&x<b.x+b.w+8&&y>b.y+15&&y<b.y+b.h+5)}if(x<32||x>928||y<57||y>d.h-25)return true;if(isParkAnnex472(scene.id))return parkRoomSolid472(scene.id,x,y);if(isAqua479(scene.id)&&AQUA479[scene.id].tanks.some(([a,b,w,h])=>x>a-3&&x<a+w+3&&y>b-3&&y<b+h+3))return true;if(scene.kind==='public'&&W462ROOMS[scene.id]?.[3].some(([a,b,w,h])=>x>a-10&&x<a+w+10&&y>b-8&&y<b+h+8))return true;if(inBattle436()&&courtBlocks().some(([a,b,w,h])=>x>a-12&&x<a+w+12&&y>b-12&&y<b+h+12))return true;if(W410MUSE[scene.id]&&y>120&&y<295&&[170,480,790].some(cx=>Math.abs(x-cx)<115))return true;if(scene.kind==='house'){let lv=houses[scene.id]?.level||1;if(lv>=2&&Math.abs(x-480)<10&&(y<200||y>340&&y<480))return true;if(lv>=3&&Math.abs(y-285)<10&&(x<300||x>660))return true;}return interiorObjects().some(f=>{let def=W4F.find(q=>q[0]===f.id);if(!def||['rug','picture','window','clock','mirror'].includes(W410shape(f.id)))return false;let [fw,fh]=furnitureSize465(f),w=(f.rot%2?fh:fw)/2,h=(f.rot%2?fw:fh)/2;return Math.abs(x-f.x)<w+8&&Math.abs(y-f.y)<h+5})}
  // Ver.4.6.6 — normalize all saved positions to the existing RTDB integer schema.
@@ -7104,7 +7155,7 @@ function duelNow(){return Math.round(Date.now()+offset)}
    else if(scene.id.startsWith(W420DUEL)||scene.id==='practice')data={kind:'public',id:'arena',x:480,y:505,dir:0};
    else data={kind:scene.kind,id:scene.id,x:pos.x,y:pos.y,dir};
    if(!Number.isFinite(data.x)||!Number.isFinite(data.y))return null;
-   const bounds=data.id==='petpark'?{w:2000,h:8120}:data.id==='town'?{w:W430W,h:W430H}:data.kind==='public'&&(data.id==='north'||/^res[0-9]+$/.test(data.id))?{w:3200,h:2400}:{w:960,h:570};
+   const bounds=data.id==='petpark'?{w:2000,h:8120}:(data.id==='town'||data.id==='north')?{w:W430W,h:W430H}:data.kind==='public'&&/^res[0-9]+$/.test(data.id)?{w:3200,h:2400}:{w:960,h:570};
    return {...data,x:Math.max(0,Math.min(bounds.w,Math.round(data.x))),y:Math.max(0,Math.min(bounds.h,Math.round(data.y))),dir:Number.isInteger(data.dir)&&data.dir>=0&&data.dir<=3?data.dir:0};
  }
  function savePosition(force=false){if(!ready||!active()||!connected||auth.currentUser?.uid!==owner||(!force&&transition)||(!force&&(positionPending||Date.now()<positionRetryAt)))return Promise.resolve();const data=positionData();if(!data)return Promise.resolve();const sig=JSON.stringify(data),now=Date.now();if(sig===positionSignature||(!force&&now-positionSavedAt<5000))return Promise.resolve();positionSignature=sig;positionSavedAt=now;positionPending=true;return set(ref(db,base+'lastPositions421/'+owner),{...data,at:serverTimestamp()}).then(()=>{if(active()){saveProblem='';refreshSync()}}).catch(e=>{if(positionSignature===sig)positionSignature='';positionRetryAt=Date.now()+15000;console.warn('world position save',e);if(active()){saveProblem=permissionError(e)?'現在地の保存権限不足':'現在地の保存失敗';refreshSync()}}).finally(()=>{positionPending=false})}
@@ -7330,23 +7381,58 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
  // Northern highland: first public railway destination, with its own world-space map.
  // Wilderness rendering uses the existing full-world camera and terrain cache.
  function rail468NorthGround(){
-  const b=RAIL468_NORTH_STATION,d=gfx451Detail();const sand=ctx.createLinearGradient(0,600,3050,2400);sand.addColorStop(0,'#e5c891');sand.addColorStop(.58,'#cba06b');sand.addColorStop(1,'#b17a50');w4Rect(ctx,0,0,3200,2400,sand);
-  // Wind-sculpted dunes, dry salt flats and orange sandstone strata.
-  for(let j=0;j<36;j++){let x=(j*593+180)%3350-80,y=860+(j*317)%1510,rx=125+(j%5)*33,ry=30+(j%4)*15;w4Ellipse(ctx,x,y,rx,ry,j%2?'#e6be844d':'#aa75433d');ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx*.93,ry*.7,0,Math.PI*.05,Math.PI*.92);ctx.strokeStyle='#f6d9a366';ctx.lineWidth=4;ctx.stroke();ctx.restore()}
-  for(let y=800;y<2400;y+=72)for(let x=0;x<3200;x+=88){if(!world451Visible(gfx451Bounds,x,y,90,80,10))continue;const a=world451Hash(x,y,19);if(a>.25){let xx=x+a*60,yy=y+world451Hash(x,y,43)*59;w4Ellipse(ctx,xx,yy,4+a*5,2+a,'#97643b55');if(d&&a>.68)w4Line(ctx,xx-5,yy+8,xx+11,yy+9,'#f1cf9866',1.4)}}
-  // Safe rail depot: remain visually separate from the hazardous land.
-  w4Rect(ctx,0,150,3200,WASTE469_SAFE-150,'#d0c5a5');w4Rect(ctx,1180,193,840,555,'#b9b4a0',12);w4Rect(ctx,1192,201,816,536,'#ddd8c5',10);
-  for(let x=1200;x<2000;x+=68)w4Line(ctx,x,211,x,728,'#b7b1a1',2);for(let y=226;y<730;y+=48)w4Line(ctx,1200,y,2000,y,'#b7b1a1',2);
-  w4Rect(ctx,0,WASTE469_SAFE-18,3200,18,'#546e6b');for(let x=0;x<3200;x+=48){w4Rect(ctx,x,WASTE469_SAFE-14,25,10,'#ffdc72',1)}
-  for(const x of [420,1020,2180,2780]){w4Rect(ctx,x-122,570,244,108,'#748c80',10);w4Rect(ctx,x-116,578,232,92,'#a0b7a0',7);w4Text(ctx,'SAFE ZONE',x,625,22,'#274d4a');}
-  w4Rect(ctx,b.x-45,b.y-45,b.w+90,b.h+100,'#c8cdbe',12);w4Rect(ctx,b.x+b.w/2-42,b.y+b.h,84,105,'#eee1bc',6);gfx451Building(ctx,b);rail468Track(ctx,RAIL468_NORTH);
-  w4Rect(ctx,1430,674,340,45,'#32665f',8);w4Text(ctx,'安全地帯・HP回復',1600,705,24,'#fff');w4Rect(ctx,1260,782,680,44,'#6c4235',9);w4Text(ctx,'⚠ 危険区域 · ゾンビ出現',1600,813,26,'#fff1c5');
-  // Desert trails and dusty ruins, not a city road grid.
-  ctx.save();try{ctx.strokeStyle='#f4daa14f';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=115;ctx.beginPath();ctx.moveTo(1600,830);ctx.lineTo(1520,1120);ctx.lineTo(1690,1450);ctx.lineTo(1570,1700);ctx.lineTo(1800,2250);ctx.stroke()}finally{ctx.restore()}
-  for(const [x,y,rx,ry] of WASTE469_ROCKS){w4Ellipse(ctx,x+13,y+12,rx+10,ry,'#684b3655');w4Poly(ctx,[[x-rx,y+ry*.62],[x-rx*.8,y-ry*.25],[x-rx*.23,y-ry],[x+rx*.43,y-ry*.8],[x+rx,y+ry*.5],[x+rx*.55,y+ry]],'#9b7357');w4Poly(ctx,[[x-rx*.8,y-ry*.25],[x-rx*.23,y-ry],[x+rx*.43,y-ry*.8],[x+rx*.1,y+ry*.05],[x-rx*.27,y+ry*.34]],'#c49b72');w4Line(ctx,x-rx*.23,y-ry,x-rx*.27,y+ry*.34,'#e1b98a',3)}
-  for(const [x,y,w,h] of WASTE469_RUINS){w4Rect(ctx,x+12,y+12,w,h,'#74523c50',5);w4Rect(ctx,x,y,w,h,'#a37c5e',5);w4Rect(ctx,x+3,y+3,w-6,Math.min(22,h-6),'#caa27a',4);for(let yy=y+12;yy<y+h;yy+=23){w4Line(ctx,x+4,yy,x+w-4,yy,'#765b4755',2);for(let xx=x+14+(yy%2)*12;xx<x+w-7;xx+=30)w4Line(ctx,xx,yy,xx,Math.min(yy+20,y+h),'#775b474a',2)}}
-  for(let j=0;j<30;j++){const x=90+(j*401)%3000,y=865+(j*213)%1460;if(waste469Solid(x,y))continue;if(j%3===0){w4Ellipse(ctx,x+7,y+8,18,7,'#75513747');w4Line(ctx,x,y+8,x,y-25,'#64764f',8);w4Line(ctx,x-12,y-12,x,y-4,'#64764f',7);w4Line(ctx,x+11,y-17,x,y-9,'#64764f',7)}else{w4Ellipse(ctx,x,y,13,7,'#a17c51');for(let i=-1;i<=1;i++)w4Line(ctx,x,y,x+i*13,y-12-Math.abs(i)*2,'#c5ad75',2)}}
-  for(const [x,y,label,color] of [[720,1990,'砂塵の巨像','#b48754'],[2380,2170,'荒野の支配者','#927387']]){w4Ellipse(ctx,x,y,210,120,'#72523c24');ctx.save();ctx.beginPath();ctx.ellipse(x,y,210,120,0,0,Math.PI*2);ctx.setLineDash([22,12]);ctx.strokeStyle=color;ctx.lineWidth=5;ctx.stroke();ctx.restore();w4Rect(ctx,x-112,y+125,224,33,'#6b4738d9',6);w4Text(ctx,label,x,y+148,20,'#fff1c7')}
+  const b=RAIL468_NORTH_STATION,d=gfx451Detail(),c=ctx;
+  const sand=c.createLinearGradient(0,760,6400,4800);sand.addColorStop(0,'#d9bc8a');sand.addColorStop(.55,'#c9a071');sand.addColorStop(1,'#a86f50');w4Rect(c,0,0,6400,4800,sand);
+  // Four visually distinct districts, connected by open trails.
+  w4Rect(c,0,760,3200,2290,'#c7ad91');w4Rect(c,3200,760,3200,2290,'#aab29e');w4Rect(c,0,3050,6400,1750,'#bc7953');
+  for(let j=0;j<80;j++){let x=(j*593+180)%6550-80,y=790+(j*317)%3950,rx=145+(j%5)*45,ry=34+(j%4)*19;w4Ellipse(c,x,y,rx,ry,y>3050?'#e2a47336':'#e9d2ab40')}
+  for(let y=800;y<4800;y+=100)for(let x=0;x<6400;x+=112){if(!world451Visible(gfx451Bounds,x,y,115,100,10))continue;let a=world451Hash(x,y,19);if(a>.35){let xx=x+a*86,yy=y+world451Hash(x,y,43)*84;w4Ellipse(c,xx,yy,4+a*8,3+a,'#79553e36');if(d&&a>.75)w4Line(c,xx-9,yy+7,xx+18,yy+10,'#eed3a066',2)}}
+  // Ruined streets: broken pavement, lane markings and rubble.
+  for(const x of [1040,1930,2850]){w4Rect(c,x-70,760,140,2290,'#a79b8b');w4Rect(c,x-51,760,102,2290,'#777b78');for(let y=830;y<3000;y+=140)w4Rect(c,x-4,y,8,59,'#e3d7b5')}
+  for(const y of [1175,2100,2890]){w4Rect(c,0,y-56,3100,112,'#aaa08c');w4Rect(c,0,y-37,3100,74,'#81817a');for(let x=50;x<3000;x+=140)w4Rect(c,x,y-3,62,6,'#ddd1ae')}
+  // Research grounds and cracked concrete compounds.
+  for(const [x,y,w,h] of [[3680,870,920,560],[4520,1480,950,510],[5150,1920,1020,590],[3890,2460,1000,470]]){w4Rect(c,x,y,w,h,'#657d7880',12);w4Rect(c,x+14,y+14,w-28,h-28,'#b4bdb0',10);for(let xx=x+40;xx<x+w-30;xx+=75)w4Line(c,xx,y+20,xx,y+h-20,'#899e94',2);for(let yy=y+40;yy<y+h-30;yy+=75)w4Line(c,x+20,yy,x+w-20,yy,'#899e94',2);for(let xx=x+30;xx<x+w-20;xx+=65){w4Rect(c,xx,y-2,7,24,'#4e635e',2);w4Rect(c,xx,y+h-19,7,24,'#4e635e',2)}}
+  for(const [x,y,r] of WASTE475_HAZARDS){w4Ellipse(c,x,y,r,r*.72,'#758c5d50');w4Ellipse(c,x,y,r*.74,r*.48,'#7d9c5b65');w4Text(c,'汚染源',x,y+11,28,'#4b633b')}
+  // Winding sandstone ridges and routes in the canyon.
+  for(let j=0;j<16;j++){const x=j*405,y=3180+(j%3)*510;w4Poly(c,[[x,y],[x+210,y-90],[x+370,y+35],[x+295,y+128],[x+85,y+75]],'#9e603e6b');w4Line(c,x+85,y+75,x+295,y+128,'#f0b07869',7)}
+  c.save();try{c.strokeStyle='#f1d6a077';c.lineWidth=105;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(3190,760);c.lineTo(3190,1800);c.lineTo(3200,2890);c.lineTo(2550,3450);c.lineTo(3500,4100);c.lineTo(5150,4050);c.stroke()}finally{c.restore()}
+  for(const [x,y,rx,ry] of WASTE469_ROCKS){w4Ellipse(c,x+13,y+12,rx+10,ry,'#684b3655');w4Poly(c,[[x-rx,y+ry*.62],[x-rx*.8,y-ry*.25],[x-rx*.23,y-ry],[x+rx*.43,y-ry*.8],[x+rx,y+ry*.5],[x+rx*.55,y+ry]],'#8d634c');w4Poly(c,[[x-rx*.8,y-ry*.25],[x-rx*.23,y-ry],[x+rx*.43,y-ry*.8],[x+rx*.1,y+ry*.05],[x-rx*.27,y+ry*.34]],'#c49b72');w4Line(c,x-rx*.23,y-ry,x-rx*.27,y+ry*.34,'#e1b98a',3)}
+  for(const [x,y,w,h] of WASTE469_RUINS){const lab=x>=3200;w4Rect(c,x+14,y+15,w,h,'#332d2a40',5);w4Rect(c,x,y,w,h,lab?'#536866':'#8b7764',6);w4Rect(c,x+7,y+7,w-14,h-14,lab?'#829897':'#a89882',4);for(let xx=x+14;xx<x+w-12;xx+=48){w4Rect(c,xx,y+7,25,19,lab?'#bfd5ca':'#c6b59a',2);w4Line(c,xx,y+h-6,xx+19,y+h-24,'#494e4766',3)}for(let yy=y+36;yy<y+h;yy+=34)w4Line(c,x+5,yy,x+w-5,yy,'#3e46463c',2)}
+  // Safe base and station retained at their original position.
+  w4Rect(c,0,150,6400,WASTE469_SAFE-150,'#d0c5a5');w4Rect(c,1180,193,840,555,'#b9b4a0',12);w4Rect(c,1192,201,816,536,'#ddd8c5',10);
+  for(let x=1200;x<2000;x+=68)w4Line(c,x,211,x,728,'#b7b1a1',2);
+  w4Rect(c,0,WASTE469_SAFE-18,6400,18,'#546e6b');for(let x=0;x<6400;x+=48)w4Rect(c,x,WASTE469_SAFE-14,25,10,'#ffdc72',1);
+  gfx451Building(c,b);rail468Track(c,RAIL468_NORTH);
+  for(const x of [420,1020,2820,3600,4380,5210,6040]){w4Rect(c,x-122,570,244,108,'#748c80',10);w4Rect(c,x-116,578,232,92,'#a0b7a0',7);w4Text(c,'SAFE ZONE',x,625,22,'#274d4a')}
+  w4Rect(c,2075,300,450,300,'#6b807e',12);w4Rect(c,2090,315,420,270,'#b8c0aa',8);w4Rect(c,2160,350,280,100,'#3b5763',9);w4Rect(c,2180,415,240,42,'#506d78',5);w4Text(c,'装備屋',2300,395,36,'#f4fbff');w4Text(c,'武器・防具強化',2300,504,25,'#2e514b');w4Ellipse(c,2300,540,38,16,'#79ae90');
+  w4Rect(c,1430,674,340,45,'#32665f',8);w4Text(c,'安全地帯・HP回復',1600,705,24,'#fff');
+  // Defence landing pad in the open central corridor.
+  w4Ellipse(c,3190,1800,200,151,'#6e797c44');w4Ellipse(c,3190,1800,157,114,'#718f8f');w4Ellipse(c,3190,1800,135,96,'#a3c3be');for(let i=0;i<6;i++){const a=i*Math.PI/3;w4Rect(c,3190+Math.cos(a)*190-10,1800+Math.sin(a)*140-10,20,20,'#e0e7b1',3)}
+  for(const [x,y,label,color] of [[1200,2600,'砂塵の巨像','#91613e'],[5150,4050,'荒野の支配者','#76556f']]){w4Ellipse(c,x,y,210,120,'#72523c24');c.save();c.beginPath();c.ellipse(x,y,210,120,0,0,Math.PI*2);c.setLineDash([22,12]);c.strokeStyle=color;c.lineWidth=5;c.stroke();c.restore();w4Rect(c,x-118,y+125,236,38,'#6b4738d9',6);w4Text(c,label,x,y+151,23,'#fff1c7')}
+  for(const [x,y,label,color] of [[3150,300,'生存者基地','#365c59'],[550,800,'廃墟都市','#665142'],[4740,800,'地下研究施設跡','#456862'],[3200,3055,'禁断の峡谷','#854e37']]){w4Rect(c,x-195,y,390,60,color,9);w4Text(c,label,x,y+40,33,'#fff7e3')}
+ }
+ function waste475Near(){
+  if(rail468NorthNear(pos)||rail468OnPlatform(pos,RAIL468_NORTH))return {label:'駅・乗車受付',run:rail468Menu};
+  if(Math.hypot(pos.x-WASTE475_SHOP.x,pos.y-WASTE475_SHOP.y)<145)return {label:'装備強化',run:waste475Shop};
+  const drop=waste472Net?.state?.world?.drop;if(drop&&!drop.claimed&&Math.hypot(pos.x-drop.x,pos.y-drop.y)<105)return {label:'救援物資を回収',run:()=>{const c=waste472Net;if(c){c.claim=drop.id;c.lastInputKey='';report('救援物資を回収中…')}}};
+  if(Math.hypot(pos.x-WASTE475_CORE.x,pos.y-WASTE475_CORE.y)<135)return {label:'防衛戦の情報',run:waste475DefenseMenu};
+  return null;
+ }
+ function waste475Shop(){
+  if(!waste469Mode()||!waste469Safe(pos)||Math.hypot(pos.x-WASTE475_SHOP.x,pos.y-WASTE475_SHOP.y)>=145)throw Error('生存者基地の装備屋へ近づいてください');
+  const p=modal('荒野の装備屋'),card=el('div','');card.className='waste475Shop';p.append(card);
+  function draw(){const g=waste475Gear(account);card.replaceChildren(el('p','所持SC：'+(account?.coins||0).toLocaleString('ja-JP')+' SC'),el('small','荒野限定の永続強化。通常バトルには影響しません。'));
+   for(const [key,label,desc] of [['attack','武器','攻撃力 +12% / Lv'],['armor','防具','被ダメージ -8% / Lv']]){const lv=g[key],cost=WASTE475_COST[key][lv],row=el('div','');row.className='waste475Gear';const title=el('strong',label+'　Lv.'+lv+' / 3');const bar=el('div','');bar.className='waste475Level';for(let i=0;i<3;i++){const box=el('span','');if(i<lv)box.className='on';bar.append(box)}row.append(title,bar,el('p',desc+'（現在 '+(key==='attack'?'+':'−')+(key==='attack'?12:8)*lv+'%）'));if(cost){const b=actionButton('Lv.'+(lv+1)+' に強化 · '+cost.toLocaleString('ja-JP')+' SC',async()=>{if(!waste469Mode()||!waste469Safe(pos)||Math.hypot(pos.x-WASTE475_SHOP.x,pos.y-WASTE475_SHOP.y)>=145)throw Error('装備屋へ近づいてください');await txn(a=>waste475Gear(a)[key]===lv?waste475Upgrade(a,key):undefined);draw();report(label+'を強化しました。')});b.disabled=(account?.coins||0)<cost;row.append(b)}else row.append(el('strong','最大レベル'));card.append(row)}
+  }draw();
+ }
+ function waste475DefenseMenu(){const p=modal('荒野共同防衛戦');p.append(el('p','防衛拠点に近づくと開始可能。5波の敵から拠点を守ります。敵が拠点に近づくと耐久値が減少します。途中参加も可能です。全5波を撃退すると、合計180 SCを攻撃に貢献したプレイヤーに分配します。'),el('p',waste475DefenseText(waste472Net?.state?.world?.defense,duelNow())),actionButton('戦闘へ戻る',close))}
+ function waste475DefenseText(d,n){if(!d)return '防衛戦：接続中';if(d.phase==='wave')return '防衛戦 '+d.wave+'/5 · 耐久 '+d.hp+'/120 · '+Math.max(0,Math.ceil((d.deadline-n)/1000))+'秒';if(d.phase==='break')return '防衛戦 '+d.wave+'/5 完了 · 次の波まで '+Math.max(0,Math.ceil((d.nextAt-n)/1000))+'秒';if(d.phase==='success'||d.phase==='failed')return (d.phase==='success'?'防衛成功！':'防衛失敗')+' · 次回 '+Math.max(0,Math.ceil((d.nextAt-n)/1000))+'秒';return '防衛戦：拠点に集合 · '+Math.max(0,Math.ceil((d.nextAt-n)/1000))+'秒';}
+ async function waste475Legacy(){try{if(!connected||!ready||!active())return;const snap=await get(ref(db,'world400/waste472/state/awards/'+owner+'/coins')),total=snap.val();if(Number.isSafeInteger(total)&&total>Number(account?.waste472Paid||0))await runTransaction(ref(db,base+'accounts/'+owner),a=>waste472Account(a,total,'waste472Paid'),{applyLocally:false});}catch(e){console.warn('荒野の旧報酬確認',e)}}
+ function waste475WorldDraw(){
+  const w=waste472Net?.state?.world,n=duelNow(),d=w?.defense,drop=w?.drop,env=waste475Weather(w?.envCycle??0),{x,y}=WASTE475_CORE;
+  if(world451Visible(gfx451Bounds,x-150,y-150,300,300,50)){ctx.save();try{const col=d?.phase==='wave'?'#ffac68':'#6ad9ee';ctx.strokeStyle=col;ctx.lineWidth=5;ctx.beginPath();ctx.arc(x,y,112,0,Math.PI*2);ctx.stroke();w4Ellipse(ctx,x,y,62,35,'#253e44');w4Rect(ctx,x-35,y-74,70,74,'#456478',8);w4Rect(ctx,x-25,y-71,50,42,col,5);w4Rect(ctx,x-59,y-106,118,12,'#28323a',4);w4Rect(ctx,x-57,y-104,114*(d?.hp??120)/120,8,col,3);w4Text(ctx,d?.phase==='wave'?'防衛中 '+d.wave+'/5':'共同防衛拠点',x,y-119,17,'#fff');}finally{ctx.restore()}}
+  if(drop&&!drop.claimed){const {x,y}=drop;w4Ellipse(ctx,x,y,38,19,'#483b2b75');w4Rect(ctx,x-26,y-30,52,35,'#976229',5);w4Rect(ctx,x-23,y-30,46,19,'#ffd66a',4);w4Rect(ctx,x-6,y-31,12,36,'#feefb0',2);w4Text(ctx,'救援物資',x,y-48,18,'#fff3ba');if(!gfx451Still()){ctx.save();ctx.strokeStyle='#ffe7a9aa';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,38+(n%1000)/40,24+(n%1000)/60,0,0,Math.PI*2);ctx.stroke();ctx.restore()}}
+  if(env==='contamination')for(const [x,y,r] of WASTE475_HAZARDS){if(!world451Visible(gfx451Bounds,x-r,y-r,r*2,r*2,0))continue;w4Ellipse(ctx,x,y,r,r,'#86cd3b38');ctx.save();ctx.strokeStyle='#c6ef65';ctx.lineWidth=4;ctx.setLineDash([16,10]);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore();w4Text(ctx,'⚠ 汚染区域',x,y,22,'#dfffb1')}
  }
  let waste469Run=null,waste472Net=null;
  function waste469Mode(){return scene.kind==='public'&&scene.id==='north'}
@@ -7362,21 +7448,24 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
   if(c.started){c.disconnect?.cancel().catch(()=>{});set(ref(db,WASTE472_PATH+'/players/'+owner+'/'+session),null).catch(()=>{});}
  }
  function waste472Pay(c){
-  const s=waste469Run,n=duelNow(),a=c.state?.awards?.[owner];if(!s||!a||!connected||c.paidBusy||n<c.payRetry||auth.currentUser?.uid!==owner||Number(account?.waste472Paid||0)>=a.coins)return;
+  const s=waste469Run,n=duelNow(),a=c.state?.awards?.[owner];if(!s||!a||!connected||c.paidBusy||n<c.payRetry||auth.currentUser?.uid!==owner||Number(account?.waste475Paid||0)>=a.coins)return;
   c.paidBusy=true;s.pending++;let received=0;const total=a.coins;
   runTransaction(ref(db,base+'accounts/'+owner),old=>{const next=waste472Account(old,total);if(next)received=next.coins-old.coins;return next;},{applyLocally:false}).then(r=>{
-   if(r.committed){s.earned+=received;if(active()&&waste472Net===c&&received>0)report('協力討伐報酬 +'+received.toLocaleString()+' SC（保存済み）',2400)}
+   if(r.committed){s.earned+=received;if(active()&&waste472Net===c&&received>0)report('荒野の報酬 +'+received.toLocaleString()+' SC（保存済み）',2400)}
   }).catch(e=>{console.warn('shared waste reward',e);c.payRetry=duelNow()+3000;if(active()&&waste472Net===c)report('報酬の保存を再試行します。',3500)}).finally(()=>{c.paidBusy=false;s.pending=Math.max(0,s.pending-1);c.payRetry=Math.max(c.payRetry,duelNow()+600)});
  }
  function waste472Receive(c,state){
   if(waste472Net!==c||!waste469Run)return;const s=waste469Run;if(!state||!state.world){c.state=null;s.enemies=[];s.effects=[];return;}
-  c.state=state;const n=duelNow();s.wave=state.world.wave;s.nextWave=state.world.nextWave;s.enemies=Object.values(state.enemies||{});s.effects=Object.values(state.effects||{});
+  const oldWorld=c.state?.world;c.state=state;const n=duelNow(),dw=state.world.defense,prev=oldWorld?.defense;
+  if(oldWorld&&oldWorld.envCycle!==state.world.envCycle){const env=waste475Weather(state.world.envCycle);if(env!=='clear')report('荒野：'+WASTE475_LABEL[env]+(env==='bloodmoon'?' · 敵が強化':env==='supply'?' · ミニマップで場所を確認':env==='contamination'?' · 緑の危険区域に注意':env==='alarm'?' · 特殊ボス出現':''),3300)}
+  if(prev&&dw&&(prev.phase!==dw.phase||prev.wave!==dw.wave)&&Math.hypot(pos.x-WASTE475_CORE.x,pos.y-WASTE475_CORE.y)<1000){if(dw.phase==='wave')report('共同防衛戦 · 第'+dw.wave+'波！',2500);else if(dw.phase==='success'||dw.phase==='failed')report(dw.phase==='success'?'共同防衛戦クリア！':'防衛戦が終了しました',3300)}
+  s.wave=state.world.wave;s.nextWave=state.world.nextWave;s.enemies=Object.values(state.enemies||{});s.effects=Object.values(state.effects||{});
   const award=state.awards?.[owner]||{coins:0,kills:0,boss:0};if(!c.baseAward)c.baseAward={...award};s.kills=Math.max(0,award.kills-c.baseAward.kills);s.bossKills=Math.max(0,award.boss-c.baseAward.boss);
   const ack=state.acks?.[owner];if(ack?.sid===session&&ack.seq>c.ack){c.ack=ack.seq;const normal=Number(ack.normal||0);if(normal>c.normalAck)charge=Math.min(3,charge+normal-c.normalAck);c.normalAck=normal;c.shots=c.shots.filter(v=>v.seq>ack.seq);}
   // Damage uses the local player's recorded position and shield at the shared attack time.
   for(const [key,v] of Object.entries(state.effects||{})){if(c.seen.has(key))continue;c.seen.add(key);if(v.at<c.joined||n-v.at>1700||v.at<s.grace)continue;
    let h=c.history[0];for(const p of c.history){if(p.at<=v.end)h=p;else break}if(!h||h.paused||waste469Safe(h)||h.shield>v.end||!waste469Hit(v,h))continue;
-   s.hp=Math.max(0,s.hp-v.damage);s.ownHit={x:pos.x,y:pos.y,at:n,damage:v.damage};
+   const damage=waste475Armor(v.damage,account);s.hp=Math.max(0,s.hp-damage);s.ownHit={x:pos.x,y:pos.y,at:n,damage};
   }
   if(c.seen.size>180)c.seen=new Set(Object.keys(state.effects||{}));
   waste472Pay(c);
@@ -7386,16 +7475,16 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
   listen('state',v=>waste472Receive(c,v));listen('lease',v=>c.lease=v);listen('players',v=>c.players=v||{});
  }
  function waste472Input(c,n,paused){
-  if(c.inputBusy)return;const x=Math.round(pos.x),y=Math.round(pos.y),shots=c.shots.filter(v=>n-v.at<3000).slice(-4),key=[x,y,+paused,...shots.map(v=>v.seq)].join(':');
+  if(c.inputBusy)return;const x=Math.round(pos.x),y=Math.round(pos.y),shots=c.shots.filter(v=>n-v.at<3000).slice(-4),attack=waste475Gear(account).attack,key=[x,y,+paused,attack,c.claim||0,...shots.map(v=>v.seq)].join(':');
   if(n-c.lastInput<(key!==c.lastInputKey?100:650))return;
   c.lastInput=n;c.lastInputKey=key;c.inputBusy=true;
-  const packet={x,y,paused,at:serverTimestamp(),...shots.length?{shots:Object.fromEntries(shots.map((v,i)=>['s'+i,v]))}:{}};
+  const packet={x,y,paused,attack,...Number.isSafeInteger(c.claim)?{claim:c.claim}:{},at:serverTimestamp(),...shots.length?{shots:Object.fromEntries(shots.map((v,i)=>['s'+i,v]))}:{}};
   set(ref(db,WASTE472_PATH+'/players/'+owner+'/'+session),packet).catch(e=>{if(waste472Net===c){c.error='荒野の参加同期に失敗';c.lastInputKey='';console.warn(e)}}).finally(()=>c.inputBusy=false);
  }
  function waste472Network(c,n,paused){
   if(!connected||!ready||!active()||!eventClock467){c.conn=false;return}
   if(!c.started)waste472Start(c);
-  if(!c.conn){c.conn=true;c.lastInput=0;const r=ref(db,WASTE472_PATH+'/players/'+owner+'/'+session);c.disconnect=onDisconnect(r);c.disconnect.remove().catch(()=>{});}
+  if(!c.conn){c.conn=true;c.lastInput=0;waste475Legacy();const r=ref(db,WASTE472_PATH+'/players/'+owner+'/'+session);c.disconnect=onDisconnect(r);c.disconnect.remove().catch(()=>{});}
   waste472Input(c,n,paused);
   const lease=c.lease,mine=lease?.uid===owner&&lease.sid===session&&lease.until>n;
   if(!c.leaseBusy&&(!lease||lease.until<=n||mine&&lease.until-n<2800)&&n-c.lastLease>=1000){
@@ -7423,6 +7512,7 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
   if(!c.history.length||n-c.history.at(-1).at>=45)c.history.push({at:n,x:pos.x,y:pos.y,shield:shieldUntil,paused});while(c.history.length>1&&n-c.history[0].at>4000)c.history.shift();
   if(s.hp>0&&waste469Safe(pos))s.hp=Math.min(WASTE469_HP,s.hp+8*dt);
   if(s.hp<=0){pos={...RAIL468_NORTH_SPAWN};walking=false;action='idle';say='';furnitureKey='';furnitureAt=0;restOff463();resetInput();battleReset436();s.hp=WASTE469_HP;s.grace=n+3000;c.shots=[];c.history=[];report('力尽きました。荒野駅に復帰。100 SC減算中…',6500);waste470Settle(s,-WASTE470_DEATH_COST,'力尽きました · 荒野駅に復帰');send(true);savePosition(true);}
+  if(!paused&&c.state&&n-c.state.at<3500&&!waste469Safe(pos)&&n>=s.grace&&waste475Weather(c.state?.world?.envCycle??0)==='contamination'&&WASTE475_HAZARDS.some(([x,y,r])=>Math.hypot(pos.x-x,pos.y-y)<r)&&n-(s.lastHazard||0)>=1000){s.lastHazard=n;s.hp=Math.max(0,s.hp-waste475Armor(4,account));}
   waste472Network(c,n,paused);waste472Visual(c,dt);waste472Pay(c);
  }
  function waste469Attack(){
@@ -7448,21 +7538,21 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
   waveBtn.hidden=true;sitBtn.hidden=true;actBtn.hidden=!near();backBtn.textContent='退出';reloadTick436(n);const live=waste469Ready(),cool=!s||n-s.lastAttack<W420CD;
   duelBtn.disabled=!live||cool||ammo436===0;specialBtn.disabled=!live||cool||charge<3;dashBtn.disabled=!live||n<dashReady;shieldBtn.disabled=!live||n<shieldReady;typeBtn.disabled=false;
   specialBtn.textContent='必殺 '+charge+'/3';duelBtn.textContent=energy436[attackStyle].name+' '+ammo436+'/3';typeBtn.textContent='タイプ：'+energy436[attackStyle].name;dashBtn.textContent=n<dashReady?'ダッシュ '+Math.ceil((dashReady-n)/1000):'ダッシュ';shieldBtn.textContent=n<shieldReady?'シールド '+Math.ceil((shieldReady-n)/1000):'シールド';
-  const target=waste469Target(s,pos),status=waste469Safe(pos)?'安全地帯 · HP回復':!waste472Net?.state?'共通フィールドを接続中…':!live?'戦闘一時停止':target?.wind?'⚠ '+target.wind.name:target&&WASTE469_TYPES[target.type].boss?WASTE469_TYPES[target.type].name+' HP '+target.hp+'/'+WASTE469_TYPES[target.type].hp:'危険区域 · 索敵中';
-  const left=s?Math.max(0,Math.ceil((s.nextWave-n)/1000)):30,aliveCount=s?.enemies.filter(e=>e.hp>0&&!WASTE469_TYPES[e.type].boss).length||0;const label='HP '+Math.ceil(s?.hp??100)+'/100　撃退 '+(s?.kills||0)+'　ボス '+(s?.bossKills||0)+'\n'+status+'\n第'+(s?.wave||1)+'波 · ゾンビ '+aliveCount+'体 · 次 '+left+'秒 · 同じ荒野 '+Object.keys(waste472Players(waste472Net?.players,n)).length+'人'+(s?.pending?' · SC保存中':'')+(waste472Net?.error?'\n'+waste472Net.error:'')+'\n獲得 '+(s?.earned||0).toLocaleString()+' SC ／ 損失 '+(s?.loss||0).toLocaleString()+' SC';if(duelHud.textContent!==label)duelHud.textContent=label;
+  const state=waste472Net?.state?.world,defense=state?.defense,target=waste469Target(s,pos),status=waste469Safe(pos)?'安全地帯 · HP回復':!waste472Net?.state?'共通フィールドを接続中…':!live?'戦闘一時停止':target?.wind?'⚠ '+target.wind.name:target&&WASTE469_TYPES[target.type].boss?WASTE469_TYPES[target.type].name+' HP '+target.hp+'/'+WASTE469_TYPES[target.type].hp:'危険区域 · 索敵中';
+  const gear=waste475Gear(account),label='HP '+Math.ceil(s?.hp??100)+'/100　'+waste475Zone(pos)+'　武器 Lv.'+gear.attack+' / 防具 Lv.'+gear.armor+'\n'+status+' · '+WASTE475_LABEL[waste475Weather(state?.envCycle??0)]+'\n'+waste475DefenseText(defense,n)+(state?.drop&&!state.drop.claimed?' · 物資あり':'')+'\n獲得 '+(s?.earned||0).toLocaleString()+' SC ／ 損失 '+(s?.loss||0).toLocaleString()+' SC'+(s?.pending?' · 保存中':'')+(waste472Net?.error?'\n'+waste472Net.error:'');if(duelHud.textContent!==label)duelHud.textContent=label;
  }
  function waste469DrawEffects(actors){
-  const s=waste469Run,n=duelNow();if(!s)return;for(const e of s.enemies)if(e.hp>0&&e.wind)waste469Telegraph(ctx,e.wind,n);for(const v of s.effects)waste469Telegraph(ctx,v,n,true);
-  for(const a of actors){const v=a.id===owner?lastShot436:shotRead436(a.p,3200,2400);if(v)energyArt436(v)}
+  const s=waste469Run,n=duelNow();if(!s)return;waste475WorldDraw();for(const e of s.enemies)if(e.hp>0&&e.wind)waste469Telegraph(ctx,e.wind,n);for(const v of s.effects)waste469Telegraph(ctx,v,n,true);
+  for(const a of actors){const v=a.id===owner?lastShot436:shotRead436(a.p,6400,4800);if(v)energyArt436(v)}
   aimDraw436();
  }
  function waste469DrawHits(){const s=waste469Run;if(!s)return;const n=duelNow();for(const e of s.enemies)if(e.hit){arena445HitLabel(e.hit,n);if(e.hit.reward&&n-e.hit.at<850){ctx.save();ctx.globalAlpha=Math.min(1,(850-(n-e.hit.at))/250);w4Text(ctx,'計 '+e.hit.reward+' SC',e.hit.x,e.hit.y-40-(n-e.hit.at)/35,17,'#fff2ad');ctx.restore()}}arena445HitLabel(s.ownHit,n,true);}
- function waste469Mini(c,ox,oy,z){if(!waste469Run)return;for(const e of waste469Run.enemies){if(e.hp<=0)continue;const boss=WASTE469_TYPES[e.type].boss,x=ox+e.x*z,y=oy+e.y*z;if(boss){w4Rect(c,x-3,y-3,6,6,'#c3303b',1);w4Rect(c,x-1,y-1,2,2,'#fff1b0',1)}else w4Ellipse(c,x,y,2,2,'#963e39')}}
- function waste469Weather(t,w,h){const l=light467(duelNow());ctx.save();try{ctx.fillStyle='rgba(34,30,54,'+Math.min(.17,l.shade*.5)+')';ctx.fillRect(0,0,w,h);if(!gfx451Still()){ctx.strokeStyle='#f9e1b65c';ctx.lineWidth=Math.max(1,pixelRatio);for(let i=0;i<17;i++){const x=((i*173+t*.023)%(w+90)+w+90)%(w+90)-45,y=(i*113+t*.007)%(h+35);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-22*pixelRatio,y+4*pixelRatio);ctx.stroke()}}}finally{ctx.restore()}const label=l.clock+' · 乾燥・砂塵 · '+(waste469Safe(pos)?'安全地帯':'危険区域');if(weatherLabel.textContent!==label)weatherLabel.textContent=label;}
- function rail468MapMenu(){const p=modal('荒れ果てた荒野'),c=el('canvas','');c.width=960;c.height=720;c.className='rail468Map';c.setAttribute('aria-label','荒れ果てた荒野の全体マップ');p.append(c);const m=c.getContext('2d');if(!m)throw Error('地図を表示できません');m.imageSmoothingEnabled=true;if(terrainCache&&terrainKey.startsWith('north:'))m.drawImage(terrainCache,0,0,960,720);else{const old=ctx,oldBounds=gfx451Bounds;try{ctx=m;gfx451Bounds=null;m.save();m.scale(.3,.3);rail468NorthGround();m.restore()}finally{ctx=old;gfx451Bounds=oldBounds}}
-  const pin=(x,y,txt,col)=>{let a=x*.3,b=y*.3;w4Ellipse(m,a,b,8,8,'#fff');w4Ellipse(m,a,b,5,5,col);w4Rect(m,a-49,b+12,98,30,'#193d51ec',6);w4Text(m,txt,a,b+33,15,'#fff')};waste469Mini(m,0,0,.3);pin(1600,560,'帰りの駅','#f4b749');pin(pos.x,pos.y,'現在地','#198fea');p.append(el('p','赤＝ゾンビ、赤い四角＝ボス。北の駅は安全地帯（HP回復）。駅からSHU TOWNへ帰れます。'),actionButton('閉じる',close));
+ function waste469Mini(c,ox,oy,z){const pin=(px,py,col,size)=>w4Rect(c,ox+px*z-size/2,oy+py*z-size/2,size,size,col,1);pin(WASTE475_CORE.x,WASTE475_CORE.y,'#245de7',7);pin(WASTE475_SHOP.x,WASTE475_SHOP.y,'#3bc980',5);const drop=waste472Net?.state?.world?.drop;if(drop&&!drop.claimed)pin(drop.x,drop.y,'#ffda52',8);if(!waste469Run)return;for(const e of waste469Run.enemies){if(e.hp<=0)continue;const boss=WASTE469_TYPES[e.type].boss,x=ox+e.x*z,y=oy+e.y*z;if(boss){w4Rect(c,x-3,y-3,6,6,e.alert?'#b23bd7':'#c3303b',1);w4Rect(c,x-1,y-1,2,2,'#fff1b0',1)}else w4Ellipse(c,x,y,e.raid?2.8:1.7,e.raid?2.8:1.7,e.raid?'#c23764':'#963e39')}}
+ function waste469Weather(t,w,h){const l=light467(duelNow()),env=waste475Weather(waste472Net?.state?.world?.envCycle??0),sand=env==='sandstorm';ctx.save();try{ctx.fillStyle=env==='bloodmoon'?'#ad344624':sand?'#caa06332':'rgba(34,30,54,'+Math.min(.17,l.shade*.5)+')';ctx.fillRect(0,0,w,h);if(!gfx451Still()){ctx.strokeStyle=sand?'#ffe6a988':'#f9e1b637';ctx.lineWidth=Math.max(1,pixelRatio);for(let i=0;i<(sand?34:9);i++){const x=((i*173+t*(sand?.16:.023))%(w+90)+w+90)%(w+90)-45,y=(i*113+t*.007)%(h+35);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-(sand?55:22)*pixelRatio,y+4*pixelRatio);ctx.stroke()}}}finally{ctx.restore()}const label=l.clock+' · '+WASTE475_LABEL[env]+' · '+waste475Zone(pos);if(weatherLabel.textContent!==label)weatherLabel.textContent=label;}
+ function rail468MapMenu(){const p=modal('荒れ果てた荒野'),c=el('canvas','');c.width=960;c.height=720;c.className='rail468Map';c.setAttribute('aria-label','荒れ果てた荒野の全体マップ');p.append(c);const m=c.getContext('2d');if(!m)throw Error('地図を表示できません');m.imageSmoothingEnabled=true;if(terrainCache&&terrainKey.startsWith('north:'))m.drawImage(terrainCache,0,0,960,720);else{const old=ctx,oldBounds=gfx451Bounds;try{ctx=m;gfx451Bounds=null;m.save();m.scale(.15,.15);rail468NorthGround();m.restore()}finally{ctx=old;gfx451Bounds=oldBounds}}
+  const pin=(x,y,txt,col)=>{let a=x*.15,b=y*.15;w4Ellipse(m,a,b,8,8,'#fff');w4Ellipse(m,a,b,5,5,col);w4Rect(m,a-49,b+12,98,30,'#193d51ec',6);w4Text(m,txt,a,b+33,15,'#fff')};waste469Mini(m,0,0,.15);pin(1600,560,'帰りの駅','#f4b749');pin(2300,530,'装備屋','#2e905f');pin(3190,1800,'防衛拠点','#386acc');pin(1100,2650,'廃墟都市','#b4642e');pin(4760,2850,'研究施設跡','#4a887a');pin(3600,4400,'禁断の峡谷','#a45137');pin(pos.x,pos.y,'現在地','#198fea');p.append(el('p','赤＝ゾンビ、赤い四角＝ボス、青い四角＝防衛拠点、金色＝救援物資。北の基地でHP回復・装備強化。'),actionButton('閉じる',close));
  }
- function rail468Menu(){const north=scene.id==='north';if(north&&!rail468NorthNear(pos)&&!rail468OnPlatform(pos,RAIL468_NORTH))throw Error('荒野駅の入口に近づいてください');if(!north&&scene.id!=='station'&&!(scene.id==='town'&&rail468OnPlatform(pos,RAIL468_TOWN)))throw Error('駅の受付で利用してください');const p=modal(north?'荒野駅':'SHU STATION · 鉄道受付');const hero=el('div','');hero.className='rail468Ticket';hero.append(el('small','SHU RAILWAY · 1番線'),el('h3',north?'荒れ果てた荒野 → SHU TOWN':'SHU TOWN → 荒れ果てた荒野'),el('p',north?'街の北東にある駅へ帰ります。':'砂漠の危険区域へ向かいます。駅周辺は安全地帯です。30秒ごとに最大36体のゾンビが再配置されます。'),el('strong','運賃：無料　／　乗車演出：約8秒'));
+ function rail468Menu(){const north=scene.id==='north';if(north&&!rail468NorthNear(pos)&&!rail468OnPlatform(pos,RAIL468_NORTH))throw Error('荒野駅の入口に近づいてください');if(!north&&scene.id!=='station'&&!(scene.id==='town'&&rail468OnPlatform(pos,RAIL468_TOWN)))throw Error('駅の受付で利用してください');const p=modal(north?'荒野駅':'SHU STATION · 鉄道受付');const hero=el('div','');hero.className='rail468Ticket';hero.append(el('small','SHU RAILWAY · 1番線'),el('h3',north?'荒れ果てた荒野 → SHU TOWN':'SHU TOWN → 荒れ果てた荒野'),el('p',north?'街の北東にある駅へ帰ります。':'砂漠の危険区域へ向かいます。駅周辺は安全地帯です。30秒ごとに最大64体の通常ゾンビが再配置されます。装備屋・防衛拠点・4つの探索エリアを利用できます。'),el('strong','運賃：無料　／　乗車演出：約8秒'));
   if(!north)hero.append(el('p','荒野ではSHU ARENAと同じ攻撃・ダッシュ・シールド・必殺技を使えます。PC：Space攻撃、1〜3タイプ、Qダッシュ、Eシールド、4必殺。敵の位置・HPは全プレイヤー共通。同時に攻撃するとダメージが合算され、討伐報酬は貢献に応じて分配されます。討伐報酬：ゾンビ5・8・15 SC、ボス100・160 SC。死亡時は100 SCを失います（残高の範囲内）。'));p.append(hero,actionButton(north?'🚆 SHU TOWN行きに乗車':'🚆 荒れ果てた荒野行きに乗車',()=>rail468Travel(north)));
   if(!north){const details=el('details','');details.className='rail468Local';details.append(el('summary','街内の移動（従来の駅サービス）'));for(const [n,x,y] of [['中央広場',2090,950],['商業地区',4850,1000],['南地区',1600,2550],['湖・自然地区',4200,4100]])details.append(actionButton(n+'へ',()=>go('public','town',{x,y})));p.append(details);}
  }
@@ -7472,7 +7562,7 @@ function rideView463(w,h,actors,t){if(!parkRide463)return;const r=parkRide463,ty
   const target=north?'town':'north',from=north?'荒れ果てた荒野':'SHU TOWN',to=north?'SHU TOWN':'荒れ果てた荒野';
   try{
    // Validate the new room's actual read access before beginning the trip.
-   if(!north)try{await get(ref(db,base+'presence/public/north'))}catch(e){if(permissionError(e))throw Error('荒れ果てた荒野へ移動するにはVer.4.55.0のFirebaseルールが必要です。');throw e}
+   if(!north)try{await get(ref(db,base+'presence/public/north'));await get(ref(db,WASTE472_PATH+'/state'))}catch(e){if(permissionError(e))throw Error('荒れ果てた荒野へ移動するにはVer.4.61.0のFirebaseルールが必要です。');throw e}
    if(!active()||!connected)return;close();chatbar.hidden=true;restOff463();ride='';resetInput();walking=false;action='idle';send(true);
    layer=el('div','');layer.className='rail468Journey';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','電車で移動中');const card=el('div','');card.className='rail468JourneyCard';const route=el('div',from+'　→　'+to);route.className='rail468Route';const title=el('h2','電車に乗車中');title.setAttribute('role','status');const view=el('canvas','');view.width=960;view.height=420;const progress=el('progress','');progress.max=1;progress.value=0;const note=el('p','ホームから出発します');const cancel=btn('乗車を中止',()=>{canceled=true});card.append(route,title,view,progress,note,cancel);layer.append(card);root.append(layer);cancel.focus({preventScroll:true});
    const c=view.getContext('2d'),start=performance.now(),duration=7900;
@@ -8099,7 +8189,7 @@ function home423Panel(){
  for(const [icon,label,theme,desc] of primary){const b=btn('',()=>home423Go(label)),i=el('span',icon),copy=el('div','');i.className='home423tileicon';b.className='home423tile home423'+theme;copy.className='home423tiletext';copy.append(el('strong',label),el('small',desc));b.append(i,copy);if(label==='チャット'){const badge=el('span','');badge.className='home423badge';badge.hidden=true;badge.setAttribute('aria-label','未読メッセージ');b.append(badge);const req=el('small','');req.className='home423requests';req.hidden=true;copy.append(req);}grid.append(b);}
  root.append(home425NewsCard());
  const other=el('div','');other.className='home423secondary';for(const [icon,label] of [['⚔️','オンライン対戦'],['🎁','配布'],['🔔','通知'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理'],['📢','お知らせ配信']]:[])]){
-  const b=btn('',()=>label==='お知らせ配信'?admin427OpenComposer():home423Go(label)),i=el('span',icon);i.className='home423shortcuticon';b.append(i,el('span',label));other.append(b);
+  const b=btn('',()=>label==='お知らせ配信'?admin427OpenComposer():home423Go(label)),i=el('span',icon);i.className='home423shortcuticon';b.append(i,el('span',label));if(label==='通知')b.append(sc474Badge());other.append(b);
  }root.append(other);
  const recent=el('div',''),header=el('div',''),all=btn('すべて見る',()=>home423Go('チャット')),list=el('div','');recent.className='home423recent';header.className='home423sectionhead';list.className='home423recentlist';header.append(el('h2','最近のトーク'),all);recent.append(header,list);
  const cream=btn('',()=>home423Go('SHU AI')),creamInfo=el('div','');cream.className='home423cream';creamInfo.append(el('strong','しゅうくりーむ'),el('small','会話AIを開く'));cream.append(shu413Avatar('cover'),creamInfo,el('span','›'));root.append(recent,cream);home423Refresh();
@@ -8150,7 +8240,7 @@ function sc473Balance(owner,onBalance,onError){
 }
 function sc473Home(root){
  const card=el('div',''),copy=el('div',''),value=el('strong','取得中…'),caption=el('small','SHU WORLDと共通'),go=btn('送る・履歴 ›',()=>home423Go('SCウォレット'));
- card.className='sc473home';copy.className='sc473homecopy';value.className='sc473amount';value.setAttribute('aria-live','polite');go.className='sc473going';copy.append(el('span','🪙 所持SC'),value,caption);card.append(copy,go);root.append(card);
+ card.className='sc473home';copy.className='sc473homecopy';value.className='sc473amount';value.setAttribute('aria-live','polite');go.className='sc473going';go.append(sc474Badge());copy.append(el('span','🪙 所持SC'),value,caption);card.append(copy,go);root.append(card);
  sc473Balance(uid,v=>{value.textContent=sc473Int(v)?sc473Format(v):'未開設';caption.textContent=sc473Int(v)?'SHU WORLDと共通':'初回のSHU WORLD入場で開設'},msg=>{value.textContent='取得不可';caption.textContent=msg});
 }
 function sc473Guide(){
@@ -8163,7 +8253,7 @@ function sc473Guide(){
  ['🎣','釣り・採集物を売る','30〜2,000 SC / 個','魚・植物などを収集してスーパー等で売却。レア度で価格が変わります（通常価格）。'],
  ['📋','デイリー・ウィークリー・永続実績','200〜2,000 SC / 件','WORLDのメニュー「クエスト・実績」。採集、施設ミニゲーム、NPCとの会話、オンライン対戦勝利など。条件達成後に報酬を受け取ります。'],
  ['🥚','スティールエッグランド','ペット・図鑑による','ペットを装備して対象のプレイ時間に応じたSCを獲得（1日最大60分の収益計算）。図鑑の到達報酬にもSCがあります。'],
- ['🏜️','荒れ果てた荒野','ゾンビ5〜15 / ボス100〜160 SC','討伐報酬は参加者の貢献に応じて分配。倒されると100 SCを失うため注意。'],
+ ['🏜️','荒れ果てた荒野','ゾンビ5〜15 / ボス100〜160 SC','討伐報酬は貢献に応じて分配。共同防衛戦は合計180 SC、救援物資60 SC、緊急ボス80 SC。倒されると100 SCを失います。'],
  ['🎉','管理者イベント','開催設定による','SHU LIVE EVENTのイベントで、条件や順位に応じた報酬を受け取れます。'],
  ['🎁','プレイヤーから受け取る','送信された金額','SCウォレットで他のプレイヤーから受け取れます。既に所持しているSCの移動です。'],
  ['📢','管理者によるSC付与','管理者の設定による','管理者からの特別報酬や補填など。通常の獲得手段ではありません。']
@@ -8173,7 +8263,7 @@ function sc473Guide(){
 }
 function sc473WalletPanel(){
  const owner=uid,p=panel('🪙 SCウォレット'),balanceBox=el('div',''),amountText=el('strong','取得中…'),hint=el('small','SHU WORLDと共通の所持SC'),connection=el('small','接続を確認中…');
- p.classList.add('sc473wallet');balanceBox.className='sc473walletbalance';amountText.className='sc473amount';amountText.setAttribute('aria-live','polite');balanceBox.append(el('small','所持SC'),amountText,hint,connection);p.append(balanceBox);
+ p.classList.add('sc473wallet');sc474MarkRead();balanceBox.className='sc473walletbalance';amountText.className='sc473amount';amountText.setAttribute('aria-live','polite');balanceBox.append(el('small','所持SC'),amountText,hint,connection);p.append(balanceBox);
  if(local){p.append(el('p','送受信にはオンラインログインが必要です。'));return}
  let balance=null,online=false,people={},history={},historyLoaded=false,historyError=false,profilesReady=false;
  const form=el('div',''),search=field('ニックネームを検索'),select=el('select',''),input=el('input',''),feedback=el('p',''),estimate=el('small',''),submit=btn('送金内容を確認',begin),pendingBox=el('div',''),historyBox=el('div','');
@@ -8218,8 +8308,123 @@ function sc473WalletPanel(){
  fillPeople();paintHistory();refresh();
 }
 
+// 4.60.1 — private receipt notifications, derived from confirmed transfer history (no new database writes).
+const SC474_WINDOW=100,SC474_MAX_SEEN=256;
+const sc474Memory=new Map();
+let sc474Owner='',sc474Generation=0,sc474RowsCache=[],sc474Names=new Map(),sc474NamePending=new Set(),sc474Loaded=false,sc474Error='',sc474Draw=null,sc474Toast=null,sc474ToastItems=[],sc474Timer=0,sc474MountTimer=0;
+function sc474Rows(value,owner){
+ return Object.entries(value||{}).filter(([id,r])=>sc473Id(id)&&r?.direction==='received'&&sc473User(r.peer)&&r.peer!==owner&&Number.isSafeInteger(r.amount)&&r.amount>=1&&r.amount<=SC473_LIMIT&&Number.isSafeInteger(r.at)&&r.at>0).map(([id,r])=>({id,peer:r.peer,amount:r.amount,at:r.at})).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));
+}
+function sc474Storage(owner){
+ if(!sc474Memory.has(owner))sc474Memory.set(owner,{shown:new Set(),read:new Set()});
+ const state=sc474Memory.get(owner);
+ try{const stored=JSON.parse(localStorage.getItem('sc474:'+owner)||'null');for(const k of ['shown','read'])if(Array.isArray(stored?.[k]))for(const id of stored[k].slice(-SC474_MAX_SEEN))if(sc473Id(id))state[k].add(id)}catch(_){}
+ return state;
+}
+function sc474Save(owner,shown=[],read=[]){
+ const state=sc474Storage(owner);
+ for(const [key,ids] of [['shown',shown],['read',read]]){
+  for(const id of ids)if(sc473Id(id))state[key].add(id);
+  state[key]=new Set([...state[key]].slice(-SC474_MAX_SEEN));
+ }
+ try{localStorage.setItem('sc474:'+owner,JSON.stringify({shown:[...state.shown],read:[...state.read]}))}catch(_){}
+ return state;
+}
+function sc474Unread(){if(!sc474Owner||sc474Owner!==uid)return 0;const state=sc474Storage(sc474Owner);return sc474RowsCache.filter(r=>!state.read.has(r.id)).length}
+function sc474Badge(){
+ const e=el('span','');e.className='sc474badge';e.hidden=true;sc474PaintBadge(e);return e;
+}
+function sc474PaintBadge(e){const n=sc474Unread();e.hidden=!n;e.textContent=n?(n>99?'99+':String(n)):'';e.setAttribute('aria-label','未確認のSC受信 '+n+'件')}
+function sc474RefreshBadges(){for(const e of document.querySelectorAll('.sc474badge'))sc474PaintBadge(e)}
+function sc474Visible(){return document.visibilityState!=='hidden'}
+function sc474MarkRead(){
+ if(!sc474Owner||sc474Owner!==uid||!sc474Loaded||!sc474Visible())return;
+ const state=sc474Storage(sc474Owner),ids=sc474RowsCache.filter(r=>!state.read.has(r.id)).map(r=>r.id);
+ if(ids.length)sc474Save(sc474Owner,[],ids);
+ sc474RefreshBadges();
+}
+function sc474Name(id){return sc474Names.get(id)||'プレイヤー（ID末尾 '+id.slice(-6)+'）'}
+function sc474FetchName(id){
+ if(sc474Names.has(id)||sc474NamePending.has(id)||!sc474Owner)return;
+ const owner=sc474Owner,gen=sc474Generation;sc474NamePending.add(id);
+ read('profiles/'+id+'/name').then(v=>{if(gen!==sc474Generation||owner!==sc474Owner||uid!==owner)return;const name=typeof v==='string'?v.trim().slice(0,24):'';if(name){sc474Names.set(id,name);sc474Draw?.();sc474PaintToast()}}).catch(()=>{}).finally(()=>{if(gen===sc474Generation)sc474NamePending.delete(id)});
+}
+function sc474HideToast(){
+ clearTimeout(sc474Timer);sc474Timer=0;clearInterval(sc474MountTimer);sc474MountTimer=0;
+ document.removeEventListener?.('fullscreenchange',sc474Mount);document.removeEventListener?.('webkitfullscreenchange',sc474Mount);document.removeEventListener?.('close',sc474Mount,true);
+ try{sc474Toast?.hidePopover?.()}catch(_){}
+ sc474Toast?.remove();sc474Toast=null;sc474ToastItems=[];
+}
+function sc474Mount(){
+ if(!sc474Toast)return;const host=admin427Host();
+ if(!sc474Toast.isConnected||sc474Toast.parentNode!==host){
+  try{sc474Toast.hidePopover?.()}catch(_){}
+  host.append(sc474Toast);
+ }
+ if(typeof sc474Toast.showPopover==='function'){
+  sc474Toast.setAttribute('popover','manual');
+  try{if(!sc474Toast.matches(':popover-open'))sc474Toast.showPopover()}catch(_){sc474Toast.removeAttribute('popover')}
+ }
+}
+function sc474PaintToast(){
+ if(!sc474Toast||!sc474ToastItems.length)return;
+ const sum=sc474ToastItems.reduce((n,r)=>n+r.amount,0),body=sc474Toast.querySelector('.sc474toastbody'),amount=sc474Toast.querySelector('.sc474toastamount');
+ amount.textContent='+'+sc473Format(sum);
+ body.textContent=sc474ToastItems.length===1?sc474Name(sc474ToastItems[0].peer)+' さんからSCを受け取りました。':sc474ToastItems.length+'件のSCを受け取りました。通知センターで確認できます。';
+}
+function sc474Show(items){
+ if(!items.length||uid!==sc474Owner)return;
+ const existing=new Map(sc474ToastItems.map(x=>[x.id,x]));for(const row of items)existing.set(row.id,row);sc474ToastItems=[...existing.values()];
+ if(!sc474Toast){
+  const e=el('aside',''),icon=el('span','🪙'),copy=el('div',''),amount=el('strong',''),body=el('p',''),close=el('button','×');
+  e.className='sc474toast';e.setAttribute('aria-label','SC受信通知');icon.className='sc474toasticon';icon.setAttribute('aria-hidden','true');copy.className='sc474toastcopy';copy.setAttribute('role','status');copy.setAttribute('aria-live','polite');copy.setAttribute('aria-atomic','true');
+  amount.className='sc474toastamount';body.className='sc474toastbody';close.type='button';close.className='sc474toastclose';close.setAttribute('aria-label','受信通知を閉じる');close.onclick=sc474HideToast;
+  copy.append(el('small','SCを受信'),amount,body);e.append(icon,copy,close);sc474Toast=e;
+  document.addEventListener?.('fullscreenchange',sc474Mount);document.addEventListener?.('webkitfullscreenchange',sc474Mount);document.addEventListener?.('close',sc474Mount,true);
+  sc474MountTimer=setInterval(sc474Mount,400);
+ }
+ sc474PaintToast();sc474Mount();clearTimeout(sc474Timer);sc474Timer=setTimeout(sc474HideToast,6500);
+ if(sound&&typeof navigator!=='undefined'&&navigator.vibrate)try{navigator.vibrate(80)}catch(_){}
+}
+function sc474Process(){
+ if(!sc474Loaded||!sc474Owner||sc474Owner!==uid)return;
+ if(sc474Visible()){
+  const state=sc474Storage(sc474Owner),fresh=sc474RowsCache.filter(r=>!state.shown.has(r.id));
+  // Store IDs before displaying, so reloads and repeated snapshots do not replay receipts.
+  if(fresh.length){sc474Save(sc474Owner,fresh.map(r=>r.id));sc474Show(fresh)}
+  if(tab==='通知'||tab==='SCウォレット')sc474MarkRead();
+ }
+ sc474RefreshBadges();sc474Draw?.();
+}
+function sc474StartNotices(){
+ if(local)return;const owner=uid,gen=++sc474Generation;
+ sc474HideToast();sc474Owner=owner;sc474RowsCache=[];sc474Names=new Map();sc474NamePending=new Set();sc474Loaded=false;sc474Error='';sc474Draw=null;
+ const active=()=>sc474Generation===gen&&sc474Owner===owner&&uid===owner;
+ const off=onValue(query(ref(db,SC473_HISTORY+'/'+owner),orderByChild('at'),limitToLast(SC474_WINDOW)),s=>{
+  if(!active())return;sc474RowsCache=sc474Rows(s.val(),owner);sc474Loaded=true;sc474Error='';
+  for(const row of sc474RowsCache.slice(-50))sc474FetchName(row.peer);
+  sc474Process();
+ },()=>{if(active()){sc474Error='SC受信通知を取得できません。Ver.4.60.0のFirebaseルールと通信状態を確認してください。';sc474Draw?.()}});
+ const visible=()=>{if(active())sc474Process()},storage=e=>{if(active()&&e.key==='sc474:'+owner){sc474RefreshBadges();sc474Draw?.()}};
+ document.addEventListener('visibilitychange',visible);window.addEventListener('storage',storage);
+ socialStops.push(()=>{off();document.removeEventListener('visibilitychange',visible);window.removeEventListener('storage',storage);if(gen===sc474Generation){sc474Generation++;sc474HideToast();sc474Owner='';sc474RowsCache=[];sc474Names.clear();sc474NamePending.clear();sc474Loaded=false;sc474Error='';sc474Draw=null;sc474RefreshBadges()}});
+}
+function sc474History(parent){
+ if(local)return;
+ const owner=uid,s=el('div','');s.className='sc474noticehistory g425notice';parent.append(s);
+ const draw=()=>{
+  if(!s.isConnected||uid!==owner)return;
+  const header=el('div',''),go=btn('SCウォレット ›',()=>home423Go('SCウォレット'));header.className='sc474historyhead';go.className='secondary';header.append(el('h3','🪙 SC受信通知'),go);s.replaceChildren(header);
+  if(sc474Error){s.append(el('p',sc474Error));return}if(!sc474Loaded){s.append(el('p','受信履歴を確認中…'));return}
+  const rows=sc474RowsCache.slice(-50).reverse();
+  if(!rows.length){s.append(el('p','SCの受信はまだありません。'));return}
+  for(const r of rows){const line=el('div',''),copy=el('div',''),amount=el('strong','+'+sc473Format(r.amount));line.className='sc474historyrow';amount.className='sc474historyamount';copy.append(el('strong',sc474Name(r.peer)+' さんから'),el('small',new Date(r.at).toLocaleString('ja-JP')));line.append(copy,amount);s.append(line)}
+ };
+ sc474Draw=draw;sc474MarkRead();draw();stop.push(()=>{if(sc474Draw===draw)sc474Draw=null});
+}
+
 // Ver.4.24.0 — portal navigation and latest update card.
-function home425Release(){return {version:'4.60.0',title:'SC WALLET',summary:'SCの送受信・ホーム残高・入手方法一覧',detail:'ホームにSHU WORLDと共通の所持SCを表示。SCウォレットからプレイヤーへ送金でき、最新50件の送受信履歴を確認できます。ホーム最下部にはSC入手方法の折りたたみ一覧を追加しました。送金はVer.4.60.0のFirebaseルールが必要です。'};}
+function home425Release(){return {version:'4.61.0',title:'WASTELAND EXPANSION',summary:'荒野拡張・装備強化・防衛戦・環境イベント',detail:'SHU TOWNと同じ広さの荒野へ。SCで武器・防具を強化し、共同防衛戦や環境変化、救援物資に挑戦できます。Firebaseルールの更新が必要です。'};}
 
 function home425NewsCard(){
  const release=home425Release(),card=btn('',()=>home425Navigate('ニュース')),copy=el('div',''),arrow=el('span','›');
@@ -8269,7 +8474,7 @@ function home425MenuPanel(){
   ['その他',[['🪙','SCウォレット'],['👤','マイページ'],['🔔','通知'],['📣','ニュース'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理']]:[])]]
  ];
  for(const [title,entries] of groups){const section=el('div','');section.className='home425menugroup';section.append(el('h3',title));const list=el('div','');list.className='home425menulist';
-  for(const [icon,label,dest=label] of entries){const b=btn('',()=>home425Navigate(dest)),symbol=el('span',icon),arrow=el('span','›');symbol.className='home425menuicon';symbol.setAttribute('aria-hidden','true');arrow.className='home425menuarrow';arrow.setAttribute('aria-hidden','true');b.append(symbol,el('strong',label),arrow);list.append(b);}section.append(list);root.append(section);
+  for(const [icon,label,dest=label] of entries){const b=btn('',()=>home425Navigate(dest)),symbol=el('span',icon),arrow=el('span','›');symbol.className='home425menuicon';symbol.setAttribute('aria-hidden','true');arrow.className='home425menuarrow';arrow.setAttribute('aria-hidden','true');b.append(symbol,el('strong',label),arrow);if(dest==='通知'||dest==='SCウォレット')b.append(sc474Badge());list.append(b);}section.append(list);root.append(section);
  }
 }
 
