@@ -90,7 +90,7 @@ function familyStatus(p,v,now=Date.now()){
 
 function open(){g419Start();startSocial();startFamilyPresence();pet411StartGlobal();$('login').hidden=true;$('app').hidden=false;$('who').replaceChildren(avatarFor(profile,'profileavatar'),document.createTextNode(' '+profile.name));status('');render()}
 function panel(title,parent=$('view')){let s=el('section','');s.append(el('h2',title));parent.append(s);return s}function field(p,v=''){let e=el('input','');e.placeholder=p;e.value=v;return e}function render(){g419Draw=g419RoomDraw=null;confirm477Cancel?.();clearInterval(familyClock);familyClock=null;crossFeedDraw=null;startCrossFeed();stop.forEach(f=>f());stop=[];let v=$('view');v.replaceChildren();home424Nav();
-refreshBadge();if(tab==='ホーム'){home423Panel();w440Home();$('view').lastElementChild.classList.add('home423event');familyPanel();const directory=$('view').lastElementChild;directory.classList.add('home423directory');home424FoldFamily(directory);}
+refreshBadge();if(tab==='ホーム'){home423Panel();w440Home();$('view').lastElementChild.classList.add('home423event');familyPanel();const directory=$('view').lastElementChild;directory.classList.add('home423directory');home424FoldFamily(directory);sc473Guide();}
 if(tab==='マイページ'){let s=panel('プロフィール'),n=field('ニックネーム',profile.name),b=field('公開自己紹介文（従来の欄）',profile.bio),i=field('アイコン（絵文字）',profile.icon);let photo=profile.photo||'',preview=avatarFor(profile,'profileavatar largeavatar'),file=el('input','');file.type='file';file.accept='image/*';let photoBusy=false;file.onchange=async()=>{if(!file.files[0])return;photoBusy=true;try{photo=await profilePhoto(file.files[0]);preview.replaceChildren(...avatarFor({...profile,photo}).childNodes)}catch(e){status(e.message)}finally{photoBusy=false;file.value=''}};s.append(preview,el('p','プロフィール画像（正方形に切り抜き）'),file,btn('画像を削除',()=>{photo='';preview.textContent=i.value||'🌟'}));s.append(n,b,i,btn('保存',async()=>{if(photoBusy)throw Error('画像処理中です');if(!n.value.trim())throw Error('名前を入力');let next={presencePublic:profile.presencePublic!==false,...(profile.arenaUsername?{arenaUsername:profile.arenaUsername}:{}),...(profile.arenaUid?{arenaUid:profile.arenaUid}:{}),name:n.value.trim().slice(0,24),bio:b.value.slice(0,200),icon:i.value.slice(0,12)||'🌟',...(photo?{photo}:{})};await write('profiles/'+uid,next);profile=next;await syncCrossAvatar();open()}),btn('ログアウト',async()=>{chat421DraftClearOwner();crossDrafts.clear();await stopFamilyPresence();crossClear();if(!local)await signOut(auth);local=false;location.reload()}));let privacy=panel('オンライン状況の公開設定');privacy.append(el('p','公開すると登録メンバーにオンライン状況と最終オンライン時刻が表示されます。初期設定は公開です。非公開に切り替えることもできます。'),btn(profile.presencePublic!==false?'非公開にする':'公開する',async()=>{const owner=uid;if(profile.presencePublic!==false){await stopFamilyPresence();await write('profiles/'+owner+'/presencePublic',false);await write('familyPresence/'+owner,null);profile.presencePublic=false;}else{await write('profiles/'+owner+'/presencePublic',true);profile.presencePublic=true;startFamilyPresence();}render()}));let b2=panel('ブロック管理');watch('blocks/'+uid,r=>{b2.replaceChildren(el('h2','ブロック管理'));for(let id of Object.keys(r||{}))b2.append(el('p',id),btn('解除',async()=>{await write('blocks/'+uid+'/'+id,null);render()}))})}
 if(tab==='マイページ'){intro302Panel();}
 if(tab==='ゲームセンター')gameCenter428Panel();
@@ -107,6 +107,7 @@ if(tab==='GROUPCREATE419'&&!local)g419Create();
 if(tab==='SHU AI')shuAiPanel();
 if(tab==='通知')noticePanel();if(tab==='ニュース')newsPanel();
 if(tab==='タイムライン')timeline308Panel();
+if(tab==='SCウォレット')sc473WalletPanel();
 if(tab==='MENU425')home425MenuPanel();
 home425Bottom();
 }
@@ -8092,7 +8093,7 @@ function home423Refresh(){
 function home423Panel(){
  const root=el('div','');root.id='home423';root.className='home423';$('view').append(root);
  const hero=el('div',''),info=el('div',''),name=el('h1',profile.name||'プレイヤー'),edit=btn('マイページ',()=>home423Go('マイページ'));
- hero.className='home423profile';info.className='home423profileinfo';edit.className='home423profileedit';info.append(el('small','SHU HOUSE'),name,el('p',local?'ローカルモード':'ログイン中'));hero.append(avatarFor(profile),info,edit);root.append(hero);
+ hero.className='home423profile';info.className='home423profileinfo';edit.className='home423profileedit';info.append(el('small','SHU HOUSE'),name,el('p',local?'ローカルモード':'ログイン中'));hero.append(avatarFor(profile),info,edit);root.append(hero);sc473Home(root);
  const title=el('h2','メインメニュー'),grid=el('div','');grid.className='home423primary';root.append(title,grid);
  const primary=[['💬','チャット','char','トーク・グループ'],['🌍','SHU WORLD','world','街へ遊びに行く'],['🎮','ゲームセンター','game','ゲームを選ぶ'],['📰','タイムライン','feed','みんなの投稿']];
  for(const [icon,label,theme,desc] of primary){const b=btn('',()=>home423Go(label)),i=el('span',icon),copy=el('div','');i.className='home423tileicon';b.className='home423tile home423'+theme;copy.className='home423tiletext';copy.append(el('strong',label),el('small',desc));b.append(i,copy);if(label==='チャット'){const badge=el('span','');badge.className='home423badge';badge.hidden=true;badge.setAttribute('aria-label','未読メッセージ');b.append(badge);const req=el('small','');req.className='home423requests';req.hidden=true;copy.append(req);}grid.append(b);}
@@ -8104,8 +8105,121 @@ function home423Panel(){
  const cream=btn('',()=>home423Go('SHU AI')),creamInfo=el('div','');cream.className='home423cream';creamInfo.append(el('strong','しゅうくりーむ'),el('small','会話AIを開く'));cream.append(shu413Avatar('cover'),creamInfo,el('span','›'));root.append(recent,cream);home423Refresh();
 }
 
+// Ver.4.60.0 — SC wallet; use the existing WORLD account, never a second balance.
+const SC473_LIMIT=1000000, SC473_BALANCE_CAP=1000000000, SC473_HISTORY='scTransferHistory473', SC473_TRANSFERS='scTransfers473';
+const sc473Int=v=>Number.isSafeInteger(v)&&v>=0&&v<=SC473_BALANCE_CAP;
+const sc473Id=v=>typeof v==='string'&&/^[-_A-Za-z0-9]{20}$/.test(v);
+const sc473User=v=>typeof v==='string'&&v.length>0&&v.length<=128&&!/[.#$\[\]/\x00-\x1F\x7F]/.test(v);
+const sc473Format=v=>Number(v).toLocaleString('ja-JP')+' SC';
+const sc473CoinPath=who=>'world400/accounts/'+who+'/coins';
+const sc473Memory=new Map(),sc473Busy=new Set();
+let sc473Refresh=null;
+function sc473Pending(owner){
+ if(sc473Memory.has(owner))return sc473Memory.get(owner);
+ try{const p=JSON.parse(localStorage.getItem('sc473:'+owner)||'null');if(p&&sc473Id(p.id)&&sc473User(p.to)&&p.to!==owner&&Number.isSafeInteger(p.amount)&&p.amount>=1&&p.amount<=SC473_LIMIT){sc473Memory.set(owner,p);return p}}catch(e){}
+ return null;
+}
+function sc473Save(owner,p){
+ if(p)sc473Memory.set(owner,p);else sc473Memory.delete(owner);
+ try{if(p)localStorage.setItem('sc473:'+owner,JSON.stringify(p));else localStorage.removeItem('sc473:'+owner)}catch(e){}
+}
+function sc473Receipt(p,r){return !!r&&r.direction==='sent'&&r.peer===p.to&&r.amount===p.amount&&Number.isSafeInteger(r.at)}
+function sc473Patch(owner,p){
+ if(!sc473User(owner)||!sc473User(p.to)||p.to===owner||!sc473Id(p.id)||!Number.isSafeInteger(p.amount)||p.amount<1||p.amount>SC473_LIMIT)throw Error('送金先または金額が正しくありません。');
+ const {id,to,amount}=p,at=serverTimestamp(),fromPath='world400/accounts/'+owner,toPath='world400/accounts/'+to;
+ return {[fromPath+'/coins']:increment(-amount),[toPath+'/coins']:increment(amount),[fromPath+'/scSend473']:id,[toPath+'/scReceive473']:id,[SC473_TRANSFERS+'/'+id]:{from:owner,to,amount,at},[SC473_HISTORY+'/'+owner+'/'+id]:{peer:to,direction:'sent',amount,at},[SC473_HISTORY+'/'+to+'/'+id]:{peer:owner,direction:'received',amount,at}};
+}
+async function sc473Send(owner,p){
+ if(local||uid!==owner||auth?.currentUser?.uid!==owner)throw Error('ログインし直してください。');
+ const patch=sc473Patch(owner,p),history=SC473_HISTORY+'/'+owner+'/'+p.id;
+ const old=await read(history);if(sc473Receipt(p,old))return;if(old)throw Error('送金IDが一致しません。');
+ if(uid!==owner||auth?.currentUser?.uid!==owner)throw Error('アカウントが変更されました。');
+ const balance=await read(sc473CoinPath(owner));
+ if(!sc473Int(balance)||balance<p.amount){const latest=await read(history);if(sc473Receipt(p,latest))return;const e=Error('所持SCが不足しているか、SHU WORLDに未入場です。');e.sc473Rejected=true;throw e;}
+ if(uid!==owner||auth?.currentUser?.uid!==owner)throw Error('アカウントが変更されました。');
+ try{await update(ref(db),patch)}catch(e){
+  // A retry uses the same immutable transaction ID. Check the receipt after any failed acknowledgement.
+  let checked=false;try{const r=await read(history);if(sc473Receipt(p,r))return;checked=true}catch(x){}
+  if(checked&&/permission[_ -]?denied/i.test(String(e.code)+' '+e.message)){const err=Error('送金できませんでした。残高・相手のSHU WORLD利用状況・残高上限・Firebaseルールを確認してください。');err.sc473Rejected=true;throw err;}
+  throw e;
+ }
+}
+function sc473Balance(owner,onBalance,onError){
+ if(local||!db){onError('オンラインログインが必要です');return}
+ stop.push(onValue(ref(db,sc473CoinPath(owner)),s=>{if(uid===owner)onBalance(s.val())},e=>{if(uid===owner)onError('SCを取得できません')}));
+}
+function sc473Home(root){
+ const card=el('div',''),copy=el('div',''),value=el('strong','取得中…'),caption=el('small','SHU WORLDと共通'),go=btn('送る・履歴 ›',()=>home423Go('SCウォレット'));
+ card.className='sc473home';copy.className='sc473homecopy';value.className='sc473amount';value.setAttribute('aria-live','polite');go.className='sc473going';copy.append(el('span','🪙 所持SC'),value,caption);card.append(copy,go);root.append(card);
+ sc473Balance(uid,v=>{value.textContent=sc473Int(v)?sc473Format(v):'未開設';caption.textContent=sc473Int(v)?'SHU WORLDと共通':'初回のSHU WORLD入場で開設'},msg=>{value.textContent='取得不可';caption.textContent=msg});
+}
+function sc473Guide(){
+ const section=el('section',''),fold=el('details',''),head=el('summary','🪙 SCの入手方法一覧'),body=el('div','');
+ section.className='sc473guide';fold.className='sc473fold';body.className='sc473guidelist';fold.open=false;
+ const methods=[
+ ['🌍','SHU WORLDに初入場','5,000 SC','初回のみ。WORLDに入場するとアカウントが開設されます。'],
+ ['🏛️','街の訪問・お手伝い','100〜300 SC','対象施設の初回訪問記念100 SC。街のお手伝いは1時間に1回300 SC。'],
+ ['🧰','施設ミニゲーム','施設・成績による','カフェ、ホテル、スーパーなど。基本200〜350 SC、正解数で最大2倍（イベント等の倍率を除く）。施設ごとに30分の報酬間隔。対象施設のチャレンジでは180〜300 SCも獲得できます。'],
+ ['🎣','釣り・採集物を売る','30〜2,000 SC / 個','魚・植物などを収集してスーパー等で売却。レア度で価格が変わります（通常価格）。'],
+ ['📋','デイリー・ウィークリー・永続実績','200〜2,000 SC / 件','WORLDのメニュー「クエスト・実績」。採集、施設ミニゲーム、NPCとの会話、オンライン対戦勝利など。条件達成後に報酬を受け取ります。'],
+ ['🥚','スティールエッグランド','ペット・図鑑による','ペットを装備して対象のプレイ時間に応じたSCを獲得（1日最大60分の収益計算）。図鑑の到達報酬にもSCがあります。'],
+ ['🏜️','荒れ果てた荒野','ゾンビ5〜15 / ボス100〜160 SC','討伐報酬は参加者の貢献に応じて分配。倒されると100 SCを失うため注意。'],
+ ['🎉','管理者イベント','開催設定による','SHU LIVE EVENTのイベントで、条件や順位に応じた報酬を受け取れます。'],
+ ['🎁','プレイヤーから受け取る','送信された金額','SCウォレットで他のプレイヤーから受け取れます。既に所持しているSCの移動です。'],
+ ['📢','管理者によるSC付与','管理者の設定による','管理者からの特別報酬や補填など。通常の獲得手段ではありません。']
+ ];
+ for(const [icon,name,reward,desc] of methods){const row=el('div',''),i=el('span',icon),copy=el('div','');row.className='sc473method';i.className='sc473methodicon';i.setAttribute('aria-hidden','true');copy.append(el('strong',name),el('b',reward),el('small',desc));row.append(i,copy);body.append(row)}
+ fold.append(head,body);section.append(fold);$('view').append(section);
+}
+function sc473WalletPanel(){
+ const owner=uid,p=panel('🪙 SCウォレット'),balanceBox=el('div',''),amountText=el('strong','取得中…'),hint=el('small','SHU WORLDと共通の所持SC'),connection=el('small','接続を確認中…');
+ p.classList.add('sc473wallet');balanceBox.className='sc473walletbalance';amountText.className='sc473amount';amountText.setAttribute('aria-live','polite');balanceBox.append(el('small','所持SC'),amountText,hint,connection);p.append(balanceBox);
+ if(local){p.append(el('p','送受信にはオンラインログインが必要です。'));return}
+ let balance=null,online=false,people={},history={},historyLoaded=false,historyError=false,profilesReady=false;
+ const form=el('div',''),search=field('ニックネームを検索'),select=el('select',''),input=el('input',''),feedback=el('p',''),estimate=el('small',''),submit=btn('送金内容を確認',begin),pendingBox=el('div',''),historyBox=el('div','');
+ form.className='sc473form';pendingBox.className='sc473pending';historyBox.className='sc473history';feedback.className='sc473feedback';feedback.setAttribute('role','status');input.type='number';input.inputMode='numeric';input.min='1';input.max=String(SC473_LIMIT);input.step='1';input.placeholder='送る金額';
+ for(const [label,control,id] of [['プレイヤーを検索',search,'sc473search'],['送信先',select,'sc473to'],['送信額（SC）',input,'sc473value']]){const lab=el('label',label);lab.htmlFor=id;control.id=id;form.append(lab,control)}
+ estimate.setAttribute('aria-live','polite');form.append(estimate,el('small','手数料なし · 1回1〜1,000,000 SC · 送信後の取り消しはできません。'),submit,feedback,pendingBox);
+ p.append(el('h3','SCを送る'),form,el('h3','送受信履歴（最新50件）'),el('small','履歴は本人のみ閲覧できます。'),historyBox);
+ const active=()=>p.isConnected&&uid===owner;
+ function nameFor(id){return String(people[id]?.name||'プレイヤー').trim()||'プレイヤー'}
+ function labelFor(id){const n=nameFor(id),dupe=Object.entries(people).some(([k,v])=>k!==id&&v?.name===n);return n+(dupe||!people[id]?'（ID末尾 '+id.slice(-6)+'）':'')}
+ function fillPeople(){if(!active())return;const prev=select.value,term=search.value.trim().toLowerCase();select.replaceChildren();const first=el('option',profilesReady?'送信先を選択':'読み込み中…');first.value='';select.append(first);for(const id of Object.keys(people).filter(id=>id!==owner&&sc473User(id)&&people[id]?.name&&(!term||labelFor(id).toLowerCase().includes(term))).sort((a,b)=>labelFor(a).localeCompare(labelFor(b),'ja'))){const opt=el('option',labelFor(id));opt.value=id;select.append(opt)}if([...select.options].some(o=>o.value===prev))select.value=prev;refresh()}
+ function paintHistory(){if(!active())return;historyBox.replaceChildren();if(historyError){historyBox.append(el('p','履歴を取得できません。Ver.4.60.0のFirebaseルールを確認してください。'));return}if(!historyLoaded){historyBox.append(el('p','履歴を読み込み中…'));return}const rows=Object.entries(history||{}).filter(([id,r])=>sc473Id(id)&&r&&sc473User(r.peer)&&sc473Int(r.amount)&&['sent','received'].includes(r.direction)).sort((a,b)=>b[1].at-a[1].at||b[0].localeCompare(a[0])).slice(0,50);if(!rows.length){historyBox.append(el('p','送受信履歴はまだありません。'));return}for(const [,r] of rows){const row=el('div',''),left=el('div',''),right=el('strong',(r.direction==='sent'?'−':'+')+sc473Format(r.amount));row.className='sc473historyrow';left.append(el('strong',(r.direction==='sent'?'送信 → ':'受信 ← ')+labelFor(r.peer)),el('small',new Date(r.at).toLocaleString('ja-JP')));right.className=r.direction==='sent'?'sc473sent':'sc473received';row.append(left,right);historyBox.append(row)}}
+ function refresh(){
+  if(!active())return;const pnd=sc473Pending(owner),busy=sc473Busy.has(owner);const amount=Number(input.value);
+  search.disabled=select.disabled=input.disabled=!!pnd||busy;
+  submit.disabled=!!pnd||busy||!online||!historyLoaded||historyError||!profilesReady||!sc473Int(balance)||!select.value||!Number.isSafeInteger(amount)||amount<1||amount>SC473_LIMIT||amount>balance;
+  estimate.textContent=input.value&&(!Number.isSafeInteger(amount)||amount<1||amount>SC473_LIMIT)?'1〜1,000,000 SCの整数を入力してください。':sc473Int(balance)&&Number.isSafeInteger(amount)&&amount>balance?'所持SCが不足しています。':sc473Int(balance)&&amount>0&&amount<=balance&&amount<=SC473_LIMIT?'送金後の残高：'+sc473Format(balance-amount):'';
+  pendingBox.replaceChildren();pendingBox.hidden=!pnd&&!busy;
+  if(busy){pendingBox.append(el('p','送金処理中です。再送せずお待ちください。'));return}
+  if(pnd){const retry=btn('同じ送金を再確認・再試行',()=>perform(pnd));retry.disabled=!online||!historyLoaded||historyError;pendingBox.append(el('strong','前回の送金を確認してください'),el('p',labelFor(pnd.to)+' へ '+sc473Format(pnd.amount)+'。同一の送金IDを使い、二重送金を防ぎます。'),retry)}
+ }
+ sc473Refresh=()=>{if(active())refresh()};stop.push(()=>{sc473Refresh=null});
+ async function begin(){
+  if(!active()||submit.disabled||sc473Busy.has(owner)||sc473Pending(owner))return;
+  const to=select.value,amount=Number(input.value);if(!people[to]||!sc473User(to)||to===owner||!Number.isSafeInteger(amount)||amount<1||amount>SC473_LIMIT||!sc473Int(balance)||balance<amount){feedback.textContent='送信先と金額を確認してください。';return}
+  if(!await confirm477(labelFor(to)+' に '+sc473Format(amount)+' を送りますか？\n送信後は取り消しできません。'))return;
+  if(!active()||!online||sc473Busy.has(owner)||sc473Pending(owner))return;
+  const pnd={id:push(ref(db,SC473_TRANSFERS)).key,to,amount};sc473Save(owner,pnd);await perform(pnd);
+ }
+ async function perform(pnd){
+  if(!active()||!online||sc473Busy.has(owner))return;
+  sc473Busy.add(owner);feedback.textContent='送金を処理しています…';refresh();
+  try{await sc473Send(owner,pnd);sc473Save(owner,null);if(active()){feedback.textContent=labelFor(pnd.to)+' に '+sc473Format(pnd.amount)+' を送金しました。';input.value='';select.value='';}}
+  catch(e){if(e.sc473Rejected)sc473Save(owner,null);if(active())feedback.textContent=e.sc473Rejected?e.message:'送金結果を確認できませんでした。同じ送金を再確認してください。';console.warn('SC wallet',e)}
+  finally{sc473Busy.delete(owner);sc473Refresh?.()}
+ }
+ search.addEventListener('input',fillPeople);select.addEventListener('change',refresh);input.addEventListener('input',refresh);
+ sc473Balance(owner,v=>{if(!active())return;balance=sc473Int(v)?v:null;amountText.textContent=balance===null?'未開設':sc473Format(balance);hint.textContent=balance===null?'初回のSHU WORLD入場で開設してください。':'SHU WORLDと共通の所持SC';refresh()},t=>{if(!active())return;balance=null;amountText.textContent='取得不可';hint.textContent=t;refresh()});
+ stop.push(onValue(ref(db,'.info/connected'),s=>{if(!active())return;online=s.val()===true;connection.textContent=online?'● 接続中':'○ オフライン（送金停止）';refresh()}));
+ stop.push(onValue(ref(db,'profiles'),s=>{if(!active())return;people=s.val()||{};profilesReady=true;fillPeople();paintHistory()},()=>{if(active()){profilesReady=false;feedback.textContent='プレイヤー一覧を取得できません。';refresh()}}));
+ stop.push(onValue(query(ref(db,SC473_HISTORY+'/'+owner),orderByChild('at'),limitToLast(50)),s=>{if(!active())return;history=s.val()||{};historyLoaded=true;historyError=false;paintHistory();refresh()},()=>{if(active()){historyLoaded=false;historyError=true;paintHistory();refresh()}}));
+ fillPeople();paintHistory();refresh();
+}
+
 // Ver.4.24.0 — portal navigation and latest update card.
-function home425Release(){return {version:'4.59.0',title:'WASTELAND CO-OP · EVENT FEES',summary:'荒野の敵を全員で共有・協力討伐・ビンゴと配布のSC参加費',detail:'荒れ果てた荒野のゾンビとボスの出現、位置、HP、攻撃を共通化し、協力討伐に対応。報酬は貢献に応じて分配します。ビンゴ、ルーレット、GIVEAWAY PLUSには開催時に0〜100,000 SCの参加費を設定可能。既存イベントは無料のまま。新機能にはVer.4.59.0のFirebaseルールが必要です。'};}
+function home425Release(){return {version:'4.60.0',title:'SC WALLET',summary:'SCの送受信・ホーム残高・入手方法一覧',detail:'ホームにSHU WORLDと共通の所持SCを表示。SCウォレットからプレイヤーへ送金でき、最新50件の送受信履歴を確認できます。ホーム最下部にはSC入手方法の折りたたみ一覧を追加しました。送金はVer.4.60.0のFirebaseルールが必要です。'};}
 
 function home425NewsCard(){
  const release=home425Release(),card=btn('',()=>home425Navigate('ニュース')),copy=el('div',''),arrow=el('span','›');
@@ -8152,7 +8266,7 @@ function home425MenuPanel(){
  const groups=[
   ['交流',[['💬','チャット'],['📰','タイムライン'],['🧁','しゅうくりーむ','SHU AI']]],
   ['遊ぶ',[['🎮','ゲームセンター'],['⚔️','オンライン対戦'],['🌍','SHU WORLD'],['🎁','配布']]],
-  ['その他',[['👤','マイページ'],['🔔','通知'],['📣','ニュース'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理']]:[])]]
+  ['その他',[['🪙','SCウォレット'],['👤','マイページ'],['🔔','通知'],['📣','ニュース'],['🌐','紹介ホームページ'],...(isAdmin?[['⚙️','管理']]:[])]]
  ];
  for(const [title,entries] of groups){const section=el('div','');section.className='home425menugroup';section.append(el('h3',title));const list=el('div','');list.className='home425menulist';
   for(const [icon,label,dest=label] of entries){const b=btn('',()=>home425Navigate(dest)),symbol=el('span',icon),arrow=el('span','›');symbol.className='home425menuicon';symbol.setAttribute('aria-hidden','true');arrow.className='home425menuarrow';arrow.setAttribute('aria-hidden','true');b.append(symbol,el('strong',label),arrow);list.append(b);}section.append(list);root.append(section);
